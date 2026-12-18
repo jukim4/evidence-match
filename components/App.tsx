@@ -4,8 +4,8 @@
 // 업종 비교는 1분기 업종 중앙값에 실제로 들어간 회사, 모든 숫자는 접어 둔다. 예측 방법·시험 성적·한계는 앱이 아니라 docs/method.md에 있다 (12/18 /method 페이지 삭제).
 // 이 화면에서는 롤링 검증·잎·McNemar·신뢰구간·정밀도·재현율·B안·특징 묶음·판단 경로 기준값을 쓰지 않는다.
 import { useEffect, useMemo, useState } from "react";
-import { AXES, axisLine, mismatchLine, rankText, type AxisKey, type CompanyAxes } from "@/lib/axes";
-import { accuracyLine, BAND_TEXT, basisLine, homeBasisLine, scheduleLine, cautionTexts, conclusion, HELD_SHORT, MEANING, rateLine, reasons } from "@/lib/card-text";
+import { AXES, AXIS_MEANING, axisLine, LEVEL_TEXT, mismatchLine, rankSummary, rankText, type AxisKey, type CompanyAxes } from "@/lib/axes";
+import { accuracyLine, BAND_TEXT, basisLine, homeBasisLine, scheduleLine, cautionTexts, conclusion, firstFact, HELD_SHORT, leafLine, MEANING, pastLine, questions } from "@/lib/card-text";
 import { getJson } from "@/lib/client-api";
 import { ALL_LABELS, type AnyFeature } from "@/lib/features";
 import { industryName } from "@/lib/format";
@@ -17,6 +17,7 @@ import { LineChart } from "./charts";
 import { dartLink, date, DISCLAIMER, money, NUMBERS_NOTE, pct, pp, signed } from "./fmt";
 
 type View = "search" | "filter" | "watch";
+type Fold = "path" | "prev" | "peers" | "all";
 
 /** 근거 숫자 표기 (비율끼리의 차이는 %p) */
 function featureValue(f: AnyFeature, v: number | null | undefined): string {
@@ -75,13 +76,9 @@ function SignalList({ items, open }: { items: Signal[]; open: (id: string) => vo
           <button type="button" className="row-main" onClick={() => open(s.companyId)}>
             <span className="nm">{s.name}</span>
             <span className="muted">
-              {industryName(s.induty_code) || `업종 ${s.induty_code.slice(0, 2)}`} · 1분기 매출 {signed(s.q1_g)} (업종 중앙값 {signed(s.ind_q1_med)})
+              1분기 매출 {signed(s.q1_g)} (업종 {signed(s.ind_q1_med)})
             </span>
           </button>
-          <span className={`lv ${s.margin ? { 상: "hi", 중: "mid", 하: "lo" }[s.margin] : "na"}`}>
-            수익성 {s.margin ?? "자료 없음"}
-            {s.marginScope === "전체" ? "(전체 기준)" : ""}
-          </span>
         </div>
       ))}
     </div>
@@ -91,22 +88,21 @@ function SignalList({ items, open }: { items: Signal[]; open: (id: string) => vo
 function HomeView({ data, open, watch, toggle }: { data: GrowthData; open: (id: string) => void; watch: string[]; toggle: (id: string) => void }) {
   const [q, setQ] = useState("");
   const hits = useMemo(() => searchByName(data.companies, q), [data.companies, q]);
-  const year = data.basis?.year;
   return (
     <>
       <SearchBox data={data} q={q} setQ={setQ} hits={hits} open={open} watch={watch} toggle={toggle} />
       {!q.trim() && (
         <section className="art" style={{ marginTop: 16 }}>
           {data.basis && <p className="muted" style={{ marginTop: 0 }}>{homeBasisLine(data.basis.year, data.basis.predictAt)}</p>}
-          <h2 className="h3">올해 매출이 업종보다 더 늘 신호가 강한 회사</h2>
+          <h2 className="h3">올해 매출이 업종보다 많이 늘 것 같은 회사</h2>
           <p className="muted" style={{ margin: "0 0 8px", fontSize: 13 }}>
-            {BAND_TEXT.up} 칸에서 작년 1분기가 평소보다 낮거나 작년에 영업적자였던 회사를 빼고, 평소 계절 패턴을 감안한 {year ?? ""}년 연간 추정 증가율이 업종보다 큰 순으로 5곳.
+            작년 적자, 숫자가 크게 바뀐 회사 등은 뺐어요
           </p>
           <SignalList items={data.signals.up} open={open} />
           <details className="all" style={{ marginTop: 16 }}>
-            <summary>올해 매출이 업종보다 덜 늘 신호가 강한 회사</summary>
+            <summary>올해 매출이 업종보다 적게 늘 것 같은 회사</summary>
             <p className="muted" style={{ margin: "8px 0", fontSize: 13 }}>
-              {BAND_TEXT.down} 칸에서 같은 주의가 없는 회사를, 계절 패턴을 감안한 연간 추정 증가율이 업종보다 작은 순으로 5곳.
+              작년 적자, 숫자가 크게 바뀐 회사 등은 뺐어요
             </p>
             <SignalList items={data.signals.down} open={open} />
           </details>
@@ -145,27 +141,29 @@ function SearchBox({ data, q, setQ, hits, open, watch, toggle }: { data: GrowthD
 function FiveAxes({ ax, band, held }: { ax: CompanyAxes; band: Band; held: boolean }) {
   const mis = mismatchLine(band, held, ax.axes);
   return (
-    <section className="art">
-      <h3 className="h3" style={{ marginTop: 0 }}>
-        다섯 가지로 본 이 회사
-      </h3>
+    <div style={{ marginTop: 24 }}>
+      <h3 className="h3">같은 업종 안에서 이 회사는</h3>
       {mis && <p className="caution" style={{ margin: "0 0 10px" }}>{mis}</p>}
       <ul className="axes">
         {ax.axes.map((a) => (
           <li key={a.key}>
             <div className="axh">
               <b>{a.name}</b>
-              <span className={`lv ${a.level ? { 상: "hi", 중: "mid", 하: "lo" }[a.level] : "na"}`}>{a.level ?? "자료 없음"}</span>
               <span className="muted">{rankText(a)}</span>
+              <span className={`lv ${a.level ? { 상: "hi", 중: "mid", 하: "lo" }[a.level] : "na"}`}>{a.level ? LEVEL_TEXT[a.level] : "자료 없음"}</span>
             </div>
-            <p className="muted">{axisLine(a.key, ax.parts)}</p>
+            <details className="axd">
+              <summary>자세히</summary>
+              <p>{axisLine(a.key, ax.parts)}</p>
+              <p className="muted">{AXIS_MEANING[a.key]}</p>
+            </details>
           </li>
         ))}
       </ul>
       <p className="muted" style={{ margin: "8px 0 0", fontSize: 13 }}>
-        예측이 아니라 {ax.year + 1}년 1분기 보고서 기준 지금 순위예요. 같은 업종 회사들을 3등분해 상·중·하로 나눴어요.
+        예측이 아니라 {ax.year + 1}년 1분기 보고서 기준 지금 순위예요. 같은 업종 회사들을 3등분해 상위·중간·하위로 나눴어요.
       </p>
-    </section>
+    </div>
   );
 }
 
@@ -214,12 +212,12 @@ function FilterView({ data, open, watch, toggle }: { data: GrowthData; open: (id
             aria-pressed={top.includes(a.key)}
             onClick={() => setTop((t) => (t.includes(a.key) ? t.filter((x) => x !== a.key) : [...t, a.key]))}
           >
-            {a.name} 상위
+            {a.chip}
           </button>
         ))}
       </div>
       <p className="muted" style={{ margin: 0, fontSize: 13 }}>
-        축 &ldquo;상위&rdquo;는 같은 업종 회사 중 위쪽 3분의 1이에요(업종 회사가 5곳 미만이면 전체 상장사 기준). 예측이 아니라 지금 순위예요.
+        &ldquo;상위&rdquo;는 같은 업종 회사 중 위쪽 3분의 1이에요(빚 부담은 빚이 적은 쪽, 업종 회사가 5곳 미만이면 전체 상장사 기준). 예측이 아니라 지금 순위예요.
       </p>
       <p className="muted" style={{ margin: "12px 0 4px" }}>
         {items.length}곳 · 예측한 회사 {predicted.length}곳 중 (예측하지 않은 {data.companies.length - predicted.length}곳은 빠짐) · 업종보다 더 늘 가능성이 높은 순
@@ -272,6 +270,7 @@ function Src({ label, rcept_no, filed }: { label: string; rcept_no: string | nul
 function Card({ id, data, watch, toggle, back, open }: { id: string; data: GrowthData; watch: string[]; toggle: (id: string) => void; back: () => void; open: (id: string) => void }) {
   const [d, setD] = useState<Detail | null>(null);
   const [err, setErr] = useState("");
+  const [fold, setFold] = useState<Fold | null>(null);
   useEffect(() => {
     let live = true;
     getJson<Detail>(`/api/growth/company?id=${encodeURIComponent(id)}`).then((r) => {
@@ -316,6 +315,17 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
   const q1Now = card?.q1.years.find((y) => y.year === next);
   const groupTitle = { annual: `${d.year}년 사업보고서`, q1: `${next}년 1분기 보고서`, q3: `${d.year}년 3분기 보고서`, season: "과거 계절 패턴 (최근 3년 1분기 비중)" };
 
+  const cautions = card ? cautionTexts(d.band!, d.held, card.cautions) : [];
+  const current = d.latestYear === null || d.year === d.latestYear;
+  const facts = ok ? [firstFact(p!.path[0]), pastLine(d.band!, d.held, bandRate(model?.band_rates, d.band!))].filter((x): x is string => !!x) : [];
+  const ranks = d.fiveAxes ? rankSummary(d.fiveAxes.axes) : null;
+  const FOLDS: [Fold, string][] = [
+    ["path", "판단 과정"],
+    ["prev", "작년과 비교"],
+    ["peers", "같은 업종 회사"],
+    ["all", "모든 숫자"],
+  ];
+
   return (
     <div className="stack">
       <section className="art">
@@ -336,72 +346,70 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
           </p>
         ) : (
           <>
-            <div className={`verdict ${d.band}`}>
-              <b>{conclusion(d.band!, next, d.held)}</b>
-              <span>{rateLine(d.band!, d.held, bandRate(model?.band_rates, d.band!), row!.features.q1_rel ?? null)}</span>
-            </div>
-            <p style={{ margin: "0 0 6px" }}>{MEANING}</p>
-            <p className="muted" style={{ margin: 0 }}>
-              {basisLine(next, row!.predictAt)} · {scheduleLine(next)}
+            <p className={`verdict ${d.band}`}>
+              <b>{conclusion(d.band!, next, d.held, current)}</b>
             </p>
-            {d.latestYear !== null && d.year! < d.latestYear && (
-              <p className="muted" style={{ margin: "4px 0 0" }}>
-                {d.latestYear}년 사업보고서가 {d.latestYear + 1}년 1분기 기한까지 나오지 않아 1년 전 기준의 예측이에요.
-              </p>
-            )}
-            {card &&
-              cautionTexts(d.band!, d.held, card.cautions).map((t) => (
-                <p className="caution" key={t}>
-                  {t}
-                </p>
+            <ul className="facts">
+              {facts.map((t) => (
+                <li key={t}>{t}</li>
               ))}
+            </ul>
+            {cautions[0] && <p className="caution">{cautions[0]}</p>}
+            {ranks && <p className="ranks">{ranks}</p>}
+            <div className="folds" role="group" aria-label="자세히 보기">
+              {FOLDS.map(([k, t]) => (
+                <button key={k} type="button" className="fold" aria-expanded={fold === k} onClick={() => setFold(fold === k ? null : k)}>
+                  {fold === k ? "▾" : "▸"} {t}
+                </button>
+              ))}
+            </div>
           </>
         )}
       </section>
 
-      {ok && d.fiveAxes && <FiveAxes ax={d.fiveAxes} band={d.band!} held={d.held} />}
-
-      {ok && (
+      {ok && fold === "path" && (
         <section className="art">
-          <h3 className="h3" style={{ marginTop: 0 }}>
-            이렇게 본 이유
-          </h3>
-          <ul className="reasons">
-            {reasons(p!.path, row!.features, next).map((t) => (
-              <li key={t}>{t}</li>
+          <ol className="qa">
+            {questions(p!.path).map((x, i) => (
+              <li key={i}>
+                <span>{x.q}</span>
+                <span className="ans">→ {x.a}</span>
+              </li>
             ))}
-          </ul>
-          {card && (
-            <>
-              <p className="tag" style={{ marginTop: 16 }}>
-                최근 3년 1분기 매출 ({card.q1.div} 기준)
-              </p>
-              <table className="tb">
-                <thead>
-                  <tr>
-                    {card.q1.years.slice(1).map((y) => (
-                      <th key={y.year}>{y.year}년 1분기</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    {card.q1.years.slice(1).map((y) => (
-                      <td key={y.year}>{money(y.revenue)}</td>
-                    ))}
-                  </tr>
-                </tbody>
-              </table>
-            </>
-          )}
+          </ol>
+          <p className="leaf">{leafLine(p!.samples, p!.companies, p!.ratio)}</p>
         </section>
       )}
 
-      {ok && card && (
+      {ok && fold === "prev" && card && (
         <section className="art">
-          <h3 className="h3" style={{ marginTop: 0 }}>
-            업종 비교
-          </h3>
+          <p className="tag" style={{ marginTop: 0 }}>
+            최근 3년 1분기 매출 ({card.q1.div} 기준)
+          </p>
+          <table className="tb">
+            <thead>
+              <tr>
+                {card.q1.years.slice(1).map((y) => (
+                  <th key={y.year}>{y.year}년 1분기</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                {card.q1.years.slice(1).map((y) => (
+                  <td key={y.year}>{money(y.revenue)}</td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+          <p className="muted" style={{ marginTop: 8, fontSize: 14 }}>
+            최근 3년 같은 분기 매출이에요. 작년이 유난히 낮았다면 올해 증가율이 크게 보일 수 있어요.
+          </p>
+        </section>
+      )}
+
+      {ok && fold === "peers" && card && (
+        <section className="art">
           <p style={{ margin: "0 0 16px" }}>
             {next}년 1분기 매출 증가율(1년 전 같은 때보다): 이 회사 <b>{signed(row!.features.q1_g)}</b> · {card.peers.scope === "업종" ? "업종" : "전체 상장사"} 중앙값 <b>{signed(card.peers.median)}</b>
           </p>
@@ -435,13 +443,28 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
               )}
             </>
           )}
+          {d.fiveAxes && <FiveAxes ax={d.fiveAxes} band={d.band!} held={d.held} />}
         </section>
       )}
 
-      {row && d.year !== null && (
-        <section className="art">
-          <details className="all">
-            <summary>모든 숫자 보기</summary>
+      {fold === "all" && row && d.year !== null && (
+        <section className="art all">
+          {cautions.length > 1 && (
+            <>
+              <p className="tag" style={{ marginTop: 0 }}>
+                다른 주의
+              </p>
+              {cautions.slice(1).map((t) => (
+                <p className="caution" key={t}>
+                  {t}
+                </p>
+              ))}
+            </>
+          )}
+          <p className="muted" style={{ marginTop: cautions.length > 1 ? 12 : 0 }}>
+            {basisLine(next, row.predictAt)} · {scheduleLine(next)}. {MEANING}
+            {!current && d.latestYear !== null ? ` ${d.latestYear}년 사업보고서가 ${d.latestYear + 1}년 1분기 기한까지 나오지 않아 1년 전 기준의 예측이에요.` : ""}
+          </p>
             {GROUPS.map((g) => (
               <div key={g.key} style={{ marginTop: 16 }}>
                 <p className="tag" style={{ marginBottom: 4 }}>
@@ -529,10 +552,8 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
             <p className="muted" style={{ marginTop: 8 }}>
               {NUMBERS_NOTE} 1분기 표는 {card?.q1.div ?? "연결"} 기준이고, 예측 시점({row ? date(row.predictAt) : "없음"}) 전까지 제출된 숫자만 씁니다.
             </p>
-          </details>
-        </section>
+                  </section>
       )}
-
     </div>
   );
 }
@@ -618,8 +639,7 @@ export default function App() {
         </main>
         {/* 카드·홈 바닥 (12/18 사용자 결정: 두 줄만) */}
         <footer>
-          {data?.model && <p style={{ margin: "0 0 6px", color: "var(--ink)" }}>{accuracyLine(data.model.test.accuracy)}</p>}
-          <p style={{ margin: 0 }}>{DISCLAIMER}</p>
+          <p style={{ margin: 0 }}>{data?.model ? accuracyLine(data.model.test.accuracy) : DISCLAIMER}</p>
         </footer>
       </div>
     </>

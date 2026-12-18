@@ -9,13 +9,24 @@
 // 상·중·하: 순위 ≤ N/3 상, > 2N/3 하, 그 사이 중. 업종에 값 있는 회사가 5곳 미만이면 전체 상장사 기준 백분위(위와 같은 3등분).
 import { MIN_INDUSTRY, type FeatureRow } from "./features";
 
+// 이름은 12/18 사용자 결정으로 쉬운 말로 바꿨다 (예전: 매출 출발·매출 흐름·수익성·수익성 변화·재무 안정성)
 export const AXES = [
-  { key: "start", name: "매출 출발", better: "high" },
-  { key: "flow", name: "매출 흐름", better: "high" },
-  { key: "margin", name: "수익성", better: "high" },
-  { key: "marginChg", name: "수익성 변화", better: "high" },
-  { key: "stability", name: "재무 안정성", better: "low" },
+  { key: "start", name: "올해 1분기 매출 증가", chip: "1분기 매출 증가 상위", better: "high" },
+  { key: "flow", name: "최근 1년 매출 증가", chip: "최근 1년 매출 증가 상위", better: "high" },
+  { key: "margin", name: "이익률", chip: "이익률 상위", better: "high" },
+  { key: "marginChg", name: "이익률 변화", chip: "이익률 개선 상위", better: "high" },
+  { key: "stability", name: "빚 부담", chip: "빚 부담 적음", better: "low" },
 ] as const;
+/** 화면의 상·중·하 */
+export const LEVEL_TEXT: Record<"상" | "중" | "하", string> = { 상: "상위", 중: "중간", 하: "하위" };
+/** 펼치면 숫자 아래에 붙는 뜻 */
+export const AXIS_MEANING: Record<string, string> = {
+  start: "같은 업종 회사들보다 올해 매출이 빨리 늘고 있는지 봐요. 순위가 높을수록 빨리 늘고 있다는 뜻이에요.",
+  flow: "한 분기가 아니라 최근 1년 동안 매출이 꾸준히 늘었는지 봐요. 순위가 높을수록 꾸준히 늘었다는 뜻이에요.",
+  margin: "매출 100원을 팔아 영업이익을 얼마나 남기는지 봐요. 순위가 높을수록 많이 남긴다는 뜻이에요.",
+  marginChg: "작년 같은 분기보다 이익률이 좋아졌는지 봐요. 순위가 높을수록 더 많이 좋아졌다는 뜻이에요.",
+  stability: "자본에 비해 빚이 얼마나 많은지 봐요. 빚이 적을수록 순위가 높아요.",
+};
 export type AxisKey = (typeof AXES)[number]["key"];
 export type Level = "상" | "중" | "하";
 /** 축 값과 설명에 쓰는 재료 */
@@ -115,7 +126,7 @@ export function axisLine(key: AxisKey, p: AxisParts): string {
       if (p.q4_g === null && p.g1 === null) return "최근 매출 증가율을 계산할 자료가 없어요";
       const a = p.q4_g === null ? "직전 4분기 매출 자료 없음" : `직전 4분기 매출 ${pc(p.q4_g)}`;
       const b = p.g1 === null ? "작년 연간 매출 자료 없음" : `작년 연간 매출 ${pc(p.g1)}`;
-      return `${a}, ${b} (전년 대비, 둘의 평균으로 순위)`;
+      return `${a}, ${b} (작년 대비, 둘의 평균으로 순위를 매겼어요)`;
     }
     case "margin":
       return p.q1_margin === null ? "1분기 영업이익률을 계산할 자료가 없어요" : `올해 1분기 매출 100원당 영업이익이 ${pv(p.q1_margin)}원이에요`;
@@ -130,10 +141,25 @@ export function axisLine(key: AxisKey, p: AxisParts): string {
 }
 
 /** 예측 결론과 축 결과가 엇갈리면 한 줄 요약 (12/18 사용자 결정: 수익성 축 하나만, 성장 쪽인데 1분기 영업이익률이 하위일 때만).
- *  예: "매출은 더 늘 가능성이 높지만 수익성은 업종 하위예요". 업종 회사가 5곳 미만이면 "전체 상장사 기준 하위" */
+ *  예: "매출은 더 늘 것 같지만 이익률은 업종 하위예요". 업종 회사가 5곳 미만이면 "전체 상장사 기준 하위" */
 export function mismatchLine(band: "up" | "down" | "unclear", held: boolean, axes: AxisRank[]): string | null {
   if (held || band !== "up") return null;
   const m = axes.find((a) => a.key === "margin");
   if (!m || m.level !== "하") return null;
-  return `매출은 더 늘 가능성이 높지만 수익성은 ${m.scope === "업종" ? "업종" : "전체 상장사 기준"} 하위예요`;
+  return `매출은 더 늘 것 같지만 이익률은 ${m.scope === "업종" ? "업종" : "전체 상장사 기준"} 하위예요`;
+}
+
+/** 카드 첫 화면 한 줄 (12/18 사용자 결정): "같은 업종 10곳 중 · 1분기 매출 6위 · 이익률 3위 · 빚 부담 많은 편" */
+export function rankSummary(axes: AxisRank[]): string | null {
+  const by = (k: AxisKey) => axes.find((a) => a.key === k);
+  const shown = [by("start"), by("margin"), by("stability")].filter((a): a is AxisRank => !!a);
+  if (!shown.some((a) => a.scope !== null)) return null;
+  const inInd = shown.filter((a) => a.scope === "업종");
+  const prefix = inInd.length ? `같은 업종 ${Math.max(...inInd.map((a) => a.n))}곳 중` : "전체 상장사 기준";
+  const pos = (a: AxisRank, name: string) =>
+    a.scope === null ? `${name} 자료 없음` : a.scope === "업종" ? `${name} ${a.rank}위` : `${name} 상위 ${a.topPct}%${inInd.length ? "(전체 기준)" : ""}`;
+  const items = [pos(shown[0], "1분기 매출"), pos(shown[1], "이익률")];
+  const st = shown[2];
+  if (st.level) items.push(`빚 부담 ${st.level === "상" ? "적은 편" : st.level === "하" ? "많은 편" : "보통"}`);
+  return `${prefix} · ${items.join(" · ")}`;
 }

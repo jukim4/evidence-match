@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { AXES, axisLine, axisValues, levelOf, mismatchLine, rankIn, rankText, type AxisRank } from "@/lib/axes";
+import { AXES, axisLine, axisValues, levelOf, mismatchLine, rankIn, rankSummary, rankText, type AxisRank } from "@/lib/axes";
 import type { FeatureRow } from "@/lib/features";
 import { companyDetail, growthData } from "@/lib/growth";
 
@@ -37,6 +37,11 @@ describe("순위와 3등분", () => {
 });
 
 describe("문장", () => {
+  it("첫 화면 순위 한 줄: 같은 업종 N곳 중 · 1분기 매출 M위 · 이익률 M위 · 빚 부담", () => {
+    const r = (key: AxisRank["key"], rank: number, level: AxisRank["level"], n = 10, scope: AxisRank["scope"] = "업종"): AxisRank => ({ ...ax(key, level, scope), n, rank, topPct: scope === "전체" ? 20 : null });
+    expect(rankSummary([r("start", 6, "중"), r("flow", 6, "중"), r("margin", 3, "상", 9), r("marginChg", 2, "상"), r("stability", 7, "하")])).toBe("같은 업종 10곳 중 · 1분기 매출 6위 · 이익률 3위 · 빚 부담 많은 편");
+    expect(rankSummary([r("start", 2, "상", 600, "전체"), r("flow", 1, "상"), r("margin", 9, "중", 600, "전체"), r("marginChg", 1, "상"), r("stability", 1, "상", 600, "전체")])).toBe("전체 상장사 기준 · 1분기 매출 상위 20% · 이익률 상위 20% · 빚 부담 적은 편");
+  });
   it("업종 N곳 중 M위 / 전체 상장사 기준 / 자료 없음", () => {
     expect(rankText({ ...ax("start", "상"), n: 12, rank: 3 })).toBe("업종 12곳 중 3위");
     expect(rankText({ ...ax("start", "상", "전체"), topPct: 20 })).toBe("전체 상장사 기준 상위 20% (업종 회사가 5곳 미만)");
@@ -45,8 +50,8 @@ describe("문장", () => {
   });
   it("엇갈림 한 줄: 성장 쪽인데 수익성(1분기 영업이익률) 하위일 때만", () => {
     const axes = [ax("start", "상"), ax("margin", "하"), ax("stability", "중")];
-    expect(mismatchLine("up", false, axes)).toBe("매출은 더 늘 가능성이 높지만 수익성은 업종 하위예요");
-    expect(mismatchLine("up", false, [ax("margin", "하", "전체")])).toBe("매출은 더 늘 가능성이 높지만 수익성은 전체 상장사 기준 하위예요");
+    expect(mismatchLine("up", false, axes)).toBe("매출은 더 늘 것 같지만 이익률은 업종 하위예요");
+    expect(mismatchLine("up", false, [ax("margin", "하", "전체")])).toBe("매출은 더 늘 것 같지만 이익률은 전체 상장사 기준 하위예요");
     expect(mismatchLine("up", false, [ax("marginChg", "하"), ax("stability", "하")])).toBeNull(); // 다른 축은 보지 않음
     expect(mismatchLine("down", false, [ax("margin", "상")])).toBeNull(); // 비성장 쪽은 없음
     expect(mismatchLine("up", false, [ax("start", "하")])).toBeNull();

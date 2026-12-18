@@ -79,7 +79,8 @@ export type CardInfo = {
   q3: { year: number; filed: string | null; rcept_no: string | null } | null; // t년 3분기 보고서 (직전 4분기 증가율 재료)
   // t+1년 1분기 업종 중앙값(ind_q1_med)에 들어간 회사. scope 전체면 list는 비운다 (같은 업종 5곳 미만)
   peers: { scope: "업종" | "전체"; n: number; median: number | null; list: { companyId: string; name: string; q1g: number; revenue: number | null }[] };
-  cautions: { opLoss: boolean; lowBase: boolean };
+  // 주의 (12/18): 작년 영업적자, 작년 1분기 낮음, 1분기 매출 2배 이상(up)·절반 이하(down), 업종 1분기 중앙값이 전체와 50%p 넘게 다름
+  cautions: { opLoss: boolean; lowBase: boolean; bigChange: "up" | "down" | null; oddIndustry: { median: number; all: number } | null };
 };
 
 export type Detail = Summary & {
@@ -110,7 +111,7 @@ export type GrowthData = {
   signals: { up: Signal[]; down: Signal[] };
 };
 
-/** 홈 목록 규칙: 그 칸(보류 제외)·가장 최근 기준연도·주의 문구(작년 1분기 낮음, 작년 영업적자) 없음, 계절성 보정 업종 대비 증가율 순 (더 늘: 큰 순, 덜 늘: 작은 순) */
+/** 홈 목록 규칙: 그 칸(보류 제외)·가장 최근 기준연도·주의 문구(작년 1분기 낮음, 작년 영업적자, 숫자 크게 바뀜, 업종 중앙값 튐) 없음, 계절성 보정 업종 대비 증가율 순 (더 늘: 큰 순, 덜 늘: 작은 순) */
 export const SIGNAL_N = 5;
 
 type EvalQ1x = {
@@ -282,6 +283,11 @@ function modelInfo(src: Source): ModelInfo | null {
 
 /** 작년 1분기가 그 전 2년 평균보다 이만큼 이상 낮으면 주의 문구 (12/18 사용자 결정) */
 export const LOW_BASE = 0.2;
+/** 1분기 매출 증가율이 이 이상(2배)이거나 이 이하(절반)면 "숫자가 크게 바뀜" 주의 (12/18 사용자 결정) */
+export const BIG_UP = 1;
+export const BIG_DOWN = -0.5;
+/** 업종 1분기 중앙값이 전체 상장사 1분기 중앙값과 이만큼 넘게 다르면 "업종 비교가 맞지 않을 수 있음" 주의 (12/18, 지금은 업종 66만) */
+export const ODD_INDUSTRY = 0.5;
 
 /** 회사 카드 표시 자료: 1분기 매출 표, 업종 비교 회사 목록, 주의 문구. 계산 규칙은 lib/features-q1.ts와 같다 */
 export function cardInfo(co: CompanyFin, row: FeatureRow, all: CompanyFin[], card: Record<string, CardQ1>): CardInfo {
@@ -311,6 +317,9 @@ export function cardInfo(co: CompanyFin, row: FeatureRow, all: CompanyFin[], car
   const same = vals.filter((x) => industry2(x.c.induty_code) === ind);
   const scope = same.length >= MIN_INDUSTRY ? ("업종" as const) : ("전체" as const);
   const use = scope === "업종" ? same : vals;
+  const q1g = row.features?.q1_g ?? null;
+  const indMed = median(use.map((x) => x.g));
+  const allMed = median(vals.map((x) => x.g));
   const revOf = (c: CompanyFin) => {
     const y = c.years[String(t)];
     return y && y.filed && y.filed <= asOf ? y.revenue : null;
@@ -321,10 +330,15 @@ export function cardInfo(co: CompanyFin, row: FeatureRow, all: CompanyFin[], car
     peers: {
       scope,
       n: use.length,
-      median: median(use.map((x) => x.g)),
+      median: indMed,
       list: scope === "업종" ? same.map((x) => ({ companyId: x.c.companyId, name: x.c.name, q1g: x.g, revenue: revOf(x.c) })).sort((p, q) => (q.revenue ?? -Infinity) - (p.revenue ?? -Infinity)) : [],
     },
-    cautions: { opLoss: oi !== null && oi !== undefined && oi < 0, lowBase },
+    cautions: {
+      opLoss: oi !== null && oi !== undefined && oi < 0,
+      lowBase,
+      bigChange: q1g === null ? null : q1g >= BIG_UP ? "up" : q1g <= BIG_DOWN ? "down" : null,
+      oddIndustry: scope === "업종" && indMed !== null && allMed !== null && Math.abs(indMed - allMed) > ODD_INDUSTRY ? { median: indMed, all: allMed } : null,
+    },
   };
 }
 
@@ -353,7 +367,7 @@ function signals(c: Omit<NonNullable<typeof cache>, "signals">, latest: number |
       const f = row.features;
       if (f.est_rel === null || f.est_rel === undefined) continue;
       const k = cardInfo(co, row, all, c.src.card).cautions;
-      if (k.lowBase || k.opLoss) continue;
+      if (k.lowBase || k.opLoss || k.bigChange || k.oddIndustry) continue;
       const m = c.axes.get(s.companyId)?.axes.find((a) => a.key === "margin");
       out.push({ companyId: s.companyId, name: s.name, induty_code: s.induty_code, q1_g: f.q1_g ?? null, ind_q1_med: f.ind_q1_med ?? null, est_rel: f.est_rel, margin: m?.level ?? null, marginScope: m?.scope ?? null });
     }

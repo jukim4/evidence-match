@@ -48,6 +48,7 @@ export type Step = {
   threshold: number;
   left: boolean; // 왼쪽(값 <= 기준)으로 갔는지
   missing: boolean; // 값이 없어 학습 때 정해진 쪽으로 갔는지
+  toward: "up" | "down"; // 이 답이 보낸 쪽: 간 갈래의 학습 성장 비율이 다른 갈래보다 높으면 더 늘 쪽 (12/18 질문·답 화면)
 };
 
 export type Prediction = {
@@ -74,9 +75,11 @@ export function predict(tree: Tree, features: Partial<Record<AnyFeature, number 
     const v = features[n.feature];
     const missing = v === null || v === undefined || Number.isNaN(v);
     const left = missing ? !!n.missing_left : (v as number) <= n.threshold;
-    path.push({ feature: n.feature, label: tree.labels[n.feature] || n.feature, value: missing ? null : (v as number), threshold: n.threshold, left, missing });
     const next = byId.get(left ? n.left : n.right);
     if (!next) throw new Error(`트리 규칙에 ${left ? n.left : n.right}번 마디가 없습니다.`);
+    const other = byId.get(left ? n.right : n.left);
+    const toward = other && next.ratio < other.ratio ? "down" : "up";
+    path.push({ feature: n.feature, label: tree.labels[n.feature] || n.feature, value: missing ? null : (v as number), threshold: n.threshold, left, missing, toward });
     n = next;
   }
   const held = path.some((s) => s.missing && HOLD_IF_MISSING.includes(s.feature));

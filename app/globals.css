@@ -217,3 +217,22 @@ a.nl{text-decoration:none}
 /* 홈 신호 목록 (12/18) */
 .row.sig-row{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:600px){.row.sig-row{grid-template-columns:minmax(0,1fr)}.row.sig-row .lv{justify-self:start;margin:0 0 8px 4px}}
+/* 판단 나무가 이 회사에 물은 질문 (12/18) */
+.qa{margin:0;padding-left:22px}
+.qa li{padding:6px 0;font-size:15px}
+.qa .ans{display:block;color:var(--slate);margin-top:2px}
+.qa .ans b{font-weight:500;margin-left:6px}
+.qa .ans b.up{color:#0e3d7e}
+.qa .ans b.down{color:var(--sienna)}
+.leaf{margin:10px 0 0;font-size:15px;font-weight:500}
+.axd{margin-top:4px}
+.axd summary{cursor:pointer;font-size:13px;color:var(--slate)}
+.axd p{margin:4px 0 0;font-size:14px}
+/* 카드 첫 화면 최소 (12/18) */
+.verdict{margin:12px 0 10px}
+.facts{margin:0 0 8px;padding-left:20px}
+.facts li{padding:2px 0;font-size:15px}
+.ranks{margin:10px 0 0;font-size:14px;color:var(--slate)}
+.folds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.fold{height:34px;padding:0 14px;border-radius:9999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.fold[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}

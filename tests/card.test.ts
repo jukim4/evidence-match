@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { accuracyLine, basisLine, cautionTexts, conclusion, homeBasisLine, rateLine, reasons, scheduleLine } from "@/lib/card-text";
+import { accuracyLine, basisLine, cautionTexts, conclusion, easyFraction, firstFact, homeBasisLine, leafLine, pastLine, questions, scheduleLine } from "@/lib/card-text";
 import type { FeatureRow } from "@/lib/features";
 import type { CardQ1 } from "@/lib/features-q1";
 import type { CompanyFin } from "@/lib/financials";
@@ -10,39 +10,53 @@ import { cardInfo, companyDetail, growthData } from "@/lib/growth";
 import type { Step } from "@/lib/tree";
 
 describe("카드 문장", () => {
-  it("결론은 그해 연간 매출로 말한다", () => {
-    expect(conclusion("up", 2026)).toBe("2026년 연간 매출이 업종보다 더 늘 가능성이 높아요");
-    expect(conclusion("down", 2026)).toBe("2026년 연간 매출이 업종보다 덜 늘 가능성이 높아요");
+  it("결론 (큰 글씨): 올해 매출, 업종보다 많이/적게 늘 것 같아요", () => {
+    expect(conclusion("up", 2026)).toBe("올해 매출, 업종보다 많이 늘 것 같아요");
+    expect(conclusion("down", 2026)).toBe("올해 매출, 업종보다 적게 늘 것 같아요");
+    expect(conclusion("down", 2025, false, false)).toBe("2025년 매출, 업종보다 적게 늘 것 같아요"); // 1년 전 기준 예측
     expect(conclusion("unclear", 2026)).toBe("업종과 비슷하게 움직이고 있어요");
     expect(conclusion("unclear", 2026, true)).toBe("판단하기 어려워요"); // 1분기 자료 부족 보류는 그대로
   });
-  it("과거 비율은 10곳 중 약 N곳 (성장 쪽 75.1%, 비성장 쪽 22.6% → 8곳)", () => {
-    expect(rateLine("up", false, 0.7514)).toContain("10곳 중 약 8곳");
-    expect(rateLine("down", false, 0.2263)).toContain("10곳 중 약 8곳");
-    expect(rateLine("unclear", false, 0.461)).toBe("1분기 매출 증가율이 업종 중앙값과 가까워, 올해 업종보다 더 늘지 덜 늘지는 반반이었어요");
-    expect(rateLine("unclear", false, 0.461, 0.1)).toContain("업종 중앙값과 가까워"); // 10%p까지는 가깝다
-    expect(rateLine("unclear", false, 0.461, -0.12)).toBe("1분기 매출은 업종과 차이가 있지만, 평소 계절 패턴을 감안한 올해 연간 추정치는 업종과 비슷해 더 늘지 덜 늘지는 반반이었어요");
-    expect(rateLine("unclear", true, 0.461, 0.3)).toBe("1분기 자료가 부족해 판단하지 않았어요");
-    expect(rateLine("unclear", true, 0.461)).toBe("1분기 자료가 부족해 판단하지 않았어요");
+  it("근거 둘째 줄: 쉬운 분수 (성장 쪽 75.6% → 4곳 중 3곳, 비성장 쪽 23.5% → 4곳 중 3곳이 덜 늘었음)", () => {
+    expect(easyFraction(0.7565)).toEqual([3, 4]);
+    expect(easyFraction(0.5)).toEqual([1, 2]);
+    expect(easyFraction(0.34)).toEqual([1, 3]);
+    expect(easyFraction(0.87)).toEqual([9, 10]);
+    expect(pastLine("up", false, 0.7565)).toBe("과거 같은 판단을 받은 회사 4곳 중 3곳이 실제로 업종보다 더 늘었어요");
+    expect(pastLine("down", false, 0.2354)).toBe("과거 같은 판단을 받은 회사 4곳 중 3곳이 실제로 업종보다 덜 늘었어요");
+    expect(pastLine("unclear", false, 0.4843)).toBe("과거 같은 판단을 받은 회사 중 업종보다 더 늘었던 곳은 절반쯤이었어요");
+    expect(pastLine("unclear", true, 0.4843)).toBeNull();
+  });
+  it("근거 첫째 줄: 판단 나무 첫 질문의 숫자", () => {
+    const st = (feature: Step["feature"], value: number | null): Step => ({ feature, label: feature, value, threshold: 0, left: true, missing: value === null, toward: "down" });
+    expect(firstFact(st("est_rel", -0.104153))).toBe("1분기 실적으로 어림한 올해 매출 증가율이 업종보다 10.4%p 낮아요");
+    expect(firstFact(st("est_rel", 0.138))).toBe("1분기 실적으로 어림한 올해 매출 증가율이 업종보다 13.8%p 높아요");
+    expect(firstFact(st("est_rel", null))).toBe("1분기 자료가 부족해 판단하지 않았어요");
   });
   it("기준 시점", () => expect(basisLine(2026, "20260516")).toBe("2026년 1분기 보고서 기준 (5월 16일)"));
   it("다음 갱신·결과 확인 시점과 홈 기준 줄, 바닥 한 줄", () => {
-    expect(scheduleLine(2026)).toBe("다음 갱신 2027년 5월 · 실제 결과 확인 2027년 3월(2026년 사업보고서)");
-    expect(homeBasisLine(2026, "20260516")).toBe("기준: 2026년 1분기 보고서(5월 16일) · 다음 갱신 2027년 5월 · 실제 결과 확인 2027년 3월(2026년 사업보고서)");
-    expect(accuracyLine(0.7356)).toBe("과거 시험에서 약 74% 맞혔어요");
+    expect(scheduleLine(2026)).toBe("2027년 3월에 결과 확인, 5월에 새로 예측");
+    expect(homeBasisLine(2026, "20260516")).toBe("2026년 1분기 보고서 기준 (5월 16일) · 2027년 3월에 결과 확인, 5월에 새로 예측");
+    expect(accuracyLine(0.7356)).toBe("과거 시험에서 약 74% 맞혔어요 · DART 공시 기준, 투자 권유가 아닙니다");
   });
-  it("주의 문구: 적자 문장은 성장 쪽에서만 '매출은 늘 가능성이 높지만'", () => {
-    expect(cautionTexts("up", false, { opLoss: true, lowBase: true })).toEqual(["매출은 늘 가능성이 높지만, 작년에 영업적자였어요", "작년 1분기가 평소보다 낮아 올해 증가율이 크게 보일 수 있어요"]);
+  it("주의 문구는 중요한 순서: 업종 비교 안 맞음 > 숫자 크게 바뀜 > 작년 1분기 낮음 > 작년 영업적자", () => {
+    expect(cautionTexts("up", false, { opLoss: true, lowBase: true })).toEqual(["작년 1분기가 평소보다 낮아 올해 증가율이 크게 보일 수 있어요", "매출은 늘 것 같지만, 작년에 영업적자였어요"]);
     expect(cautionTexts("down", false, { opLoss: true, lowBase: false })).toEqual(["작년에 영업적자였어요"]);
+    const all = cautionTexts("down", false, { opLoss: true, lowBase: true, bigChange: "down", oddIndustry: { median: 1.257, all: 0.041 } });
+    expect(all[0]).toBe("이 업종은 1분기 매출 증가율 중앙값이 125.7%로 전체(4.1%)와 크게 달라, 업종 비교가 맞지 않을 수 있어요");
+    expect(all[1]).toBe("1분기 매출이 작년의 절반 아래로 줄었어요. 인수·분할이나 일시적인 요인 때문일 수 있어요");
+    expect(cautionTexts("up", false, { opLoss: false, lowBase: false, bigChange: "up" })[0]).toBe("1분기 매출이 작년의 2배 넘게 늘었어요. 인수·분할이나 일시적인 요인 때문일 수 있어요");
   });
-  it("이유: 같은 특징이 두 번이면 한 문장, 기준값은 말하지 않는다", () => {
-    const st = (feature: Step["feature"], value: number, threshold: number): Step => ({ feature, label: feature, value, threshold, left: value <= threshold, missing: false });
-    const f = { q1_g: 0.341781, q1_rel: 0.312661, est_rel: 0.138086 } as unknown as FeatureRow["features"];
-    const r = reasons([st("est_rel", 0.138086, 0.00048), st("q1_rel", 0.312661, 0.048), st("est_rel", 0.138086, 0.1188)], f, 2026);
-    expect(r).toHaveLength(2);
-    expect(r[0]).toContain("13.8%p 높아요");
-    expect(r[1]).toBe("2026년 1분기 매출이 1년 전보다 34.2% 늘었어요. 같은 업종 중앙값보다 31.3%p 높아요.");
-    expect(r.join(" ")).not.toMatch(/0\.0|11\.9|4\.8|기준/);
+  it("판단 나무 질문·답: 기준과 답, 보낸 쪽 (카카오 경로)", () => {
+    const st = (feature: Step["feature"], value: number | null, threshold: number, left: boolean, toward: "up" | "down"): Step => ({ feature, label: feature, value, threshold, left, missing: value === null, toward });
+    const q = questions([st("est_rel", -0.104153, 0.0001, true, "down"), st("q1_rel", -0.014284, -0.0213, false, "up"), st("q1_share", 0.237668, 0.2464, true, "down")]);
+    expect(q[0]).toEqual({ q: "1분기 실적으로 어림한 올해 매출 증가율이 업종보다 앞섰나요?", a: "아니요 (10.4%p 뒤짐)", toward: "down" });
+    expect(q[1]).toEqual({ q: "1분기 매출 증가율이 업종보다 2.1%p 넘게 뒤졌나요?", a: "아니요 (1.4%p 뒤짐)", toward: "up" });
+    expect(q[2]).toEqual({ q: "평소 1분기 매출이 1년 매출의 24.6%보다 작은 편인가요?", a: "예 (23.8%)", toward: "down" });
+    expect(questions([st("accel", -0.4, -0.2935, true, "down")])[0].q).toBe("1분기 매출 증가율이 작년 연간 증가율보다 29.3%p 넘게 낮았나요?");
+    expect(questions([st("q1_rel", null, 0.0267, true, "down")])[0].a).toBe("자료 없음");
+    expect(leafLine(251, 200, 0.3267)).toBe("과거에 같은 답을 한 사례 251건(회사 200곳) 중 33%만 업종보다 더 늘었어요");
+    expect(leafLine(436, 305, 0.8945)).toBe("과거에 같은 답을 한 사례 436건(회사 305곳) 중 89%가 업종보다 더 늘었어요");
   });
 });
 
@@ -57,8 +71,24 @@ describe("작년 1분기 낮음 주의 (그 전 2년 평균보다 20% 이상 낮
   const row = { year: 2025 } as FeatureRow;
   it("79 < 0.8 × 100 이면 주의, 81이면 아님. 적자도 표시", () => {
     const a = co("a", "51", 10);
-    expect(cardInfo(a, row, [a], { a: q(100, 100, 79, 100) }).cautions).toEqual({ opLoss: true, lowBase: true });
+    expect(cardInfo(a, row, [a], { a: q(100, 100, 79, 100) }).cautions).toMatchObject({ opLoss: true, lowBase: true });
     expect(cardInfo(a, row, [a], { a: q(100, 100, 81, 100) }).cautions.lowBase).toBe(false);
+  });
+  it("1분기 2배 이상·절반 이하면 숫자 크게 바뀜, 업종 중앙값이 전체와 50%p 넘게 다르면 업종 비교 주의", () => {
+    const f = (g: number) => ({ year: 2025, features: { q1_g: g } }) as unknown as FeatureRow;
+    const a = co("a", "51", 10);
+    const one = { a: q(100, 100, 100, 110) };
+    expect(cardInfo(a, f(1), [a], one).cautions.bigChange).toBe("up");
+    expect(cardInfo(a, f(0.99), [a], one).cautions.bigChange).toBeNull();
+    expect(cardInfo(a, f(-0.5), [a], one).cautions.bigChange).toBe("down");
+    // 업종 66 다섯 곳 +120%, 다른 업종 여섯 곳 +4% → 전체 중앙값 +4%, 업종 66은 116%p 차이
+    const fin = ["a", "b", "c", "d", "e"].map((id) => co(id, "66", 10));
+    const oth = ["f", "g", "h", "i", "j", "k"].map((id) => co(id, "20", 10));
+    const card = Object.fromEntries([...fin.map((c) => [c.companyId, q(100, 100, 100, 220)]), ...oth.map((c) => [c.companyId, q(100, 100, 100, 104)])]);
+    const k = cardInfo(fin[0], row, [...fin, ...oth], card).cautions.oddIndustry!;
+    expect(k.median).toBeCloseTo(1.2, 6);
+    expect(k.all).toBeCloseTo(0.04, 6);
+    expect(cardInfo(oth[0], row, [...fin, ...oth], card).cautions.oddIndustry).toBeNull();
   });
   it("같은 업종 5곳 미만이면 전체 중앙값이고 회사 목록은 비운다", () => {
     const cs = ["a", "b", "c", "d"].map((id) => co(id, "51", 10)).concat(["e", "f"].map((id) => co(id, "20", 10)));
@@ -99,7 +129,7 @@ describe.skipIf(!ready)("홈 신호 목록 (실제 데이터)", () => {
       const eligible = d.companies
         .filter((s) => s.status === "ok" && s.band === band && !s.held && s.year === d.latestYear)
         .map((s) => ({ s, x: companyDetail(s.companyId)! }))
-        .filter(({ x }) => !x.card!.cautions.opLoss && !x.card!.cautions.lowBase)
+        .filter(({ x }) => { const k = x.card!.cautions; return !k.opLoss && !k.lowBase && !k.bigChange && !k.oddIndustry; })
         .map(({ s, x }) => ({ id: s.companyId, est: x.rows.find((r) => r.year === s.year)!.features.est_rel ?? null }))
         .filter((e) => e.est !== null)
         .sort((a, b) => (band === "up" ? b.est! - a.est! : a.est! - b.est!));
