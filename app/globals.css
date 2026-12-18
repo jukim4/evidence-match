@@ -107,10 +107,6 @@ footer{padding:40px 0 56px;color:var(--slate);font-size:14px}
 .src a{color:var(--ink)}
 mark{background:#ffe9a8;color:inherit;border-radius:3px;padding:0 1px}
 
-/* 회사 구분·규모 */
-.facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0 0; font-size: 13px; }
-.facts dt { color: var(--slate); }
-.facts dd { margin: 0; }
 
 /* 진행 바 */
 .pbar{font-size:14px;color:var(--slate);margin:12px 0 0}
@@ -230,9 +226,10 @@ a.nl{text-decoration:none}
 .axd p{margin:4px 0 0;font-size:14px}
 /* 카드 첫 화면 최소 (12/18) */
 .verdict{margin:12px 0 10px}
-.facts{margin:0 0 8px;padding-left:20px}
-.facts li{padding:2px 0;font-size:15px}
-.ranks{margin:10px 0 0;font-size:14px;color:var(--slate)}
+/* 근거 두 줄: 세로 목록, 각 줄 전체 폭, 길면 줄바꿈 (12/18: 예전 dl용 2칸 grid 규칙이 남아 가로로 겹치던 문제) */
+.facts{display:block;margin:0 0 8px;padding-left:20px;list-style:disc}
+.facts li{display:list-item;padding:2px 0;font-size:15px;line-height:1.5;white-space:normal;word-break:keep-all;overflow-wrap:break-word}
+.ranks{display:block;margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--slate);white-space:normal;word-break:keep-all;overflow-wrap:break-word}
 .folds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .fold{height:34px;padding:0 14px;border-radius:9999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
 .fold[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
