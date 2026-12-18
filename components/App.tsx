@@ -67,21 +67,39 @@ function CompanyList({ items, open, watch, toggle }: { items: Summary[]; open: (
 
 // ───── 화면 ─────
 /** 홈 목록 한 줄: 회사명·업종, 1분기 매출 증가율과 업종 중앙값, 수익성 축. 누르면 카드 */
-function SignalList({ items, open }: { items: Signal[]; open: (id: string) => void }) {
+/** 홈 표 (12/18): 회사 · 1분기 매출 · 업종 · 업종과 차이(배지만 초록/빨강). 고른 5곳을 보이는 차이 순으로 정렬, 좁은 화면에서는 업종 칸 숨김 */
+function SignalTable({ items, open, dir }: { items: Signal[]; open: (id: string) => void; dir: "up" | "down" }) {
   if (!items.length) return <p className="empty">해당하는 회사가 없습니다.</p>;
+  const diff = (s: Signal) => (s.q1_g !== null && s.ind_q1_med !== null ? s.q1_g - s.ind_q1_med : null);
+  const sorted = [...items].sort((a, b) => ((diff(b) ?? -Infinity) - (diff(a) ?? -Infinity)) * (dir === "up" ? 1 : -1));
   return (
-    <div>
-      {items.map((s) => (
-        <div key={s.companyId} className="row sig-row">
-          <button type="button" className="row-main" onClick={() => open(s.companyId)}>
-            <span className="nm">{s.name}</span>
-            <span className="muted">
-              1분기 매출 {signed(s.q1_g)} (업종 {signed(s.ind_q1_med)})
-            </span>
-          </button>
-        </div>
-      ))}
-    </div>
+    <table className="sig">
+      <thead>
+        <tr>
+          <th>회사</th>
+          <th className="num">1분기 매출</th>
+          <th className="num ind">업종</th>
+          <th className="num">업종과 차이</th>
+        </tr>
+      </thead>
+      <tbody>
+        {sorted.map((s) => {
+          const d = diff(s);
+          return (
+            <tr key={s.companyId}>
+              <td>
+                <button type="button" className="lk nm" onClick={() => open(s.companyId)}>
+                  {s.name}
+                </button>
+              </td>
+              <td className="num">{signed(s.q1_g)}</td>
+              <td className="num ind">{signed(s.ind_q1_med)}</td>
+              <td className="num">{d === null ? "–" : <span className={`dif ${d >= 0 ? "pos" : "neg"}`}>{`${d > 0 ? "+" : d < 0 ? "−" : ""}${Math.abs(d * 100).toFixed(1)}%p`}</span>}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
@@ -95,17 +113,20 @@ function HomeView({ data, open, watch, toggle }: { data: GrowthData; open: (id: 
         <section className="art" style={{ marginTop: 16 }}>
           <h2 className="h3" style={{ marginTop: 0 }}>올해 매출이 업종보다 많이 늘 것 같은 회사</h2>
           {data.basis && <p className="basis">{shortBasisLine(data.basis.year)}</p>}
-          <p className="muted" style={{ margin: "0 0 8px", fontSize: 13 }}>
+          <SignalTable items={data.signals.up} open={open} dir="up" />
+          <p className="muted" style={{ margin: "8px 0 0", fontSize: 13 }}>
             작년 적자, 숫자가 크게 바뀐 회사 등은 뺐어요
           </p>
-          <SignalList items={data.signals.up} open={open} />
-          <details className="all" style={{ marginTop: 16 }}>
-            <summary>올해 매출이 업종보다 적게 늘 것 같은 회사</summary>
-            <p className="muted" style={{ margin: "8px 0", fontSize: 13 }}>
-              작년 적자, 숫자가 크게 바뀐 회사 등은 뺐어요
-            </p>
-            <SignalList items={data.signals.down} open={open} />
-          </details>
+        </section>
+      )}
+      {!q.trim() && (
+        <section className="art" style={{ marginTop: 16 }}>
+          <h2 className="h3" style={{ marginTop: 0 }}>올해 매출이 업종보다 적게 늘 것 같은 회사</h2>
+          {data.basis && <p className="basis">{shortBasisLine(data.basis.year)}</p>}
+          <SignalTable items={data.signals.down} open={open} dir="down" />
+          <p className="muted" style={{ margin: "8px 0 0", fontSize: 13 }}>
+            작년 적자, 숫자가 크게 바뀐 회사 등은 뺐어요
+          </p>
         </section>
       )}
     </>
@@ -416,16 +437,23 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
           <p className="tag" style={{ marginBottom: 4 }}>
             연도별 연간 매출 증가율
           </p>
-          <LineChart
-            label={`${d.name} 연간 매출 증가율과 업종 중앙값`}
-            format={(v) => pct(v, 0)}
-            series={[
-              { name: "이 회사", points: d.rows.map((r) => ({ x: String(r.year), y: r.g1 })) },
-              { name: row!.median.scope === "업종" ? "업종 중앙값" : "전체 중앙값", points: d.rows.map((r) => ({ x: String(r.year), y: r.median.value })) },
-            ]}
-          />
+          {d.chart && d.chart.company.some((v) => v !== null) && (
+            <LineChart
+              label={`${d.name} 연간 매출 증가율과 업종 중앙값`}
+              format={(v) => pct(v, 0)}
+              series={[
+                { name: "이 회사", points: d.chart.years.map((y, i) => ({ x: String(y), y: d.chart!.company[i] })) },
+                { name: row!.median.scope === "업종" ? "업종 중앙값" : "전체 중앙값", points: d.chart.years.map((y, i) => ({ x: String(y), y: d.chart!.median[i] })) },
+              ]}
+            />
+          )}
+          {d.chart?.lines.map((t) => (
+            <p key={t} className="gapline">
+              {t}
+            </p>
+          ))}
           <p className="muted" style={{ marginTop: 4 }}>
-            사업보고서 기준 연간 매출 증가율 (선 끝이 {d.year}년). 업종 중앙값은 업종 코드 앞 2자리 기준이고, 매출이 없는 해는 비어 있습니다.
+            사업보고서 기준 연간 매출 증가율 (선 끝이 {d.year}년). 업종 중앙값은 업종 코드 앞 2자리 기준입니다.
           </p>
           {card.peers.scope === "전체" ? (
             <p className="muted">같은 업종 회사가 적어 전체 상장사 중앙값과 비교했어요.</p>

@@ -237,3 +237,15 @@ a.nl{text-decoration:none}
 .fold{height:34px;padding:0 14px;border-radius:9999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
 .fold[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .basis{margin:-4px 0 10px;font-size:13px;color:var(--slate)}
+/* 홈 표 (12/18): 배지만 초록/빨강, 좁은 화면에서는 업종 칸 숨김 */
+.sig{width:100%;border-collapse:collapse;font-size:15px}
+.sig th{font-size:13px;font-weight:400;color:var(--slate);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.sig td{padding:10px 8px;border-bottom:1px solid var(--line)}
+.sig tr:last-child td{border-bottom:0}
+.sig .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sig .nm{text-align:left;font-size:15px}
+.dif{display:inline-block;border-radius:9999px;padding:2px 10px;font-size:13px}
+.dif.pos{background:#e6f2ea;color:var(--ok)}
+.dif.neg{background:#fbe6e2;color:var(--bad)}
+@media(max-width:600px){.sig .ind{display:none}.sig td,.sig th{padding-left:4px;padding-right:4px}}
+.gapline{margin:6px 0 0;font-size:14px;color:var(--slate)}

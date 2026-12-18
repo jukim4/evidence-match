@@ -12,6 +12,7 @@ import { buildAxes, type AxisKey, type CompanyAxes, type Level } from "./axes";
 import { q1AsOf, type CardQ1 } from "./features-q1";
 import { dayAfter } from "./quarterly";
 import { bandOf, predict, type Band, type Metrics, type Prediction, type Significance, type Tree } from "./tree";
+import { gapLines, gapReason, type GapReason } from "./chart-gaps";
 
 const ROOT = process.cwd();
 export const MIN_YEARS = 2;
@@ -83,7 +84,11 @@ export type CardInfo = {
   cautions: { opLoss: boolean; lowBase: boolean; bigChange: "up" | "down" | null; oddIndustry: { median: number; all: number } | null };
 };
 
+/** 연도별 매출 증가율 그래프 (12/18): 자료 첫해~가장 최근 기준연도, 빈 해와 이유 (lib/chart-gaps.ts) */
+export type GrowthChart = { years: number[]; company: (number | null)[]; median: (number | null)[]; medianScope: "업종" | "전체" | null; gaps: { year: number; reason: GapReason }[]; lines: string[] };
+
 export type Detail = Summary & {
+  chart: GrowthChart | null;
   years: { year: number; revenue: number | null; operatingIncome: number | null; netIncome: number | null; fs: string; filed: string | null; filedFrom: string | null; rcept_no: string | null; rcept_no_api: string }[];
   rows: { year: number; asOf: string; predictAt: string; filed: string; g1: number | null; median: FeatureRow["median"]; features: FeatureRow["features"] }[];
   prediction: Prediction | null;
@@ -163,7 +168,7 @@ function paths() {
   };
 }
 
-let cache: { key: string; src: Source; summaries: Map<string, Summary>; byId: Map<string, CompanyFin>; rowsById: Map<string, FeatureRow[]>; axes: Map<string, CompanyAxes>; signals: GrowthData["signals"] } | null = null;
+let cache: { key: string; src: Source; summaries: Map<string, Summary>; byId: Map<string, CompanyFin>; rowsById: Map<string, FeatureRow[]>; axes: Map<string, CompanyAxes>; signals: GrowthData["signals"]; medians: Map<string, FeatureRow["median"]> } | null = null;
 
 const mtime = (p: string) => (existsSync(/*turbopackIgnore: true*/ p) ? statSync(/*turbopackIgnore: true*/ p).mtimeMs : 0);
 
@@ -194,8 +199,11 @@ function load() {
   const byId = new Map(companies.map((c) => [c.companyId, c]));
   const axes = buildAxes(src.rows);
   const summaries = new Map(companies.map((c) => [c.companyId, withAxes(summarize(c, rowsById.get(c.companyId) || [], src.tree).summary, axes)]));
-  const base = { key, src, summaries, byId, rowsById, axes };
-  cache = { ...base, signals: signals(base, latestOf(src.rows)) };
+  const base = { key, src, summaries, byId, rowsById, axes, medians: new Map<string, FeatureRow["median"]>() };
+  // 업종(2자리)·연도별 g1 중앙값: 같은 업종·연도의 행은 모두 같은 중앙값을 갖는다 (featuresAt groupMedian)
+  const medians = base.medians;
+  for (const r of src.rows) if (!medians.has(`${r.industry}|${r.year}`)) medians.set(`${r.industry}|${r.year}`, r.median);
+  cache = { ...base, signals: signals(base, latestOf(src.rows)), medians };
   return cache;
 }
 
@@ -376,6 +384,23 @@ function signals(c: Omit<NonNullable<typeof cache>, "signals">, latest: number |
   return { up: pick("up"), down: pick("down") };
 }
 
+export function growthChart(co: CompanyFin, rows: FeatureRow[], all: FeatureRow[], medians: Map<string, FeatureRow["median"]>): GrowthChart {
+  const ys = all.map((r) => r.year);
+  const first = Math.min(...ys);
+  const last = Math.max(...ys);
+  const years = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+  const ind = industry2(co.induty_code);
+  const byYear = new Map(rows.map((r) => [r.year, r]));
+  const company = years.map((t) => byYear.get(t)?.features.g1 ?? null);
+  const med = years.map((t) => byYear.get(t)?.median ?? medians.get(`${ind}|${t}`) ?? null);
+  const gaps = years.flatMap((t, i) => {
+    const reason = gapReason(co, t, company[i]);
+    return reason ? [{ year: t, reason }] : [];
+  });
+  const scope = med.filter((m) => m).at(-1)?.scope ?? null;
+  return { years, company, median: med.map((m) => m?.value ?? null), medianScope: scope, gaps, lines: gapLines(gaps) };
+}
+
 export function companyDetail(id: string): Detail | null {
   const c = load();
   const co = c.byId.get(id);
@@ -386,6 +411,7 @@ export function companyDetail(id: string): Detail | null {
   return {
     ...withAxes(summary, c.axes),
     fiveAxes: ax && row && ax.year === row.year ? ax : null,
+    chart: summary.status === "ok" ? growthChart(co, rows, c.src.rows, c.medians) : null,
     prediction,
     card: row && summary.status === "ok" ? cardInfo(co, row, [...c.byId.values()], c.src.card) : null,
     latestYear: latestOf(c.src.rows),
