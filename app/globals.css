@@ -214,3 +214,6 @@ a.nl{text-decoration:none}
 .lv.mid{background:var(--mist)}
 .lv.lo{background:var(--peach);color:var(--sienna)}
 .lv.na{background:#f3f3f3;color:#888}
+/* 홈 신호 목록 (12/18) */
+.row.sig-row{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:600px){.row.sig-row{grid-template-columns:minmax(0,1fr)}.row.sig-row .lv{justify-self:start;margin:0 0 8px 4px}}

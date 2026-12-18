@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { basisLine, cautionTexts, conclusion, rateLine, reasons } from "@/lib/card-text";
+import { accuracyLine, basisLine, cautionTexts, conclusion, homeBasisLine, rateLine, reasons, scheduleLine } from "@/lib/card-text";
 import type { FeatureRow } from "@/lib/features";
 import type { CardQ1 } from "@/lib/features-q1";
 import type { CompanyFin } from "@/lib/financials";
@@ -26,6 +26,11 @@ describe("카드 문장", () => {
     expect(rateLine("unclear", true, 0.461)).toBe("1분기 자료가 부족해 판단하지 않았어요");
   });
   it("기준 시점", () => expect(basisLine(2026, "20260516")).toBe("2026년 1분기 보고서 기준 (5월 16일)"));
+  it("다음 갱신·결과 확인 시점과 홈 기준 줄, 바닥 한 줄", () => {
+    expect(scheduleLine(2026)).toBe("다음 갱신 2027년 5월 · 실제 결과 확인 2027년 3월(2026년 사업보고서)");
+    expect(homeBasisLine(2026, "20260516")).toBe("기준: 2026년 1분기 보고서(5월 16일) · 다음 갱신 2027년 5월 · 실제 결과 확인 2027년 3월(2026년 사업보고서)");
+    expect(accuracyLine(0.7356)).toBe("과거 시험에서 약 74% 맞혔어요");
+  });
   it("주의 문구: 적자 문장은 성장 쪽에서만 '매출은 늘 가능성이 높지만'", () => {
     expect(cautionTexts("up", false, { opLoss: true, lowBase: true })).toEqual(["매출은 늘 가능성이 높지만, 작년에 영업적자였어요", "작년 1분기가 평소보다 낮아 올해 증가율이 크게 보일 수 있어요"]);
     expect(cautionTexts("down", false, { opLoss: true, lowBase: false })).toEqual(["작년에 영업적자였어요"]);
@@ -85,4 +90,22 @@ describe.skipIf(!ready)("업종 비교 회사 = 모델의 업종 1분기 중앙�
     }
     expect(checked).toBeGreaterThan(600);
   });
+});
+
+describe.skipIf(!ready)("홈 신호 목록 (실제 데이터)", () => {
+  it("그 칸·최근 기준연도·주의 없음·계절성 보정 업종 대비 증가율 순 상위 5곳과 같다", () => {
+    const d = growthData();
+    for (const band of ["up", "down"] as const) {
+      const eligible = d.companies
+        .filter((s) => s.status === "ok" && s.band === band && !s.held && s.year === d.latestYear)
+        .map((s) => ({ s, x: companyDetail(s.companyId)! }))
+        .filter(({ x }) => !x.card!.cautions.opLoss && !x.card!.cautions.lowBase)
+        .map(({ s, x }) => ({ id: s.companyId, est: x.rows.find((r) => r.year === s.year)!.features.est_rel ?? null }))
+        .filter((e) => e.est !== null)
+        .sort((a, b) => (band === "up" ? b.est! - a.est! : a.est! - b.est!));
+      expect(d.signals[band].map((x) => x.companyId)).toEqual(eligible.slice(0, 5).map((e) => e.id));
+      expect(d.signals[band]).toHaveLength(5);
+    }
+    expect(d.basis).toEqual({ year: d.latestYear! + 1, predictAt: "20260516" });
+  }, 60_000);
 });

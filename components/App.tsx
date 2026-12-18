@@ -1,16 +1,15 @@
 "use client";
 // 회사 검색 → 회사 카드, 예측 결과로 거르기, 관심 회사 저장(localStorage). 모든 화면에 유의사항.
 // 12/18 화면 정리 (사용자 결정): 카드 첫 화면은 결론·과거 비율·뜻·기준 시점·주의만. 이유는 판단 경로에 쓰인 숫자로 쉬운 문장,
-// 업종 비교는 1분기 업종 중앙값에 실제로 들어간 회사, 모든 숫자는 접어 두고, 모델 시험 성적은 /method로 옮겼다.
+// 업종 비교는 1분기 업종 중앙값에 실제로 들어간 회사, 모든 숫자는 접어 둔다. 예측 방법·시험 성적·한계는 앱이 아니라 docs/method.md에 있다 (12/18 /method 페이지 삭제).
 // 이 화면에서는 롤링 검증·잎·McNemar·신뢰구간·정밀도·재현율·B안·특징 묶음·판단 경로 기준값을 쓰지 않는다.
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AXES, axisLine, mismatchLine, rankText, type AxisKey, type CompanyAxes } from "@/lib/axes";
-import { BAND_TEXT, basisLine, cautionTexts, conclusion, HELD_SHORT, MEANING, rateLine, reasons } from "@/lib/card-text";
+import { accuracyLine, BAND_TEXT, basisLine, homeBasisLine, scheduleLine, cautionTexts, conclusion, HELD_SHORT, MEANING, rateLine, reasons } from "@/lib/card-text";
 import { getJson } from "@/lib/client-api";
 import { ALL_LABELS, type AnyFeature } from "@/lib/features";
 import { industryName } from "@/lib/format";
-import type { BandActual, Detail, GrowthData, Summary } from "@/lib/growth";
+import type { BandActual, Detail, GrowthData, Signal, Summary } from "@/lib/growth";
 import { searchByName } from "@/lib/search";
 import { EMPTY_IDS, KEYS, usePersisted } from "@/lib/store";
 import { BAND_LABEL, type Band } from "@/lib/tree";
@@ -66,9 +65,58 @@ function CompanyList({ items, open, watch, toggle }: { items: Summary[]; open: (
 }
 
 // ───── 화면 ─────
-function SearchView({ data, open, watch, toggle }: { data: GrowthData; open: (id: string) => void; watch: string[]; toggle: (id: string) => void }) {
+/** 홈 목록 한 줄: 회사명·업종, 1분기 매출 증가율과 업종 중앙값, 수익성 축. 누르면 카드 */
+function SignalList({ items, open }: { items: Signal[]; open: (id: string) => void }) {
+  if (!items.length) return <p className="empty">해당하는 회사가 없습니다.</p>;
+  return (
+    <div>
+      {items.map((s) => (
+        <div key={s.companyId} className="row sig-row">
+          <button type="button" className="row-main" onClick={() => open(s.companyId)}>
+            <span className="nm">{s.name}</span>
+            <span className="muted">
+              {industryName(s.induty_code) || `업종 ${s.induty_code.slice(0, 2)}`} · 1분기 매출 {signed(s.q1_g)} (업종 중앙값 {signed(s.ind_q1_med)})
+            </span>
+          </button>
+          <span className={`lv ${s.margin ? { 상: "hi", 중: "mid", 하: "lo" }[s.margin] : "na"}`}>
+            수익성 {s.margin ?? "자료 없음"}
+            {s.marginScope === "전체" ? "(전체 기준)" : ""}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function HomeView({ data, open, watch, toggle }: { data: GrowthData; open: (id: string) => void; watch: string[]; toggle: (id: string) => void }) {
   const [q, setQ] = useState("");
   const hits = useMemo(() => searchByName(data.companies, q), [data.companies, q]);
+  const year = data.basis?.year;
+  return (
+    <>
+      <SearchBox data={data} q={q} setQ={setQ} hits={hits} open={open} watch={watch} toggle={toggle} />
+      {!q.trim() && (
+        <section className="art" style={{ marginTop: 16 }}>
+          {data.basis && <p className="muted" style={{ marginTop: 0 }}>{homeBasisLine(data.basis.year, data.basis.predictAt)}</p>}
+          <h2 className="h3">올해 매출이 업종보다 더 늘 신호가 강한 회사</h2>
+          <p className="muted" style={{ margin: "0 0 8px", fontSize: 13 }}>
+            {BAND_TEXT.up} 칸에서 작년 1분기가 평소보다 낮거나 작년에 영업적자였던 회사를 빼고, 평소 계절 패턴을 감안한 {year ?? ""}년 연간 추정 증가율이 업종보다 큰 순으로 5곳.
+          </p>
+          <SignalList items={data.signals.up} open={open} />
+          <details className="all" style={{ marginTop: 16 }}>
+            <summary>올해 매출이 업종보다 덜 늘 신호가 강한 회사</summary>
+            <p className="muted" style={{ margin: "8px 0", fontSize: 13 }}>
+              {BAND_TEXT.down} 칸에서 같은 주의가 없는 회사를, 계절 패턴을 감안한 연간 추정 증가율이 업종보다 작은 순으로 5곳.
+            </p>
+            <SignalList items={data.signals.down} open={open} />
+          </details>
+        </section>
+      )}
+    </>
+  );
+}
+
+function SearchBox({ data, q, setQ, hits, open, watch, toggle }: { data: GrowthData; q: string; setQ: (q: string) => void; hits: Summary[]; open: (id: string) => void; watch: string[]; toggle: (id: string) => void }) {
   return (
     <section className="art">
       <label className="f" htmlFor="q">
@@ -88,7 +136,7 @@ function SearchView({ data, open, watch, toggle }: { data: GrowthData; open: (id
           <CompanyList items={hits.slice(0, 50)} open={open} watch={watch} toggle={toggle} />
         </>
       )}
-      {!q.trim() && <p className="muted" style={{ marginTop: 12 }}>회사 이름 일부를 입력하면 바로 찾습니다.</p>}
+      {!q.trim() && <p className="muted" style={{ marginTop: 12, marginBottom: 0 }}>회사 이름 일부를 입력하면 바로 찾습니다.</p>}
     </section>
   );
 }
@@ -115,7 +163,7 @@ function FiveAxes({ ax, band, held }: { ax: CompanyAxes; band: Band; held: boole
         ))}
       </ul>
       <p className="muted" style={{ margin: "8px 0 0", fontSize: 13 }}>
-        예측이 아니라 {ax.year + 1}년 1분기 보고서 기준 지금 순위예요. 같은 업종 회사들을 3등분해 상·중·하로 나눴어요. <Link href="/method">자세히</Link>
+        예측이 아니라 {ax.year + 1}년 1분기 보고서 기준 지금 순위예요. 같은 업종 회사들을 3등분해 상·중·하로 나눴어요.
       </p>
     </section>
   );
@@ -294,7 +342,7 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
             </div>
             <p style={{ margin: "0 0 6px" }}>{MEANING}</p>
             <p className="muted" style={{ margin: 0 }}>
-              {basisLine(next, row!.predictAt)}
+              {basisLine(next, row!.predictAt)} · {scheduleLine(next)}
             </p>
             {d.latestYear !== null && d.year! < d.latestYear && (
               <p className="muted" style={{ margin: "4px 0 0" }}>
@@ -485,10 +533,6 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
         </section>
       )}
 
-      <p className="muted bottom">
-        {model ? `이 예측은 과거 데이터로 시험했을 때 약 ${Math.round(model.test.accuracy * 100)}% 맞혔어요 · ` : ""}
-        <Link href="/method">어떻게 만들었나요?</Link> · {DISCLAIMER}
-      </p>
     </div>
   );
 }
@@ -548,14 +592,11 @@ export default function App() {
           <span className="logo">매출 성장 가능성</span>
           {(["search", "filter", "watch"] as const).map((v) => (
             <button key={v} type="button" className="nl" aria-current={view === v && !open ? "page" : undefined} onClick={() => go(v)}>
-              {v === "watch" ? `관심 회사 ${watch.length}` : titles[v][0]}
+              {v === "watch" ? `관심 회사 ${watch.length}` : v === "search" ? "홈" : titles[v][0]}
             </button>
           ))}
-          <Link className="nl" href="/method">
-            어떻게 만들었나요
-          </Link>
         </nav>
-        {!open && (
+        {!open && view !== "search" && (
           <header className="head">
             <h1 className="serif">{titles[view][0]}</h1>
             <p>{titles[view][1]}</p>
@@ -568,18 +609,17 @@ export default function App() {
             (open ? (
               <Card key={open} id={open} data={data} watch={watch} toggle={toggle} back={() => setOpen(null)} open={openCard} />
             ) : view === "search" ? (
-              <SearchView data={data} open={openCard} watch={watch} toggle={toggle} />
+              <HomeView data={data} open={openCard} watch={watch} toggle={toggle} />
             ) : view === "filter" ? (
               <FilterView data={data} open={openCard} watch={watch} toggle={toggle} />
             ) : (
               <WatchView data={data} open={openCard} watch={watch} toggle={toggle} />
             ))}
         </main>
+        {/* 카드·홈 바닥 (12/18 사용자 결정: 두 줄만) */}
         <footer>
-          <p style={{ margin: "0 0 6px", color: "var(--ink)" }}>{DISCLAIMER}</p>
-          <p style={{ margin: 0 }}>
-            {NUMBERS_NOTE} 예측 방법과 시험 성적, 한계는 <Link href="/method">어떻게 만들었나요</Link>에 있습니다.
-          </p>
+          {data?.model && <p style={{ margin: "0 0 6px", color: "var(--ink)" }}>{accuracyLine(data.model.test.accuracy)}</p>}
+          <p style={{ margin: 0 }}>{DISCLAIMER}</p>
         </footer>
       </div>
     </>

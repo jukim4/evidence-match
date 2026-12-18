@@ -1,4 +1,4 @@
-// 화면 표기 (카드와 /method 공통)
+// 화면 표기 (카드·홈 공통)
 import { won } from "@/lib/format";
 
 export const DISCLAIMER = "DART 공시 기준 정보이며 투자 권유가 아닙니다";

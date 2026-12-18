@@ -1,5 +1,5 @@
 // 회사 카드 문장 (12/18 화면 정리, 사용자 결정). 숫자·모델은 그대로 두고 보여 주는 말만 정한다.
-// 카드·검색·거르기 화면에는 쓰지 않는 말: 롤링 검증, 잎, McNemar, 신뢰구간, 정밀도, 재현율, B안, 특징 묶음, 판단 경로 기준값 (/method에서만)
+// 카드·검색·거르기 화면에는 쓰지 않는 말: 롤링 검증, 잎, McNemar, 신뢰구간, 정밀도, 재현율, B안, 특징 묶음, 판단 경로 기준값 (docs/method.md에서만)
 import type { AnyFeature, FeatureRow } from "./features";
 import type { Band, Step } from "./tree";
 
@@ -40,6 +40,19 @@ export function rateLine(band: Band, held: boolean, rate: number | null, q1Rel: 
 export function basisLine(year: number, predictAt: string): string {
   return `${year}년 1분기 보고서 기준 (${Number(predictAt.slice(4, 6))}월 ${Number(predictAt.slice(6, 8))}일)`;
 }
+
+/** 기준 시점 옆: 다음 갱신(다음 해 1분기 보고서)과 실제 결과 확인(예측 대상 연도 사업보고서, 다음 해 3월) 시점 */
+export function scheduleLine(year: number): string {
+  return `다음 갱신 ${year + 1}년 5월 · 실제 결과 확인 ${year + 1}년 3월(${year}년 사업보고서)`;
+}
+
+/** 홈 기준 시점 한 줄: "기준: 2026년 1분기 보고서(5월 16일) · 다음 갱신 2027년 5월 · 실제 결과 확인 2027년 3월(2026년 사업보고서)" */
+export function homeBasisLine(year: number, predictAt: string): string {
+  return `기준: ${year}년 1분기 보고서(${Number(predictAt.slice(4, 6))}월 ${Number(predictAt.slice(6, 8))}일) · ${scheduleLine(year)}`;
+}
+
+/** 바닥 한 줄 (카드·홈 공통) */
+export const accuracyLine = (acc: number) => `과거 시험에서 약 ${Math.round(acc * 100)}% 맞혔어요`;
 
 /** 주의 문구 */
 export function cautionTexts(band: Band, held: boolean, c: { opLoss: boolean; lowBase: boolean }): string[] {

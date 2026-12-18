@@ -91,7 +91,27 @@ export type Detail = Summary & {
   fiveAxes: CompanyAxes | null; // "다섯 가지로 본 이 회사" (예측 시점의 현재 순위, 예측 아님)
 };
 
-export type GrowthData = { model: ModelInfo | null; latestYear: number | null; companies: Summary[] };
+/** 홈 목록 한 줄 (12/18): 업종보다 더/덜 늘 신호가 강한 회사 */
+export type Signal = {
+  companyId: string;
+  name: string;
+  induty_code: string;
+  q1_g: number | null; // 1분기 매출 증가율
+  ind_q1_med: number | null; // 그 업종 1분기 증가율 중앙값 (5곳 미만이면 전체)
+  est_rel: number | null; // 계절성 보정 업종 대비 증가율 (정렬 기준)
+  margin: Level | null; // 수익성 축
+  marginScope: "업종" | "전체" | null;
+};
+export type GrowthData = {
+  model: ModelInfo | null;
+  latestYear: number | null;
+  companies: Summary[];
+  basis: { year: number; predictAt: string } | null; // 가장 최근 예측 시점 (year = 예측 대상 연도 t+1)
+  signals: { up: Signal[]; down: Signal[] };
+};
+
+/** 홈 목록 규칙: 그 칸(보류 제외)·가장 최근 기준연도·주의 문구(작년 1분기 낮음, 작년 영업적자) 없음, 계절성 보정 업종 대비 증가율 순 (더 늘: 큰 순, 덜 늘: 작은 순) */
+export const SIGNAL_N = 5;
 
 type EvalQ1x = {
   test?: {
@@ -142,7 +162,7 @@ function paths() {
   };
 }
 
-let cache: { key: string; src: Source; summaries: Map<string, Summary>; byId: Map<string, CompanyFin>; rowsById: Map<string, FeatureRow[]>; axes: Map<string, CompanyAxes> } | null = null;
+let cache: { key: string; src: Source; summaries: Map<string, Summary>; byId: Map<string, CompanyFin>; rowsById: Map<string, FeatureRow[]>; axes: Map<string, CompanyAxes>; signals: GrowthData["signals"] } | null = null;
 
 const mtime = (p: string) => (existsSync(/*turbopackIgnore: true*/ p) ? statSync(/*turbopackIgnore: true*/ p).mtimeMs : 0);
 
@@ -173,7 +193,8 @@ function load() {
   const byId = new Map(companies.map((c) => [c.companyId, c]));
   const axes = buildAxes(src.rows);
   const summaries = new Map(companies.map((c) => [c.companyId, withAxes(summarize(c, rowsById.get(c.companyId) || [], src.tree).summary, axes)]));
-  cache = { key, src, summaries, byId, rowsById, axes };
+  const base = { key, src, summaries, byId, rowsById, axes };
+  cache = { ...base, signals: signals(base, latestOf(src.rows)) };
   return cache;
 }
 
@@ -311,11 +332,34 @@ const latestOf = (rows: FeatureRow[]) => rows.reduce<number | null>((m, r) => (m
 
 export function growthData(): GrowthData {
   const c = load();
+  const latest = latestOf(c.src.rows);
   return {
     model: modelInfo(c.src),
-    latestYear: latestOf(c.src.rows),
+    latestYear: latest,
     companies: [...c.summaries.values()].sort((a, b) => a.name.localeCompare(b.name, "ko")),
+    basis: latest === null ? null : { year: latest + 1, predictAt: dayAfter(q1AsOf(latest)) },
+    signals: c.signals,
   };
+}
+
+function signals(c: Omit<NonNullable<typeof cache>, "signals">, latest: number | null): GrowthData["signals"] {
+  const all = [...c.byId.values()];
+  const pick = (band: "up" | "down") => {
+    const out: Signal[] = [];
+    for (const s of c.summaries.values()) {
+      if (s.status !== "ok" || s.band !== band || s.held || s.year !== latest) continue;
+      const co = c.byId.get(s.companyId)!;
+      const row = (c.rowsById.get(s.companyId) || []).find((r) => r.year === s.year)!;
+      const f = row.features;
+      if (f.est_rel === null || f.est_rel === undefined) continue;
+      const k = cardInfo(co, row, all, c.src.card).cautions;
+      if (k.lowBase || k.opLoss) continue;
+      const m = c.axes.get(s.companyId)?.axes.find((a) => a.key === "margin");
+      out.push({ companyId: s.companyId, name: s.name, induty_code: s.induty_code, q1_g: f.q1_g ?? null, ind_q1_med: f.ind_q1_med ?? null, est_rel: f.est_rel, margin: m?.level ?? null, marginScope: m?.scope ?? null });
+    }
+    return out.sort((a, b) => (band === "up" ? b.est_rel! - a.est_rel! : a.est_rel! - b.est_rel!) || a.name.localeCompare(b.name, "ko")).slice(0, SIGNAL_N);
+  };
+  return { up: pick("up"), down: pick("down") };
 }
 
 export function companyDetail(id: string): Detail | null {
