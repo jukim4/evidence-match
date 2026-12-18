@@ -121,16 +121,20 @@ describe.skipIf(!ready)("업종 비교 회사 = 모델의 업종 1분기 중앙�
 });
 
 describe.skipIf(!ready)("홈 신호 목록 (실제 데이터)", () => {
-  it("그 칸·최근 기준연도·주의 없음·계절성 보정 업종 대비 증가율 순 상위 5곳과 같다", () => {
+  it("그 칸·최근 기준연도·주의 없음 후보 중 화면의 업종과 차이(1분기 증가율 − 업종 중앙값) 순 상위 5곳과 같다", () => {
     const d = growthData();
     for (const band of ["up", "down"] as const) {
       const eligible = d.companies
         .filter((s) => s.status === "ok" && s.band === band && !s.held && s.year === d.latestYear)
         .map((s) => ({ s, x: companyDetail(s.companyId)! }))
         .filter(({ x }) => { const k = x.card!.cautions; return !k.opLoss && !k.lowBase && !k.bigChange && !k.oddIndustry; })
-        .map(({ s, x }) => ({ id: s.companyId, est: x.rows.find((r) => r.year === s.year)!.features.est_rel ?? null }))
+        .map(({ s, x }) => {
+          const f = x.rows.find((r) => r.year === s.year)!.features;
+          return { id: s.companyId, est: f.q1_g != null && f.ind_q1_med != null ? f.q1_g - f.ind_q1_med : null };
+        })
         .filter((e) => e.est !== null)
         .sort((a, b) => (band === "up" ? b.est! - a.est! : a.est! - b.est!));
+      for (const x of d.signals[band]) expect(x.diff).toBeCloseTo(x.q1_g! - x.ind_q1_med!, 12);
       expect(d.signals[band].map((x) => x.companyId)).toEqual(eligible.slice(0, 5).map((e) => e.id));
       expect(d.signals[band]).toHaveLength(5);
     }

@@ -46,15 +46,23 @@ export function gapLines(gaps: { year: number; reason: GapReason }[]): string[] 
   const order = Object.values(GAP);
   return [...by.entries()]
     .sort((a, b) => Math.min(...a[1]) - Math.min(...b[1]) || order.indexOf(a[0]) - order.indexOf(b[0]))
-    .map(([reason, ys]) => {
-      const s = [...ys].sort((a, b) => a - b);
-      const runs: string[] = [];
-      for (let i = 0; i < s.length; ) {
-        let j = i;
-        while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++;
-        runs.push(i === j ? `${s[i]}` : `${s[i]}~${s[j]}`);
-        i = j + 1;
-      }
-      return `${runs.join(", ")}년은 선이 없어요: ${reason}`;
-    });
+    .map(([reason, ys]) => `${yearsText(ys)}년은 선이 없어요: ${reason}`);
+}
+
+/** 연속된 해는 묶음: [2016..2023, 2025] → "2016~2023, 2025" */
+export function yearsText(ys: number[]): string {
+  const s = [...ys].sort((a, b) => a - b);
+  const runs: string[] = [];
+  for (let i = 0; i < s.length; ) {
+    let j = i;
+    while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++;
+    runs.push(i === j ? `${s[i]}` : `${s[i]}~${s[j]}`);
+    i = j + 1;
+  }
+  return runs.join(", ");
+}
+
+/** 연결·별도 기준이 전년과 바뀐 해 (점은 속이 빈 점): "2021년은 연결·별도 기준이 바뀌어 증가율에 그 차이가 섞여 있을 수 있어요" */
+export function fsLines(ys: number[]): string[] {
+  return ys.length ? [`${yearsText(ys)}년은 연결·별도 기준이 바뀌어 증가율에 그 차이가 섞여 있을 수 있어요`] : [];
 }

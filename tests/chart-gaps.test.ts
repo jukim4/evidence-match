@@ -1,7 +1,7 @@
 // 연도별 매출 증가율 그래프의 빈 해와 이유 (12/18): 규칙, 문장 묶기, 실제 데이터 상태와 일치하는지
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { GAP, gapLines, gapReason, type GapReason } from "@/lib/chart-gaps";
+import { fsLines, GAP, gapLines, gapReason, yearsText, type GapReason } from "@/lib/chart-gaps";
 import { q1AsOf } from "@/lib/features-q1";
 import type { CompanyFin } from "@/lib/financials";
 import { companyDetail, growthData } from "@/lib/growth";
@@ -14,6 +14,14 @@ const co = (years: Record<number, Y>): CompanyFin => ({
   years: Object.fromEntries(
     Object.entries(years).map(([y, v]) => [y, { fs: "연결", revenue: 100, operatingIncome: 1, netIncome: 1, rcept_no_api: "", filed: `${Number(y) + 1}0320`, report_nm: null, rcept_no: null, ...v }]),
   ) as CompanyFin["years"],
+});
+
+describe("연결·별도 기준이 바뀐 해 문장", () => {
+  it("해를 묶어 한 줄, 없으면 없음", () => {
+    expect(fsLines([2021])).toEqual(["2021년은 연결·별도 기준이 바뀌어 증가율에 그 차이가 섞여 있을 수 있어요"]);
+    expect(fsLines([])).toEqual([]);
+    expect(yearsText([2019, 2017, 2018, 2022])).toBe("2017~2019, 2022");
+  });
 });
 
 describe("빈 해 이유 규칙", () => {
@@ -50,6 +58,7 @@ describe.skipIf(!hasData)("빈 해 이유가 실제 데이터 상태와 맞는�
     () => {
       const ok = growthData().companies.filter((s) => s.status === "ok");
       let checked = 0;
+      let fsTotal = 0;
       for (const s of ok) {
         const d = companyDetail(s.companyId)!;
         const ch = d.chart!;
@@ -76,9 +85,17 @@ describe.skipIf(!hasData)("빈 해 이유가 실제 데이터 상태와 맞는�
           expect(reason, ctx).not.toBe(GAP.other); // 12/18 점검: 모든 빈 해가 구체적인 이유로 분류됨
           checked++;
         }
-        expect(ch.lines).toEqual(gapLines(ch.gaps));
+        // 속이 빈 점 = 점이 있고 그해와 전년 사업보고서의 연결·별도 기준이 다른 해
+        ch.years.forEach((t, i) => {
+          const y = yr.get(t);
+          const p = yr.get(t - 1);
+          expect(ch.fsChanged[i], `${d.name} ${t} fs`).toBe(ch.company[i] !== null && !!y && !!p && y.fs !== p.fs);
+          if (ch.fsChanged[i]) fsTotal++;
+        });
+        expect(ch.lines).toEqual([...gapLines(ch.gaps), ...fsLines(ch.years.filter((_, i) => ch.fsChanged[i]))]);
       }
       expect(checked).toBeGreaterThan(500);
+      expect(fsTotal).toBeGreaterThan(50); // 연결·별도 바뀐 해가 실제로 표시된다
       const sk = ok.find((s) => s.name === "SK이터닉스(주)")!;
       expect(companyDetail(sk.companyId)!.chart!.lines).toEqual([
         "2016~2023년은 선이 없어요: 상장·분할 전이라 자료가 없어요",

@@ -12,7 +12,7 @@ import { buildAxes, type AxisKey, type CompanyAxes, type Level } from "./axes";
 import { q1AsOf, type CardQ1 } from "./features-q1";
 import { dayAfter } from "./quarterly";
 import { bandOf, predict, type Band, type Metrics, type Prediction, type Significance, type Tree } from "./tree";
-import { gapLines, gapReason, type GapReason } from "./chart-gaps";
+import { fsLines, gapLines, gapReason, type GapReason } from "./chart-gaps";
 
 const ROOT = process.cwd();
 export const MIN_YEARS = 2;
@@ -85,7 +85,7 @@ export type CardInfo = {
 };
 
 /** 연도별 매출 증가율 그래프 (12/18): 자료 첫해~가장 최근 기준연도, 빈 해와 이유 (lib/chart-gaps.ts) */
-export type GrowthChart = { years: number[]; company: (number | null)[]; median: (number | null)[]; medianScope: "업종" | "전체" | null; gaps: { year: number; reason: GapReason }[]; lines: string[] };
+export type GrowthChart = { years: number[]; company: (number | null)[]; fsChanged: boolean[]; median: (number | null)[]; medianScope: "업종" | "전체" | null; gaps: { year: number; reason: GapReason }[]; lines: string[] };
 
 export type Detail = Summary & {
   chart: GrowthChart | null;
@@ -104,7 +104,8 @@ export type Signal = {
   induty_code: string;
   q1_g: number | null; // 1분기 매출 증가율
   ind_q1_med: number | null; // 그 업종 1분기 증가율 중앙값 (5곳 미만이면 전체)
-  est_rel: number | null; // 계절성 보정 업종 대비 증가율 (정렬 기준)
+  est_rel: number | null; // 계절성 보정 업종 대비 증가율
+  diff: number; // 화면의 "업종과 차이" = q1_g − ind_q1_med (12/18 사용자 결정: 고르는 기준)
   margin: Level | null; // 수익성 축
   marginScope: "업종" | "전체" | null;
 };
@@ -373,13 +374,15 @@ function signals(c: Omit<NonNullable<typeof cache>, "signals">, latest: number |
       const co = c.byId.get(s.companyId)!;
       const row = (c.rowsById.get(s.companyId) || []).find((r) => r.year === s.year)!;
       const f = row.features;
-      if (f.est_rel === null || f.est_rel === undefined) continue;
+      const q1g = f.q1_g ?? null;
+      const med = f.ind_q1_med ?? null;
+      if (q1g === null || med === null) continue;
       const k = cardInfo(co, row, all, c.src.card).cautions;
       if (k.lowBase || k.opLoss || k.bigChange || k.oddIndustry) continue;
       const m = c.axes.get(s.companyId)?.axes.find((a) => a.key === "margin");
-      out.push({ companyId: s.companyId, name: s.name, induty_code: s.induty_code, q1_g: f.q1_g ?? null, ind_q1_med: f.ind_q1_med ?? null, est_rel: f.est_rel, margin: m?.level ?? null, marginScope: m?.scope ?? null });
+      out.push({ companyId: s.companyId, name: s.name, induty_code: s.induty_code, q1_g: q1g, ind_q1_med: med, est_rel: f.est_rel ?? null, diff: q1g - med, margin: m?.level ?? null, marginScope: m?.scope ?? null });
     }
-    return out.sort((a, b) => (band === "up" ? b.est_rel! - a.est_rel! : a.est_rel! - b.est_rel!) || a.name.localeCompare(b.name, "ko")).slice(0, SIGNAL_N);
+    return out.sort((a, b) => (band === "up" ? b.diff - a.diff : a.diff - b.diff) || a.name.localeCompare(b.name, "ko")).slice(0, SIGNAL_N);
   };
   return { up: pick("up"), down: pick("down") };
 }
@@ -393,12 +396,14 @@ export function growthChart(co: CompanyFin, rows: FeatureRow[], all: FeatureRow[
   const byYear = new Map(rows.map((r) => [r.year, r]));
   const company = years.map((t) => byYear.get(t)?.features.g1 ?? null);
   const med = years.map((t) => byYear.get(t)?.median ?? medians.get(`${ind}|${t}`) ?? null);
+  // 연결·별도 기준이 전년과 다른 해의 점 (증가율은 그대로 계산되어 있음, 12/18 발견) → 속이 빈 점과 문장
+  const fsChanged = years.map((t, i) => company[i] !== null && !!co.years[String(t - 1)] && co.years[String(t)]?.fs !== co.years[String(t - 1)].fs);
   const gaps = years.flatMap((t, i) => {
     const reason = gapReason(co, t, company[i]);
     return reason ? [{ year: t, reason }] : [];
   });
   const scope = med.filter((m) => m).at(-1)?.scope ?? null;
-  return { years, company, median: med.map((m) => m?.value ?? null), medianScope: scope, gaps, lines: gapLines(gaps) };
+  return { years, company, fsChanged, median: med.map((m) => m?.value ?? null), medianScope: scope, gaps, lines: [...gapLines(gaps), ...fsLines(years.filter((_, i) => fsChanged[i]))] };
 }
 
 export function companyDetail(id: string): Detail | null {

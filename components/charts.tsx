@@ -109,7 +109,7 @@ export function BarChart({ data, format, label, height = 200 }: { data: { x: str
   );
 }
 
-export type Series = { name: string; points: { x: string; y: number | null }[] };
+export type Series = { name: string; points: { x: string; y: number | null; hollow?: boolean }[] };
 
 /** 선 두 개 이하 (같은 단위). 가로선 0, 십자선은 가까운 해로 붙고 툴팁에 모든 계열 값 */
 export function LineChart({ series, format, label, height = 220 }: { series: Series[]; format: (v: number) => string; label: string; height?: number }) {
@@ -187,7 +187,11 @@ export function LineChart({ series, format, label, height = 220 }: { series: Ser
               <path key={d} d={d} fill="none" stroke={SERIES[k]} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
             ))}
             {s.points.map((p, i) =>
-              p.y === null ? null : <circle key={i} cx={x(i)} cy={y(p.y)} r={hover === i ? 5 : 3} fill={SERIES[k]} stroke="#fff" strokeWidth={2} />,
+              p.y === null ? null : p.hollow ? (
+                <circle key={i} cx={x(i)} cy={y(p.y)} r={hover === i ? 5 : 4} fill="#fff" stroke={SERIES[k]} strokeWidth={2} />
+              ) : (
+                <circle key={i} cx={x(i)} cy={y(p.y)} r={hover === i ? 5 : 3} fill={SERIES[k]} stroke="#fff" strokeWidth={2} />
+              ),
             )}
           </g>
         ))}

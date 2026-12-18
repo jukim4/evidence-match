@@ -70,7 +70,7 @@ function CompanyList({ items, open, watch, toggle }: { items: Summary[]; open: (
 /** 홈 표 (12/18): 회사 · 1분기 매출 · 업종 · 업종과 차이(배지만 초록/빨강). 고른 5곳을 보이는 차이 순으로 정렬, 좁은 화면에서는 업종 칸 숨김 */
 function SignalTable({ items, open, dir }: { items: Signal[]; open: (id: string) => void; dir: "up" | "down" }) {
   if (!items.length) return <p className="empty">해당하는 회사가 없습니다.</p>;
-  const diff = (s: Signal) => (s.q1_g !== null && s.ind_q1_med !== null ? s.q1_g - s.ind_q1_med : null);
+  const diff = (s: Signal) => s.diff;
   const sorted = [...items].sort((a, b) => ((diff(b) ?? -Infinity) - (diff(a) ?? -Infinity)) * (dir === "up" ? 1 : -1));
   return (
     <table className="sig">
@@ -442,7 +442,7 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
               label={`${d.name} 연간 매출 증가율과 업종 중앙값`}
               format={(v) => pct(v, 0)}
               series={[
-                { name: "이 회사", points: d.chart.years.map((y, i) => ({ x: String(y), y: d.chart!.company[i] })) },
+                { name: "이 회사", points: d.chart.years.map((y, i) => ({ x: String(y), y: d.chart!.company[i], hollow: d.chart!.fsChanged[i] })) },
                 { name: row!.median.scope === "업종" ? "업종 중앙값" : "전체 중앙값", points: d.chart.years.map((y, i) => ({ x: String(y), y: d.chart!.median[i] })) },
               ]}
             />
