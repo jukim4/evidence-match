@@ -1,0 +1,270 @@
+{
+ "plan": "B",
+ "depth": 4,
+ "min_samples_leaf": 20,
+ "features": [
+  "g1",
+  "g3",
+  "margin",
+  "margin_chg",
+  "profit",
+  "rel_g1"
+ ],
+ "labels": {
+  "g1": "매출 증가율(1년)",
+  "g3": "매출 증가율(3년 연평균)",
+  "margin": "영업이익률",
+  "margin_chg": "영업이익률 변화",
+  "profit": "순이익 흑자(1=흑자)",
+  "rel_g1": "업종 중앙값 대비 매출 증가율"
+ },
+ "train_years": [
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "valid_years": [
+  2022
+ ],
+ "test_years": [
+  2023,
+  2024
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "samples": 2471,
+   "ratio": 0.486,
+   "feature": "rel_g1",
+   "threshold": 0.009329499676823616,
+   "left": 1,
+   "right": 16,
+   "missing_left": false
+  },
+  {
+   "id": 1,
+   "samples": 1342,
+   "ratio": 0.4314,
+   "feature": "rel_g1",
+   "threshold": -0.2749850004911423,
+   "left": 2,
+   "right": 9,
+   "missing_left": false
+  },
+  {
+   "id": 2,
+   "samples": 119,
+   "ratio": 0.5546,
+   "feature": "rel_g1",
+   "threshold": -0.3233560025691986,
+   "left": 3,
+   "right": 6,
+   "missing_left": true
+  },
+  {
+   "id": 3,
+   "samples": 78,
+   "ratio": 0.4487,
+   "feature": "g1",
+   "threshold": -0.5447244942188263,
+   "left": 4,
+   "right": 5,
+   "missing_left": false
+  },
+  {
+   "id": 4,
+   "samples": 23,
+   "ratio": 0.6522,
+   "companies": 23
+  },
+  {
+   "id": 5,
+   "samples": 55,
+   "ratio": 0.3636,
+   "companies": 52
+  },
+  {
+   "id": 6,
+   "samples": 41,
+   "ratio": 0.7561,
+   "feature": "g3",
+   "threshold": -0.08712650090456009,
+   "left": 7,
+   "right": 8,
+   "missing_left": false
+  },
+  {
+   "id": 7,
+   "samples": 20,
+   "ratio": 0.6,
+   "companies": 20
+  },
+  {
+   "id": 8,
+   "samples": 21,
+   "ratio": 0.9048,
+   "companies": 21
+  },
+  {
+   "id": 9,
+   "samples": 1223,
+   "ratio": 0.4195,
+   "feature": "margin_chg",
+   "threshold": 0.06254249997437,
+   "left": 10,
+   "right": 13,
+   "missing_left": true
+  },
+  {
+   "id": 10,
+   "samples": 1177,
+   "ratio": 0.4265,
+   "feature": "g1",
+   "threshold": 0.006436499999836087,
+   "left": 11,
+   "right": 12,
+   "missing_left": true
+  },
+  {
+   "id": 11,
+   "samples": 789,
+   "ratio": 0.4005,
+   "companies": 452
+  },
+  {
+   "id": 12,
+   "samples": 388,
+   "ratio": 0.4794,
+   "companies": 287
+  },
+  {
+   "id": 13,
+   "samples": 46,
+   "ratio": 0.2391,
+   "feature": "g1",
+   "threshold": 0.006654999917373061,
+   "left": 14,
+   "right": 15,
+   "missing_left": false
+  },
+  {
+   "id": 14,
+   "samples": 20,
+   "ratio": 0.4,
+   "companies": 18
+  },
+  {
+   "id": 15,
+   "samples": 26,
+   "ratio": 0.1154,
+   "companies": 25
+  },
+  {
+   "id": 16,
+   "samples": 1129,
+   "ratio": 0.5509,
+   "feature": "margin",
+   "threshold": 0.26025499403476715,
+   "left": 17,
+   "right": 24,
+   "missing_left": true
+  },
+  {
+   "id": 17,
+   "samples": 1107,
+   "ratio": 0.5565,
+   "feature": "g3",
+   "threshold": -0.014169999863952398,
+   "left": 18,
+   "right": 21,
+   "missing_left": true
+  },
+  {
+   "id": 18,
+   "samples": 264,
+   "ratio": 0.625,
+   "feature": "g3",
+   "threshold": -0.024393499828875065,
+   "left": 19,
+   "right": 20,
+   "missing_left": true
+  },
+  {
+   "id": 19,
+   "samples": 238,
+   "ratio": 0.6008,
+   "companies": 183
+  },
+  {
+   "id": 20,
+   "samples": 26,
+   "ratio": 0.8462,
+   "companies": 26
+  },
+  {
+   "id": 21,
+   "samples": 843,
+   "ratio": 0.535,
+   "feature": "margin_chg",
+   "threshold": 0.014310999773442745,
+   "left": 22,
+   "right": 23,
+   "missing_left": false
+  },
+  {
+   "id": 22,
+   "samples": 533,
+   "ratio": 0.5685,
+   "companies": 333
+  },
+  {
+   "id": 23,
+   "samples": 310,
+   "ratio": 0.4774,
+   "companies": 254
+  },
+  {
+   "id": 24,
+   "samples": 22,
+   "ratio": 0.2727,
+   "companies": 17
+  }
+ ],
+ "test": {
+  "n": 1341,
+  "positive_rate": 0.4899,
+  "accuracy": 0.5488,
+  "precision": 0.558,
+  "recall": 0.3805,
+  "f1": 0.4525,
+  "predicted_positive": 448
+ },
+ "baseline_test": {
+  "n": 1341,
+  "positive_rate": 0.4899,
+  "accuracy": 0.5474,
+  "precision": 0.5396,
+  "recall": 0.519,
+  "f1": 0.5291,
+  "predicted_positive": 632
+ },
+ "significance": {
+  "accuracy_diff": 0.0015,
+  "mcnemar": {
+   "tree_only_correct": 171,
+   "baseline_only_correct": 169,
+   "p_value": 0.9568,
+   "method": "정확 이항검정, 양측"
+  },
+  "bootstrap_ci95": {
+   "low": -0.0246,
+   "high": 0.0298,
+   "resamples": 2000,
+   "seed": 0
+  },
+  "significant": false
+ },
+ "sklearn": "1.10.0",
+ "hash": "16eca7852df772b19e3e244c90bf18d2af712e27"
+}

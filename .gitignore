@@ -49,3 +49,8 @@ next-env.d.ts
 # 회귀 테스트 결과 (npm run check:fixture), 색인 쓰는 중 임시 파일
 /tests/results/
 /data/embeddings/*.tmp
+/data/financials/_progress.json
+/data/quarterly/*/_progress.json
+
+# 파이썬 캐시
+__pycache__/

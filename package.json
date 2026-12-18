@@ -11,7 +11,15 @@
     "golden": "python -I tests/golden/gen.py",
     "build-pool": "tsx scripts/build-pool.ts",
     "build-embeddings": "tsx scripts/build-embeddings.ts",
-    "check:fixture": "tsx scripts/check-fixture.ts"
+    "probe:financials": "tsx scripts/probe-financials.ts",
+    "build-financials": "tsx scripts/build-financials.ts",
+    "build-features": "tsx scripts/build-features.ts",
+    "build-quarterly": "tsx scripts/build-quarterly.ts",
+    "build-features-q1": "tsx scripts/build-features-q1.ts",
+    "train": "python -I ml/train_tree.py",
+    "train-q1": "python -I ml/train_q1.py",
+    "train-q1x": "python -I ml/train_q1x.py",
+    "mock": "tsx scripts/make-mock.ts && python -I ml/train_tree.py --mock"
   },
   "dependencies": {
     "cheerio": "^1.2.0",

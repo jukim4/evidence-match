@@ -3,48 +3,7 @@ import { describe, expect, it } from "vitest";
 import { industryGroup, inIndustries } from "@/lib/industry";
 import { selectForOverview, validateOverview } from "@/lib/overview";
 import { overviewPrompt, template } from "@/lib/prompts";
-import { companyScore, countCapped, idfWeights, scoreWords, termWords } from "@/lib/score";
 import type { Sentence } from "@/lib/types";
-
-describe("1차 거르기: 단어 단위", () => {
-  it("구절을 단어로 나누고 1글자·'및' 같은 말은 뺀다", () => {
-    expect(termWords(["세포주 생존율 평가", "기준 및 시험방법 적용", "GMP 가이드라인 준수", "세포주 특성"])).toEqual([
-      "세포주",
-      "생존율",
-      "평가",
-      "기준",
-      "시험방법",
-      "적용",
-      "gmp",
-      "가이드라인",
-      "준수",
-      "특성",
-    ]);
-    expect(termWords(["OOS 조사·보고", "Data Integrity 검증", "(가) 품질"])).toEqual(["oos", "조사", "보고", "data", "integrity", "검증", "품질"]);
-  });
-  it("구절 그대로는 0이던 보고서 문장에서도 단어로 잡힌다 (조사가 붙어도)", () => {
-    const text = "당사는 각국의 gmp 기준을 철저히 준수하며 세포주의 생존율을 관리합니다".toLowerCase();
-    expect(scoreWords(text, termWords(["세포주 생존율 평가"]))).toBe(2); // 세포주, 생존율 (평가는 없음)
-    expect(scoreWords(text, termWords(["GMP 가이드라인 준수"]))).toBe(2); // gmp, 준수
-  });
-  it("한 단어는 묶음당 5번까지만 센다", () => {
-    expect(countCapped("ai ai ai ai ai ai ai", "ai")).toBe(5);
-  });
-  it("희귀도: 많은 회사에 나오는 단어일수록 낮다", () => {
-    const companies = [["관리 gmp"], ["관리"], ["관리"], ["관리 세포주"]];
-    const w = idfWeights(companies, ["관리", "gmp", "세포주", "없는말"]);
-    expect(w["관리"]).toBeCloseTo(Math.log(5 / 5), 3); // 4곳 모두 → 0
-    expect(w["gmp"]).toBeCloseTo(Math.log(5 / 2), 3);
-    expect(w["없는말"]).toBeCloseTo(Math.log(5 / 1), 3);
-    // "관리"만 많이 나오는 회사보다 드문 단어가 나오는 회사가 위
-    const words = ["관리", "gmp"];
-    expect(companyScore(["관리 관리 관리 관리"], words, w, 2)).toBe(0);
-    expect(companyScore(["gmp"], words, w, 2)).toBeGreaterThan(0);
-  });
-  it("회사 점수 = 점수 높은 묶음 2개의 합", () => {
-    expect(companyScore(["gmp", "gmp gmp", "gmp gmp gmp"], ["gmp"], undefined, 2)).toBe(5);
-  });
-});
 
 describe("희망 업종", () => {
   it("업종 코드를 묶음으로, 지주회사(649)는 금융보다 먼저", () => {

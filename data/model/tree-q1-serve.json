@@ -1,0 +1,206 @@
+{
+ "mode": "q1",
+ "plan": "B+1분기",
+ "depth": 3,
+ "min_samples_leaf": 20,
+ "features": [
+  "g1",
+  "g3",
+  "margin",
+  "margin_chg",
+  "profit",
+  "rel_g1",
+  "q1_g",
+  "q1_rel",
+  "q1_margin"
+ ],
+ "labels": {
+  "g1": "매출 증가율(1년)",
+  "g3": "매출 증가율(3년 연평균)",
+  "margin": "영업이익률",
+  "margin_chg": "영업이익률 변화",
+  "profit": "순이익 흑자(1=흑자)",
+  "rel_g1": "업종 중앙값 대비 매출 증가율",
+  "q1_g": "1분기 매출 증가율(전년 동기 대비)",
+  "q1_rel": "업종 중앙값 대비 1분기 매출 증가율",
+  "q1_margin": "1분기 영업이익률"
+ },
+ "valid_years": [
+  2019,
+  2020,
+  2021,
+  2022
+ ],
+ "test_years": [
+  2023,
+  2024
+ ],
+ "test": {
+  "n": 1343,
+  "positive_rate": 0.4907,
+  "accuracy": 0.7126,
+  "precision": 0.6975,
+  "recall": 0.7314,
+  "f1": 0.7141,
+  "predicted_positive": 691
+ },
+ "baseline_test": {
+  "n": 1343,
+  "positive_rate": 0.4907,
+  "accuracy": 0.548,
+  "precision": 0.541,
+  "recall": 0.5205,
+  "f1": 0.5305,
+  "predicted_positive": 634
+ },
+ "significance": {
+  "accuracy_diff": 0.1646,
+  "mcnemar": {
+   "tree_only_correct": 433,
+   "baseline_only_correct": 212,
+   "p_value": 0.0,
+   "method": "정확 이항검정, 양측"
+  },
+  "bootstrap_ci95": {
+   "low": 0.1281,
+   "high": 0.2033,
+   "resamples": 2000,
+   "seed": 0
+  },
+  "significant": true
+ },
+ "sklearn": "1.10.0",
+ "serve": true,
+ "train_years": [
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "samples": 4460,
+   "ratio": 0.4874,
+   "feature": "q1_rel",
+   "threshold": 0.004347000038251281,
+   "left": 1,
+   "right": 8,
+   "missing_left": false
+  },
+  {
+   "id": 1,
+   "samples": 2289,
+   "ratio": 0.2639,
+   "feature": "q1_rel",
+   "threshold": -0.07848099991679192,
+   "left": 2,
+   "right": 5,
+   "missing_left": false
+  },
+  {
+   "id": 2,
+   "samples": 1125,
+   "ratio": 0.1769,
+   "feature": "rel_g1",
+   "threshold": -0.2747340053319931,
+   "left": 3,
+   "right": 4,
+   "missing_left": false
+  },
+  {
+   "id": 3,
+   "samples": 116,
+   "ratio": 0.3621,
+   "companies": 100
+  },
+  {
+   "id": 4,
+   "samples": 1009,
+   "ratio": 0.1556,
+   "companies": 535
+  },
+  {
+   "id": 5,
+   "samples": 1164,
+   "ratio": 0.3479,
+   "feature": "rel_g1",
+   "threshold": -0.04800049960613251,
+   "left": 6,
+   "right": 7,
+   "missing_left": false
+  },
+  {
+   "id": 6,
+   "samples": 362,
+   "ratio": 0.4669,
+   "companies": 281
+  },
+  {
+   "id": 7,
+   "samples": 802,
+   "ratio": 0.2943,
+   "companies": 446
+  },
+  {
+   "id": 8,
+   "samples": 2171,
+   "ratio": 0.7232,
+   "feature": "q1_rel",
+   "threshold": 0.08613850176334381,
+   "left": 9,
+   "right": 12,
+   "missing_left": true
+  },
+  {
+   "id": 9,
+   "samples": 1013,
+   "ratio": 0.618,
+   "feature": "rel_g1",
+   "threshold": 0.0969494991004467,
+   "left": 10,
+   "right": 11,
+   "missing_left": true
+  },
+  {
+   "id": 10,
+   "samples": 842,
+   "ratio": 0.6556,
+   "companies": 499
+  },
+  {
+   "id": 11,
+   "samples": 171,
+   "ratio": 0.4327,
+   "companies": 154
+  },
+  {
+   "id": 12,
+   "samples": 1158,
+   "ratio": 0.8152,
+   "feature": "q1_rel",
+   "threshold": 0.1779714971780777,
+   "left": 13,
+   "right": 14,
+   "missing_left": false
+  },
+  {
+   "id": 13,
+   "samples": 523,
+   "ratio": 0.761,
+   "companies": 373
+  },
+  {
+   "id": 14,
+   "samples": 635,
+   "ratio": 0.8598,
+   "companies": 387
+  }
+ ],
+ "evaluated_tree_hash": "5b68629f7cc69d73d5155a1b7278faa696891fa6",
+ "note": "예측은 이 모델(라벨 있는 모든 해로 학습). test·baseline_test·significance는 시험한 모델(~2022 학습, tree-q1.json)의 시험 성적이다. 이 모델은 시험 행으로 학습해 시험 세트로 평가하지 않았다.",
+ "hash": "2b7efc8cf2021cf7d5085a03d065f2b14d1e9737"
+}

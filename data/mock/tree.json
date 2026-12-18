@@ -1,0 +1,151 @@
+{
+ "plan": "B",
+ "depth": 3,
+ "min_samples_leaf": 20,
+ "features": [
+  "g1",
+  "g3",
+  "margin",
+  "margin_chg",
+  "profit",
+  "rel_g1"
+ ],
+ "labels": {
+  "g1": "매출 증가율(1년)",
+  "g3": "매출 증가율(3년 연평균)",
+  "margin": "영업이익률",
+  "margin_chg": "영업이익률 변화",
+  "profit": "순이익 흑자(1=흑자)",
+  "rel_g1": "업종 중앙값 대비 매출 증가율"
+ },
+ "train_years": [
+  2018,
+  2019,
+  2020,
+  2021
+ ],
+ "valid_years": [
+  2022
+ ],
+ "test_years": [
+  2023,
+  2024
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "samples": 320,
+   "ratio": 0.4969,
+   "feature": "rel_g1",
+   "threshold": -0.06529000028967857,
+   "left": 1,
+   "right": 6,
+   "missing_left": false
+  },
+  {
+   "id": 1,
+   "samples": 91,
+   "ratio": 0.2088,
+   "feature": "margin",
+   "threshold": 0.003362499992363155,
+   "left": 2,
+   "right": 3,
+   "missing_left": true
+  },
+  {
+   "id": 2,
+   "samples": 33,
+   "ratio": 0.0606
+  },
+  {
+   "id": 3,
+   "samples": 58,
+   "ratio": 0.2931,
+   "feature": "margin",
+   "threshold": 0.039512500166893005,
+   "left": 4,
+   "right": 5,
+   "missing_left": false
+  },
+  {
+   "id": 4,
+   "samples": 28,
+   "ratio": 0.4286
+  },
+  {
+   "id": 5,
+   "samples": 30,
+   "ratio": 0.1667
+  },
+  {
+   "id": 6,
+   "samples": 229,
+   "ratio": 0.6114,
+   "feature": "margin",
+   "threshold": 0.05610550008714199,
+   "left": 7,
+   "right": 10,
+   "missing_left": false
+  },
+  {
+   "id": 7,
+   "samples": 112,
+   "ratio": 0.4911,
+   "feature": "g1",
+   "threshold": 0.13814649730920792,
+   "left": 8,
+   "right": 9,
+   "missing_left": true
+  },
+  {
+   "id": 8,
+   "samples": 74,
+   "ratio": 0.3784
+  },
+  {
+   "id": 9,
+   "samples": 38,
+   "ratio": 0.7105
+  },
+  {
+   "id": 10,
+   "samples": 117,
+   "ratio": 0.7265,
+   "feature": "margin_chg",
+   "threshold": 0.013642000034451485,
+   "left": 11,
+   "right": 12,
+   "missing_left": false
+  },
+  {
+   "id": 11,
+   "samples": 78,
+   "ratio": 0.6538
+  },
+  {
+   "id": 12,
+   "samples": 39,
+   "ratio": 0.8718
+  }
+ ],
+ "test": {
+  "n": 160,
+  "positive_rate": 0.4938,
+  "accuracy": 0.6937,
+  "precision": 0.7419,
+  "recall": 0.5823,
+  "f1": 0.6525,
+  "predicted_positive": 62
+ },
+ "baseline_test": {
+  "n": 160,
+  "positive_rate": 0.4938,
+  "accuracy": 0.7125,
+  "precision": 0.7037,
+  "recall": 0.7215,
+  "f1": 0.7125,
+  "predicted_positive": 81
+ },
+ "sklearn": "1.10.0",
+ "hash": "f699213490638507f4db17733561e2937b35c2ca"
+}

@@ -1,0 +1,142 @@
+{
+ "builtAt": "2026-12-16T04:20:01.080Z",
+ "reprt": "11014",
+ "poolYear": 2026,
+ "years": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "companies": 727,
+ "perYear": [
+  {
+   "year": 2015,
+   "rows": 0,
+   "revenue": 0,
+   "assets": 0,
+   "liabilities": 0,
+   "equity": 0,
+   "filed": 0,
+   "consolidated": 0
+  },
+  {
+   "year": 2016,
+   "rows": 578,
+   "revenue": 548,
+   "assets": 574,
+   "liabilities": 575,
+   "equity": 568,
+   "filed": 575,
+   "consolidated": 480
+  },
+  {
+   "year": 2017,
+   "rows": 587,
+   "revenue": 587,
+   "assets": 586,
+   "liabilities": 587,
+   "equity": 587,
+   "filed": 586,
+   "consolidated": 495
+  },
+  {
+   "year": 2018,
+   "rows": 610,
+   "revenue": 606,
+   "assets": 609,
+   "liabilities": 610,
+   "equity": 606,
+   "filed": 610,
+   "consolidated": 517
+  },
+  {
+   "year": 2019,
+   "rows": 616,
+   "revenue": 611,
+   "assets": 614,
+   "liabilities": 616,
+   "equity": 611,
+   "filed": 613,
+   "consolidated": 532
+  },
+  {
+   "year": 2020,
+   "rows": 627,
+   "revenue": 622,
+   "assets": 626,
+   "liabilities": 627,
+   "equity": 622,
+   "filed": 626,
+   "consolidated": 541
+  },
+  {
+   "year": 2021,
+   "rows": 644,
+   "revenue": 636,
+   "assets": 643,
+   "liabilities": 643,
+   "equity": 638,
+   "filed": 642,
+   "consolidated": 554
+  },
+  {
+   "year": 2022,
+   "rows": 646,
+   "revenue": 634,
+   "assets": 645,
+   "liabilities": 645,
+   "equity": 640,
+   "filed": 645,
+   "consolidated": 563
+  },
+  {
+   "year": 2023,
+   "rows": 702,
+   "revenue": 670,
+   "assets": 700,
+   "liabilities": 701,
+   "equity": 698,
+   "filed": 701,
+   "consolidated": 612
+  },
+  {
+   "year": 2024,
+   "rows": 711,
+   "revenue": 686,
+   "assets": 711,
+   "liabilities": 711,
+   "equity": 709,
+   "filed": 707,
+   "consolidated": 617
+  },
+  {
+   "year": 2025,
+   "rows": 719,
+   "revenue": 693,
+   "assets": 719,
+   "liabilities": 719,
+   "equity": 719,
+   "filed": 717,
+   "consolidated": 633
+  },
+  {
+   "year": 2026,
+   "rows": 721,
+   "revenue": 693,
+   "assets": 721,
+   "liabilities": 721,
+   "equity": 721,
+   "filed": 719,
+   "consolidated": 638
+  }
+ ]
+}

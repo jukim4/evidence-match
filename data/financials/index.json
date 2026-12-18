@@ -1,0 +1,274 @@
+{
+ "builtAt": "2026-12-15T08:15:41.149Z",
+ "poolYear": 2026,
+ "years": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "companies": 727,
+ "kept": 706,
+ "excluded": [
+  {
+   "companyId": "dart-00103176",
+   "name": "흥국화재해상보험(주)",
+   "induty_code": "65121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00104856",
+   "name": "삼성증권(주)",
+   "induty_code": "66121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00112998",
+   "name": "서울보증보험(주)",
+   "induty_code": "65122",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00113058",
+   "name": "한화생명보험(주)",
+   "induty_code": "65110",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00113191",
+   "name": "코리안리재보험(주)",
+   "induty_code": "65200",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00113562",
+   "name": "롯데손해보험(주)",
+   "induty_code": "65121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00120182",
+   "name": "엔에이치투자증권(주)",
+   "induty_code": "66121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00126256",
+   "name": "삼성생명보험(주)",
+   "induty_code": "65110",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00131850",
+   "name": "SK증권(주)",
+   "induty_code": "66121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00139214",
+   "name": "삼성화재해상보험(주)",
+   "induty_code": "65121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00145190",
+   "name": "유화증권(주)",
+   "induty_code": "66121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00148832",
+   "name": "(주)제주은행",
+   "induty_code": "64121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00149646",
+   "name": "중소기업은행",
+   "induty_code": "64121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00159102",
+   "name": "DB손해보험(주)",
+   "induty_code": "65121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00164973",
+   "name": "현대해상화재보험(주)",
+   "induty_code": "65121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00688996",
+   "name": "(주)KB금융지주",
+   "induty_code": "64992",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00858364",
+   "name": "(주)BNK금융지주",
+   "induty_code": "64992",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00878915",
+   "name": "(주)아이엠금융지주",
+   "induty_code": "64992",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00980122",
+   "name": "(주)JB금융지주",
+   "induty_code": "64992",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-01203312",
+   "name": "주식회사 케이뱅크",
+   "induty_code": "64121",
+   "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-01350869",
+   "name": "(주)우리금융지주",
+   "induty_code": "64992",
+   "why": "매출액 계정 없음(금융업)"
+  }
+ ],
+ "noData": [
+  {
+   "companyId": "dart-00382001",
+   "name": "한국수력원자력주식회사"
+  },
+  {
+   "companyId": "dart-00382834",
+   "name": "한국남부발전주식회사"
+  },
+  {
+   "companyId": "dart-00383019",
+   "name": "한국서부발전주식회사"
+  },
+  {
+   "companyId": "dart-00389013",
+   "name": "한국남동발전 주식회사"
+  },
+  {
+   "companyId": "dart-00393636",
+   "name": "한국동서발전주식회사"
+  },
+  {
+   "companyId": "dart-00396518",
+   "name": "한국중부발전 주식회사"
+  }
+ ],
+ "perYear": [
+  {
+   "year": 2015,
+   "rows": 569,
+   "revenue": 561,
+   "operatingIncome": 562,
+   "netIncome": 561,
+   "filed": 559,
+   "consolidated": 474
+  },
+  {
+   "year": 2016,
+   "rows": 581,
+   "revenue": 575,
+   "operatingIncome": 577,
+   "netIncome": 576,
+   "filed": 574,
+   "consolidated": 490
+  },
+  {
+   "year": 2017,
+   "rows": 600,
+   "revenue": 596,
+   "operatingIncome": 600,
+   "netIncome": 596,
+   "filed": 597,
+   "consolidated": 508
+  },
+  {
+   "year": 2018,
+   "rows": 615,
+   "revenue": 610,
+   "operatingIncome": 611,
+   "netIncome": 608,
+   "filed": 613,
+   "consolidated": 522
+  },
+  {
+   "year": 2019,
+   "rows": 622,
+   "revenue": 616,
+   "operatingIncome": 619,
+   "netIncome": 616,
+   "filed": 620,
+   "consolidated": 536
+  },
+  {
+   "year": 2020,
+   "rows": 634,
+   "revenue": 629,
+   "operatingIncome": 632,
+   "netIncome": 625,
+   "filed": 627,
+   "consolidated": 546
+  },
+  {
+   "year": 2021,
+   "rows": 644,
+   "revenue": 635,
+   "operatingIncome": 642,
+   "netIncome": 633,
+   "filed": 643,
+   "consolidated": 557
+  },
+  {
+   "year": 2022,
+   "rows": 650,
+   "revenue": 638,
+   "operatingIncome": 648,
+   "netIncome": 641,
+   "filed": 650,
+   "consolidated": 571
+  },
+  {
+   "year": 2023,
+   "rows": 684,
+   "revenue": 678,
+   "operatingIncome": 682,
+   "netIncome": 680,
+   "filed": 684,
+   "consolidated": 596
+  },
+  {
+   "year": 2024,
+   "rows": 695,
+   "revenue": 689,
+   "operatingIncome": 695,
+   "netIncome": 691,
+   "filed": 681,
+   "consolidated": 605
+  },
+  {
+   "year": 2025,
+   "rows": 700,
+   "revenue": 694,
+   "operatingIncome": 700,
+   "netIncome": 699,
+   "filed": 691,
+   "consolidated": 617
+  }
+ ]
+}

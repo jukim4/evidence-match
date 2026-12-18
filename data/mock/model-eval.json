@@ -1,0 +1,154 @@
+{
+ "selection_rule": "검증 정확도 → F1 → 얕은 트리 → B안 (시험 성적은 고르는 데 쓰지 않음)",
+ "candidates": [
+  {
+   "plan": "A",
+   "depth": 3,
+   "train_n": 480,
+   "train_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "valid": {
+    "n": 80,
+    "positive_rate": 0.5125,
+    "accuracy": 0.6625,
+    "precision": 0.75,
+    "recall": 0.5122,
+    "f1": 0.6087,
+    "predicted_positive": 28
+   }
+  },
+  {
+   "plan": "A",
+   "depth": 4,
+   "train_n": 480,
+   "train_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "valid": {
+    "n": 80,
+    "positive_rate": 0.5125,
+    "accuracy": 0.6625,
+    "precision": 0.7333,
+    "recall": 0.5366,
+    "f1": 0.6197,
+    "predicted_positive": 30
+   }
+  },
+  {
+   "plan": "B",
+   "depth": 3,
+   "train_n": 320,
+   "train_years": [
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "valid": {
+    "n": 80,
+    "positive_rate": 0.5125,
+    "accuracy": 0.6875,
+    "precision": 0.7353,
+    "recall": 0.6098,
+    "f1": 0.6667,
+    "predicted_positive": 34
+   }
+  },
+  {
+   "plan": "B",
+   "depth": 4,
+   "train_n": 320,
+   "train_years": [
+    2018,
+    2019,
+    2020,
+    2021
+   ],
+   "valid": {
+    "n": 80,
+    "positive_rate": 0.5125,
+    "accuracy": 0.6875,
+    "precision": 0.7353,
+    "recall": 0.6098,
+    "f1": 0.6667,
+    "predicted_positive": 34
+   }
+  }
+ ],
+ "baseline_valid": {
+  "n": 80,
+  "positive_rate": 0.5125,
+  "accuracy": 0.6875,
+  "precision": 0.7,
+  "recall": 0.6829,
+  "f1": 0.6914,
+  "predicted_positive": 40
+ },
+ "chosen": {
+  "plan": "B",
+  "depth": 3
+ },
+ "test": {
+  "n": 160,
+  "positive_rate": 0.4938,
+  "accuracy": 0.6937,
+  "precision": 0.7419,
+  "recall": 0.5823,
+  "f1": 0.6525,
+  "predicted_positive": 62
+ },
+ "test_by_year": {
+  "2023": {
+   "n": 80,
+   "positive_rate": 0.5,
+   "accuracy": 0.7125,
+   "precision": 0.7742,
+   "recall": 0.6,
+   "f1": 0.6761,
+   "predicted_positive": 31
+  },
+  "2024": {
+   "n": 80,
+   "positive_rate": 0.4875,
+   "accuracy": 0.675,
+   "precision": 0.7097,
+   "recall": 0.5641,
+   "f1": 0.6286,
+   "predicted_positive": 31
+  }
+ },
+ "baseline_test": {
+  "n": 160,
+  "positive_rate": 0.4938,
+  "accuracy": 0.7125,
+  "precision": 0.7037,
+  "recall": 0.7215,
+  "f1": 0.7125,
+  "predicted_positive": 81
+ },
+ "test_prediction_hash": "a4e237a9dfee08f53569f7967638a5d959e70e70",
+ "tree_hash": "f699213490638507f4db17733561e2937b35c2ca",
+ "sklearn": "1.10.0",
+ "label_rate": {
+  "2016": 0.5125,
+  "2017": 0.4875,
+  "2018": 0.5125,
+  "2019": 0.5,
+  "2020": 0.475,
+  "2021": 0.5,
+  "2022": 0.5125,
+  "2023": 0.5,
+  "2024": 0.4875
+ }
+}

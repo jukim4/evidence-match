@@ -1,7 +1,7 @@
 """
 tools/preprocess.py(참고 구현)로 비교용 정답(golden)을 만든다.
   python -I tests/golden/gen.py
-결과: tests/golden/text_cases.json, tests/golden/applicant_py.json
+결과: tests/golden/text_cases.json (12/15 주제 전환으로 지원자 정답 applicant_py.json은 지웠다)
 TypeScript 구현(lib/preprocess.ts)은 tests/preprocess.test.ts에서 이 결과와 같아야 한다.
 """
 import json, os, sys
@@ -65,8 +65,4 @@ for t in inputs:
     })
 json.dump(cases, open(os.path.join(HERE, "text_cases.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
-# 2) 지원자 전처리 (레포 2개 + 자기소개서)
-app = P.applicant(os.path.join(FIX, "applicant", "repos"), os.path.join(FIX, "applicant", "자기소개서.txt"), "가상지원자")
-json.dump(app, open(os.path.join(HERE, "applicant_py.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-
-print("cases", len(cases), "| code", len(app["code_blocks"]), "readme", len(app["readme"]), "essay", len(app["essay"]))
+print("cases", len(cases))

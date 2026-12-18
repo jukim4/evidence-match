@@ -1,21 +1,9 @@
 // SPEC 12절 2단계: lib/preprocess.ts가 tools/preprocess.py와 같은 결과를 내는지 비교한다.
 // 정답은 tests/golden/gen.py(파이썬 참고 구현)로 만든 파일과 tests/fixtures의 전처리 결과.
-import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  chunkSentences,
-  codeBlocks,
-  companyFromParts,
-  essaySentences,
-  keepFile,
-  noisy,
-  plen,
-  RE_HEAD,
-  splitSentences,
-  walkOrder,
-} from "@/lib/preprocess";
-import type { CodeEvidence, ReadmeEvidence } from "@/lib/types";
+import { chunkSentences, companyFromParts, noisy, plen, RE_HEAD, splitSentences } from "@/lib/preprocess";
 
 const FIX = join(__dirname, "fixtures");
 const read = (p: string) => JSON.parse(readFileSync(p, "utf-8"));
@@ -44,68 +32,6 @@ describe("묶음 나누기가 fixture와 같다 (8,000자 이하)", () => {
       for (const ch of chunks) expect(ch.reduce((n, id) => n + plen(byId.get(id) as string), 0)).toBeLessThanOrEqual(8000);
     });
   }
-});
-
-function loadRepo(dir: string) {
-  const files: { path: string; content: string }[] = [];
-  const walk = (d: string) => {
-    for (const f of readdirSync(d)) {
-      const p = join(d, f);
-      if (statSync(p).isDirectory()) walk(p);
-      else files.push({ path: relative(dir, p).split(sep).join("/"), content: readFileSync(p, "utf-8") });
-    }
-  };
-  walk(dir);
-  return files;
-}
-
-describe("지원자 전처리가 Python 결과(preprocessed.json)와 같다", () => {
-  const expected = read(join(FIX, "applicant", "preprocessed.json"));
-  const reposDir = join(FIX, "applicant", "repos");
-  const repos = readdirSync(reposDir).sort();
-  const blocks: CodeEvidence[] = [];
-  const readme: ReadmeEvidence[] = [];
-  for (const r of repos) {
-    const out = codeBlocks(r, loadRepo(join(reposDir, r)));
-    blocks.push(...out.blocks);
-    readme.push(...out.readme);
-  }
-  it("코드 블록", () => {
-    expect(blocks.map((b) => ({ id: b.id, code: b.code }))).toEqual(expected.code_blocks);
-  });
-  it("README 문장", () => {
-    expect(readme.map((r) => ({ id: r.id, text: r.text }))).toEqual(expected.readme);
-  });
-  it("자기소개서 문장", () => {
-    const essay = essaySentences(readFileSync(join(FIX, "applicant", "자기소개서.txt"), "utf-8"));
-    expect(essay.map((e) => ({ id: e.id, text: e.text }))).toEqual(expected.essay);
-  });
-});
-
-describe("파일 고르기 규칙", () => {
-  it("빌드·의존성 폴더, 이미지·lock·csv·pdf·zip 제외", () => {
-    expect(keepFile("src/main.py")).toBe(true);
-    expect(keepFile("node_modules/a/index.js")).toBe(false);
-    expect(keepFile("web/.next/server.js")).toBe(false);
-    expect(keepFile("docs/logo.PNG")).toBe(false);
-    expect(keepFile("package-lock.json")).toBe(false);
-    expect(keepFile("yarn.lock")).toBe(false);
-    expect(keepFile("data/raw.csv")).toBe(false);
-    expect(keepFile("paper.pdf")).toBe(false);
-    expect(keepFile("dist.zip")).toBe(false);
-  });
-  it("3,000줄 넘는 파일 제외", () => {
-    const big = Array.from({ length: 3001 }, (_, i) => `x = ${i}`).join("\n");
-    expect(codeBlocks("r", [{ path: "big.py", content: big }]).blocks).toEqual([]);
-  });
-  it("import만 있는 문단은 버리고 5줄 미만 문단은 다음 문단과 합친다(40줄 이하)", () => {
-    const src = ["import os", "import sys", "", "a = 1", "", "def f():", "    return a", ""].join("\n");
-    const { blocks } = codeBlocks("r", [{ path: "m.py", content: src }]);
-    expect(blocks.map((b) => b.id)).toEqual(["C-r:m.py:4-7"]);
-  });
-  it("os.walk 순서: 폴더 안 파일 먼저, 그다음 하위 폴더", () => {
-    expect(["b/x.py", "a.py", "a/z.py", "c.py"].sort(walkOrder)).toEqual(["a.py", "c.py", "a/z.py", "b/x.py"]);
-  });
 });
 
 describe("DART 사업의 내용 → 문장", () => {

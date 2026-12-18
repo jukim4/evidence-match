@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "근거 매칭 — 근거 기반 기업 매칭 도우미",
-  description: "희망 직무, GitHub 레포, 자기소개서를 대기업·공기업의 사업보고서 문장과 비교해 맞는 점과 부족한 점을 양쪽 원문 근거로 보여 줍니다.",
+  title: "매출 성장 가능성 확인",
+  description: "관심 회사의 다음 해 매출 성장 가능성을 DART 공시 재무 근거와 함께 보여 줍니다. 투자 권유가 아닙니다.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

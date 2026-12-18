@@ -1,0 +1,101 @@
+{
+ "chosen": {
+  "base": "B",
+  "bundle": "1분기+전부−업종 흐름",
+  "model": "트리 3"
+ },
+ "folds": [
+  2019,
+  2020,
+  2021,
+  2022
+ ],
+ "rule": "잎 비율 60%/40%, 1분기·계절성 결측 방향(held)은 판단 어려움",
+ "bands": {
+  "성장 쪽": {
+   "rows": 1110,
+   "actual_growth_rate": 0.7514
+  },
+  "판단 어려움": {
+   "rows": 282,
+   "actual_growth_rate": 0.461
+  },
+  "비성장 쪽": {
+   "rows": 1118,
+   "actual_growth_rate": 0.2263
+  }
+ },
+ "bands_without_hold": {
+  "성장 쪽": {
+   "rows": 1191,
+   "actual_growth_rate": 0.7414
+  },
+  "판단 어려움": {
+   "rows": 179,
+   "actual_growth_rate": 0.4022
+  },
+  "비성장 쪽": {
+   "rows": 1140,
+   "actual_growth_rate": 0.2298
+  }
+ },
+ "held_rows": 111,
+ "by_year": {
+  "2019": {
+   "성장 쪽": {
+    "rows": 275,
+    "actual_growth_rate": 0.7382
+   },
+   "판단 어려움": {
+    "rows": 38,
+    "actual_growth_rate": 0.4737
+   },
+   "비성장 쪽": {
+    "rows": 302,
+    "actual_growth_rate": 0.2483
+   }
+  },
+  "2020": {
+   "성장 쪽": {
+    "rows": 292,
+    "actual_growth_rate": 0.7226
+   },
+   "판단 어려움": {
+    "rows": 99,
+    "actual_growth_rate": 0.4242
+   },
+   "비성장 쪽": {
+    "rows": 235,
+    "actual_growth_rate": 0.2085
+   }
+  },
+  "2021": {
+   "성장 쪽": {
+    "rows": 297,
+    "actual_growth_rate": 0.7273
+   },
+   "판단 어려움": {
+    "rows": 25,
+    "actual_growth_rate": 0.56
+   },
+   "비성장 쪽": {
+    "rows": 310,
+    "actual_growth_rate": 0.2516
+   }
+  },
+  "2022": {
+   "성장 쪽": {
+    "rows": 246,
+    "actual_growth_rate": 0.8293
+   },
+   "판단 어려움": {
+    "rows": 120,
+    "actual_growth_rate": 0.4667
+   },
+   "비성장 쪽": {
+    "rows": 271,
+    "actual_growth_rate": 0.1882
+   }
+  }
+ }
+}

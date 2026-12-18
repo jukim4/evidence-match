@@ -1,6 +1,5 @@
 // RAG 검색 (lib/rag.ts): 덩어리 만들기, int8 저장 형식, 코사인 검색, 검증 (네트워크 없음)
 import { describe, expect, it } from "vitest";
-import { validateNeeds, validateReasons } from "@/lib/judge";
 import { emptyContent } from "@/lib/preprocess";
 import { allowedIds, cosineAt, decodeIndex, encodeIndex, normalize, passagesOf, passageText, ragGroups, retrieve, skippable, tagQuery, toInt8 } from "@/lib/rag";
 import type { Sentence } from "@/lib/types";
@@ -55,45 +54,6 @@ describe("int8 저장과 검색", () => {
     expect(hits[0].hits[0].score).toBeCloseTo(1, 2);
     const allowed = allowedIds(hits);
     expect([...allowed.get("A")!]).toEqual(["S-1", "S-2"]);
-  });
-});
-
-describe("v5 검증: 태그마다 검색된 번호만 인정", () => {
-  it("보낸 문장이라도 다른 태그 검색 결과면 '검색 결과 밖 번호'로 버린다", () => {
-    const allowed = new Map([
-      ["A", new Set(["S-1", "S-2"])],
-      ["B", new Set(["S-3"])],
-    ]);
-    const v = validateNeeds(
-      [
-        { tag: "A", level: "직접", ids: ["S-3", "S-1"] },
-        { tag: "B", level: "간접", ids: ["S-1"] },
-      ],
-      ["S-1", "S-2", "S-3"],
-      ["A", "B"],
-      allowed,
-    );
-    expect(v.picks).toEqual([{ id: "S-1", ids: ["S-1"], type: "직접", tag: "A" }]);
-    expect(v.cut).toEqual([
-      { what: "회사 S-3 (A)", why: "검색 결과 밖 번호" },
-      { what: "회사 S-1 (B)", why: "검색 결과 밖 번호" },
-    ]);
-  });
-});
-
-describe("프롬프트 3 v3 응답 검증 (회사당 1번)", () => {
-  it("P-번호로 보낸 순서에 맞추고, 빠지거나 빈 이유는 failed, weak가 우선, 겹치면 처음 것", () => {
-    const out = validateReasons(
-      [
-        { pair: "P-2", weak: true, reason: "무시" },
-        { pair: "P-1", reason: " 이유 " },
-        { pair: "P-1", reason: "두 번째" },
-        { pair: "P-9", reason: "범위 밖" },
-        { pair: "P-3", reason: "" },
-      ],
-      4,
-    );
-    expect(out).toEqual([{ reason: "이유" }, { weak: true }, { failed: true }, { failed: true }]);
   });
 });
 

@@ -1,7 +1,7 @@
 // SPEC 5절 전처리. 참고 구현 tools/preprocess.py의 규칙을 그대로 옮겼다.
 // 직무와 무관하게 누구에게나 같은 결과를 낸다. Python과 결과를 맞추기 위해
 // 공백·숫자·글자 수를 Python 기준(str.isspace, str.isdigit, 코드포인트 길이)으로 센다.
-import type { CodeEvidence, CompanyDoc, EssayEvidence, ReadmeEvidence, Sentence } from "./types";
+import type { CompanyDoc, Sentence } from "./types";
 
 export const CHUNK = 8000;
 
@@ -22,7 +22,6 @@ export const RE_HEAD = new RegExp(
   `^[${WS}]*(\\p{Nd}{1,2}\\.[${WS}]|[가-하]\\.[${WS}]|\\(\\p{Nd}{1,2}\\)[${WS}]?|\\([가-하]\\)[${WS}]?|[①-⑩]|Part\\.?[${WS}]*\\p{Nd})[${WS}]*[^${WS}]`,
   "u",
 );
-const RE_IMPORT = new RegExp(`^[${WS}]*(import |from [^${WS}]+ import|#include|using |package )`, "u");
 const RE_ONE_WS = new RegExp(`^[${WS}]$`, "u");
 const WS_SET = new Set(Array.from({ length: 0x3001 }, (_, i) => String.fromCodePoint(i)).filter((c) => RE_ONE_WS.test(c)));
 
@@ -125,110 +124,4 @@ export function companyFromParts(parts: DartPart[]): Pick<CompanyDoc, "sentences
     }
   }
   return { sentences, chunks: chunkSentences(sentences), dropped };
-}
-
-// ───────────── 지원자 자료 ─────────────
-
-const SKIP_DIRS = new Set(["node_modules", "dist", "build", ".git", "venv", ".venv", "__pycache__", "target", ".next"]);
-const SKIP_EXT = [".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".lock", ".min.js", ".pdf", ".zip", ".csv"];
-// SPEC "이미지·lock" 규칙을 Python보다 조금 넓게: lock 파일 이름과 흔한 바이너리 확장자
-const SKIP_EXT_EXTRA = [".webp", ".bmp", ".tif", ".tiff", ".gz", ".tar", ".7z", ".rar", ".jar", ".exe", ".dll", ".so",
-  ".class", ".pyc", ".woff", ".woff2", ".ttf", ".otf", ".eot", ".mp3", ".mp4", ".mov", ".wav", ".xlsx", ".xls", ".docx",
-  ".pptx", ".hwp", ".parquet", ".pkl", ".h5", ".npy", ".ipynb"];
-const SKIP_NAMES = new Set(["package-lock.json", "pnpm-lock.yaml", "yarn.lock", "poetry.lock", "Cargo.lock", "composer.lock"]);
-const DOC_EXT = [".md", ".txt", ".rst"];
-export const MAX_FILE_LINES = 3000;
-
-export type RepoFile = { path: string; content: string };
-
-/** 파일 고르기 규칙. 경로는 레포 기준 상대 경로(/ 구분). */
-export function keepFile(path: string): boolean {
-  const segs = path.split("/");
-  if (segs.slice(0, -1).some((d) => SKIP_DIRS.has(d))) return false;
-  const name = segs[segs.length - 1];
-  const low = name.toLowerCase();
-  if (SKIP_NAMES.has(name)) return false;
-  if (SKIP_EXT.some((e) => low.endsWith(e))) return false;
-  if (SKIP_EXT_EXTRA.some((e) => low.endsWith(e))) return false;
-  return true;
-}
-
-/** os.walk 순서: 한 폴더 안에서 파일(이름순) 먼저, 그다음 하위 폴더(이름순) */
-export function walkOrder(a: string, b: string): number {
-  const x = a.split("/");
-  const y = b.split("/");
-  for (let i = 0; ; i++) {
-    const xLast = i === x.length - 1;
-    const yLast = i === y.length - 1;
-    if (x[i] === y[i] && !xLast && !yLast) continue;
-    if (xLast !== yLast) return xLast ? -1 : 1;
-    return x[i] < y[i] ? -1 : x[i] > y[i] ? 1 : 0;
-  }
-}
-
-export function codeBlocks(repo: string, files: RepoFile[]): { blocks: CodeEvidence[]; readme: ReadmeEvidence[] } {
-  const blocks: CodeEvidence[] = [];
-  const readme: ReadmeEvidence[] = [];
-  const sorted = files.filter((f) => keepFile(f.path)).sort((a, b) => walkOrder(a.path, b.path));
-  for (const f of sorted) {
-    if (f.content.includes("\u0000")) continue; // 바이너리
-    const lines = f.content.replace(/\r\n/g, "\n").split("\n");
-    if (lines.length > MAX_FILE_LINES) continue;
-    const low = f.path.toLowerCase();
-    if (DOC_EXT.some((e) => low.endsWith(e))) {
-      lines.forEach((l, i) => {
-        const t = pyStrip(pyStrip(pyStrip(l), "#- ", "left"));
-        if (plen(t) >= 15 && !t.startsWith("|"))
-          readme.push({ id: `R-${repo}:${f.path}:${i + 1}`, kind: "README", repo, path: f.path, line: i + 1, text: t });
-      });
-      continue;
-    }
-    // 빈 줄 기준 문단 → 5~40줄 블록으로 합치기
-    const paras: [number, number][] = [];
-    let start: number | null = null;
-    const ext = [...lines, ""];
-    ext.forEach((l, idx) => {
-      const i = idx + 1;
-      const blank = !pyStrip(l);
-      if (!blank && start === null) start = i;
-      if (blank && start !== null) {
-        paras.push([start, i - 1]);
-        start = null;
-      }
-    });
-    const merged: [number, number][] = [];
-    for (const [s, e] of paras) {
-      const body = lines.slice(s - 1, e).filter((x) => !RE_IMPORT.test(x));
-      if (!body.some((x) => pyStrip(x))) continue;
-      const last = merged[merged.length - 1];
-      if (last && last[1] - last[0] + 1 < 5 && e - last[0] + 1 <= 40) last[1] = e;
-      else merged.push([s, e]);
-    }
-    for (const [s, e] of merged) {
-      const code = [];
-      for (let n = s; n <= e; n++) code.push(`${String(n).padStart(3)}| ${lines[n - 1]}`);
-      blocks.push({ id: `C-${repo}:${f.path}:${s}-${e}`, kind: "코드", repo, path: f.path, start: s, end: e, code: code.join("\n") });
-    }
-  }
-  return { blocks, readme };
-}
-
-/** 자기소개서: 줄바꿈으로 문단, 문장 나누기 규칙으로 문장. E-{문단}-{문장} */
-export function essaySentences(text: string): EssayEvidence[] {
-  const out: EssayEvidence[] = [];
-  const paras = text.split("\n").filter((p) => pyStrip(p));
-  paras.forEach((p, pi) => {
-    splitSentences(p).forEach((s, si) => {
-      out.push({ id: `E-${pi + 1}-${si + 1}`, kind: "자기소개서", text: s.endsWith(".") ? s : s + "." });
-    });
-  });
-  return out;
-}
-
-/** 줄 번호를 뗀 코드 원문 (인용 단어 대조용) */
-export function rawCode(code: string): string {
-  return code
-    .split("\n")
-    .map((l) => l.replace(/^ *\d+\| /, ""))
-    .join("\n");
 }

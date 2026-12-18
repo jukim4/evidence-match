@@ -52,7 +52,7 @@ async function get(path: string, params: Record<string, string>): Promise<Respon
   }
 }
 
-async function getJson<T>(path: string, params: Record<string, string>): Promise<T> {
+export async function getJson<T>(path: string, params: Record<string, string>): Promise<T> {
   const res = await get(path, params);
   const data = (await res.json()) as { status?: string; message?: string } & T;
   if (data.status && data.status !== "000") throw new DartError(data.status);
