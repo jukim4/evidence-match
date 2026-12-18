@@ -1,48 +1,66 @@
-# 근거 매칭 — 근거 기반 기업 매칭 도우미
+# 매출 성장 예측 — 1분기 보고서 기반
 
-희망 직무를 글로 적고 GitHub 레포와 자기소개서를 등록하면, 대기업·공기업의 DART 공시 문장과 비교해 맞는 회사를 추천하고
-회사마다 맞는 점과 부족한 점을 양쪽 원문 근거로 보여 주는 웹앱. (AI활용실습 기말 프로젝트, 명세: `../docs/개발시작키트/SPEC.md`)
+유가증권시장 상장사가 **다음 해 매출 증가율이 업종 중앙값보다 높을지**를 DART 공시(사업보고서·분기보고서)로 예측하고,
+예측 근거(판단 경로·특징 값)와 시험 성적을 함께 보여 주는 웹앱. (AI활용실습 기말 프로젝트, 개발 과정: `개발기록.md`)
 
-- AI(Gemini)는 번호를 고르고 태그를 붙이기만 한다. 맞는 점·부족한 점·일치도는 코드(`lib/judge.ts`)가 태그를 비교해 정한다.
-- AI가 돌려준 번호·태그·인용 단어는 코드가 전부 검증하고, 틀리면 버리거나 "제외된 매칭"으로 보낸다.
-- 프로필·자기소개서·분석 결과는 브라우저 localStorage에만 저장한다.
+- 예측 시점: 모든 회사 공통으로 **다음 해 1분기 보고서 법정 제출 기한의 다음 날**. 그때까지 최초 제출된 보고서의 숫자만 쓴다.
+  숫자는 정정 반영 숫자이고, 시점은 최초 제출일 기준이다.
+- 모델: 깊이 3 결정 트리(`data/model/tree-q1x.json`). 2018~2022로 학습하고 2019~2022 롤링 검증으로 골랐다.
+  화면 예측도 시험 성적을 낸 같은 모델로 한다.
+- 화면의 세 칸: 판단 경로 끝(잎)의 학습 비율 60% 이상 성장 쪽, 40% 미만 비성장 쪽, 그 사이 판단 어려움.
+  1분기·계절성 값이 없어 결측 방향으로 판단되는 회사는 예측하지 않고 판단 어려움으로 둔다.
+- 주가 예측이나 매수·매도 추천이 아니다. AI(LLM)는 쓰지 않는다.
 
-## 후보 풀 기준
+## 성적 (시험 2023~2024, 1,343행)
 
-- 그해 3/1~5/31에 사업보고서를 낸 유가증권시장 상장사 전체 + 공기업·공공기관 이름 목록(`lib/public-orgs.ts`)에 있는 기타법인. 직무와 관계없이 담고, 직무에 맞는 회사는 추천할 때 태그 표현 등장 횟수로 고른다.
-- 기업 구분: 공기업 이름 목록 → 공기업·공공기관, 그 밖은 사업보고서 "중소기업 등 해당 여부"(중소기업 해당 → 중소기업, 중견기업 해당 → 중견기업, 모두 미해당 → 대기업, 못 찾으면 확인 안 됨).
-- 규모: DART 단일회사 주요계정(매출액·영업이익·자산총계, 연결 우선)과 직원 현황.
-- 풀 밖 회사(코스닥 등)는 회사 검색에서 DART로 바로 가져와 같은 방식으로 구분·분석한다.
+| 모델 | 정확도 |
+|---|---|
+| 연간 사업보고서만 | 54.9% |
+| 1분기 모델 (12/15) | 71.3% |
+| **1분기+계절성 (지금 화면)** | **71.7%** |
+| 1분기 단순 규칙 (1분기 매출 증가율이 업종보다 높으면 성장) | 71.6% |
+| 기준선 (올해 업종 대비 성장했으면 내년도 성장) | 54.8% |
+
+- 기준선과의 차이는 유의(McNemar p<0.001)하지만, 1분기 모델·단순 규칙과의 차이는 유의하지 않다.
+- 시험 연도(2023~2024)는 개발 중 4번 사용했고 사후 비교 1번이 있다. 다음 개선은 2025년 사업보고서가 나온 뒤 새 시험으로만 확인한다.
+- 현재 상장사만으로 학습·평가했다 (생존 편향).
 
 ## 실행
 
+필요한 데이터(`data/`)가 저장소에 들어 있어서 **키 없이** 화면을 볼 수 있다.
+
 ```bash
 npm install
-cp .env.local.example .env.local   # 키 입력
-npm run build-pool                 # 후보 풀 생성 → data/  (DART 키 필요, 배포 전 1회, 약 20분, 끊기면 다시 실행해 이어서)
-npm run dev                        # http://localhost:3000
+npm run dev        # http://localhost:3000
+npm test           # 단위 테스트 + 실제 데이터 누수 검사
 ```
 
-| 명령 | 하는 일 |
-| --- | --- |
-| `npm test` | 단위 테스트 (전처리 Python 비교, 판정 규칙, Gemini 호출부, DART 추출) |
-| `npm run check:fixture` | 정상 2·프롬프트 회귀: fixture로 실제 Gemini 호출, 프롬프트 1 v4·v5(RAG) 비교, 결과는 `tests/results/` (Gemini 키 필요) |
-| `npm run build-pool` | DART 공시검색 → 원문 전처리·기업 구분·규모 → `data/pool.json`, `data/pool-text.json.gz`, `data/companies/`, `data/pool-report.md`. `-- --limit 20`(시험용), `-- --fresh`(처음부터), `-- --year 2026` |
-| `npm run build-embeddings` | RAG 색인: 후보 풀 보고서 문장을 덩어리로 묶어 Gemini 임베딩(768차원) → `data/embeddings/<id>.bin`(int8). 한도에 걸리면 멈추고, 다시 실행하면 이어서. `-- --only dart-…`, `-- --limit 20` |
-| `npm run golden` | `tools/preprocess.py`로 비교용 정답(`tests/golden/`) 다시 만들기 |
+## 데이터 다시 만들기 (선택, DART 키 필요)
 
-## 구조
+`.env.local.example`을 `.env.local`로 복사해 `DART_API_KEY`를 넣은 뒤 순서대로 실행한다. 모두 중단되면 같은 명령으로 이어서 한다.
+
+```bash
+npm run build-pool                          # 후보 풀 → data/pool.json
+npm run build-financials                    # 사업보고서 주요계정 → data/financials/, data/features.json
+npm run build-quarterly                     # 1분기 보고서 → data/quarterly/11013/, data/features-q1.json
+npm run build-quarterly -- --reprt 11014    # 3분기 보고서 (직전 4분기 매출 증가율 재료)
+```
+
+학습 스크립트(Python, scikit-learn)는 키가 필요 없다. `npm run train-q1x`는 롤링 검증만 하고,
+`-- --final`은 시험 세트를 쓰므로 새 시험 연도가 생기기 전에는 다시 돌리지 않는다.
+
+## 폴더
 
 | 경로 | 내용 |
-| --- | --- |
-| `lib/preprocess.ts` | 전처리 (SPEC 5절, `tools/preprocess.py`와 같은 결과) |
-| `lib/judge.ts`, `lib/score.ts` | 판정 규칙 (SPEC 8절, 12/11부터 태그 단위 직무 수요 근거), 1차 거르기 점수 (단어 단위 × 희귀도, SPEC 7절에서 바꿈) |
-| `lib/gemini.ts`, `lib/prompts.ts`, `lib/schemas.ts` | Gemini 호출, 프롬프트 0~4 (원문은 `prompts/*.txt`, 4는 회사 사업 정리), zod 스키마 |
-| `lib/industry.ts`, `lib/region.ts`, `lib/overview.ts` | 희망 업종 묶음, 주소 → 지역, 사업 정리 번호 검증 |
-| `lib/dart.ts`, `lib/github.ts`, `lib/pool.ts` | OpenDART, GitHub REST API, 후보 풀 읽기 (서버 전용) |
-| `lib/flow.ts`, `lib/store.ts` | 화면 동작 순서, localStorage 저장 |
-| `app/api/**` | 서버 라우트 (키는 여기서만 읽는다) |
-| `components/*` | 화면 (`demo/index.html` 기준) |
-| `tests/` | 단위 테스트, fixture(테스트 전용, 화면에서 쓰지 않음), golden |
+|---|---|
+| `app/`, `components/` | 화면 (`/`)과 API (`/api/growth`, `/api/growth/company`) |
+| `lib/` | 재무 정리(`financials`, `quarterly`), 특징(`features`, `features-q1`), 트리 예측(`tree`), 화면 데이터(`growth`) |
+| `scripts/` | DART 수집·특징 만들기 |
+| `ml/` | 학습·평가 (Python) |
+| `data/model/` | 화면이 읽는 모델과 성적 파일 |
+| `tests/` | 테스트. `tests/results/`는 보고서용 결과(로컬, git 제외) |
 
-배포(Vercel)는 저장소에 `data/`를 포함해 올리고, 환경변수 `GEMINI_API_KEY`, `DART_API_KEY`, `GITHUB_TOKEN`(선택), `DAILY_LLM_CAP`(선택), `GEMINI_MODEL`(선택)을 설정한다.
+## 배포 (Vercel)
+
+API가 `data/` 파일을 fs로 읽으므로 `next.config.ts`의 `outputFileTracingIncludes`에 넣어 두었다 (라우트당 약 6.5MB).
+화면에는 키가 필요 없어서 Vercel 환경 변수는 넣지 않아도 된다.

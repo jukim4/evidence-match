@@ -57,12 +57,8 @@ export const FEATURE_LABELS: Record<FeatureName, string> = {
   rel_g1: "업종 중앙값 대비 매출 증가율",
 };
 
-/** 화면 모드: 연간(가짜 데이터) / 1분기 (12/18부터 실제 데이터) */
-export type Mode = "annual" | "q1";
-export const AS_OF_TEXT: Record<Mode, string> = {
-  annual: "다음 해 4월 1일 또는 법정 제출 기한 중 늦은 날",
-  q1: "다음 해 1분기 보고서 법정 제출 기한의 다음 날",
-};
+/** 화면의 예측 시점 문구 (1분기 모드) */
+export const AS_OF_TEXT = "다음 해 1분기 보고서 법정 제출 기한의 다음 날";
 /** 화면·트리에서 쓰는 모든 특징 이름 (연간 + 1분기 모드) */
 export type AnyFeature = FeatureName | Q1FeatureName;
 export const ALL_LABELS: Record<AnyFeature, string> = { ...FEATURE_LABELS, ...Q1_FEATURE_LABELS };

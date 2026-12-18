@@ -1,7 +1,6 @@
 """
 결정 트리 학습 (12/15 Must 4·5). 오프라인 Python, 키·네트워크 없음.
   python -I ml/train_tree.py          (npm run train)
-  python -I ml/train_tree.py --mock   (npm run mock: 화면 확인용 가짜 데이터, data/mock/ 안에서만 읽고 씀)
 입력: data/features.json (npm run build-features)
 출력: data/model/tree.json (앱이 쓰는 규칙), tests/results/model-eval.json (검증·시험 성적)
 
@@ -34,10 +33,9 @@ from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_sc
 from sklearn.tree import DecisionTreeClassifier
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MOCK = "--mock" in sys.argv
-FEATURES_PATH = os.path.join(ROOT, "data", "mock" if MOCK else "", "features.json")
-TREE_PATH = os.path.join(ROOT, "data", "mock", "tree.json") if MOCK else os.path.join(ROOT, "data", "model", "tree.json")
-EVAL_PATH = os.path.join(ROOT, "data", "mock", "model-eval.json") if MOCK else os.path.join(ROOT, "tests", "results", "model-eval.json")
+FEATURES_PATH = os.path.join(ROOT, "data", "features.json")
+TREE_PATH = os.path.join(ROOT, "data", "model", "tree.json")
+EVAL_PATH = os.path.join(ROOT, "tests", "results", "model-eval.json")
 PLANS = {
     "A": {"features": ["g1", "g1_prev", "margin", "margin_chg", "profit", "rel_g1"], "train": list(range(2016, 2022))},
     "B": {"features": ["g1", "g3", "margin", "margin_chg", "profit", "rel_g1"], "train": list(range(2018, 2022))},
@@ -249,7 +247,7 @@ def main():
     for n in leaf_n:
         print(f"     {n['ratio']*100:5.1f}%  {n['samples']:5d}  {n['companies']:5d}")
     print(f"\n시험 예측 해시 {pred_hash[:12]} · 트리 해시 {tree['hash'][:12]} (두 번 실행해 같으면 재현됨)")
-    print(f"저장: {os.path.relpath(TREE_PATH, ROOT)}, {os.path.relpath(EVAL_PATH, ROOT)}" + (" (가짜 데이터)" if MOCK else ""))
+    print(f"저장: {os.path.relpath(TREE_PATH, ROOT)}, {os.path.relpath(EVAL_PATH, ROOT)}")
 
 
 if __name__ == "__main__":

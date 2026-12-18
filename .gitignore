@@ -46,9 +46,8 @@ next-env.d.ts
 # 후보 풀 생성 중간 기록 (배포에는 pool.json, pool-text.json.gz, companies/만 필요)
 /data/pool-progress.json
 
-# 회귀 테스트 결과 (npm run check:fixture), 색인 쓰는 중 임시 파일
+# 보고서용 결과 파일 (로컬 보관). 화면이 읽는 결과는 data/model/에 둔다.
 /tests/results/
-/data/embeddings/*.tmp
 /data/financials/_progress.json
 /data/quarterly/*/_progress.json
 

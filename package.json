@@ -8,26 +8,21 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "golden": "python -I tests/golden/gen.py",
     "build-pool": "tsx scripts/build-pool.ts",
-    "build-embeddings": "tsx scripts/build-embeddings.ts",
-    "probe:financials": "tsx scripts/probe-financials.ts",
     "build-financials": "tsx scripts/build-financials.ts",
     "build-features": "tsx scripts/build-features.ts",
     "build-quarterly": "tsx scripts/build-quarterly.ts",
     "build-features-q1": "tsx scripts/build-features-q1.ts",
     "train": "python -I ml/train_tree.py",
     "train-q1": "python -I ml/train_q1.py",
-    "train-q1x": "python -I ml/train_q1x.py",
-    "mock": "tsx scripts/make-mock.ts && python -I ml/train_tree.py --mock"
+    "train-q1x": "python -I ml/train_q1x.py"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
     "fflate": "^0.8.4",
     "next": "16.5.1",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "zod": "^4.6.7"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",

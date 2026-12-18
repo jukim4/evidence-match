@@ -3,7 +3,7 @@
 // 예측 결과로 거르기, 관심 회사 저장(localStorage). 모든 화면에 유의사항.
 import { useEffect, useMemo, useState } from "react";
 import { getJson } from "@/lib/client-api";
-import { ALL_LABELS, AS_OF_TEXT, type AnyFeature, type Mode } from "@/lib/features";
+import { ALL_LABELS, AS_OF_TEXT, type AnyFeature } from "@/lib/features";
 import { industryName, won } from "@/lib/format";
 import type { BandActual, Compared, Detail, GrowthData, ModelInfo, Summary } from "@/lib/growth";
 import { searchByName } from "@/lib/search";
@@ -37,10 +37,8 @@ export function featureValue(f: AnyFeature, v: number | null | undefined): strin
   return pct(v);
 }
 const dartLink = (rcept_no: string) => `https://dart.fss.or.kr/dsaf001/main.do?rcpNo=${rcept_no}`;
-const basis = (mode: Mode, year: number, filed: string | null, predictAt: string | null) =>
-  mode === "q1"
-    ? `${year}년 사업보고서(${date(filed)})와 ${year + 1}년 1분기 보고서 기준 (예측 시점 ${date(predictAt)}), ${year + 1}년 매출 성장 예측`
-    : `${year}년 사업보고서(${date(filed)}) 기준, ${year + 1}년 매출 성장 예측`;
+const basis = (year: number, filed: string | null, predictAt: string | null) =>
+  `${year}년 사업보고서(${date(filed)})와 ${year + 1}년 1분기 보고서 기준 (예측 시점 ${date(predictAt)}), ${year + 1}년 매출 성장 예측`;
 const HELD_TEXT = "1분기·계절성 값이 없어 예측하지 않음";
 
 type Rates = BandActual | null;
@@ -154,7 +152,7 @@ function FilterView({ data, open, watch, toggle }: { data: GrowthData; open: (id
         {(
           [
             ["up", `${BAND_LABEL.up} (60% 이상)`],
-            ["unclear", `${BAND_LABEL.unclear} (40~60%${data.mode === "q1" ? " 또는 값 없음" : ""})`],
+            ["unclear", `${BAND_LABEL.unclear} (40~60% 또는 값 없음)`],
             ["down", `${BAND_LABEL.down} (40% 미만)`],
             ["all", "전체"],
           ] as const
@@ -199,51 +197,8 @@ function WatchView({ data, open, watch, toggle }: { data: GrowthData; open: (id:
 }
 
 function MetricsTable({ model }: { model: ModelInfo }) {
-  if (model.compared) return <MetricsTableQ1 model={model} compared={model.compared} />;
-  const rows: [string, Metrics][] = [
-    ["결정 트리", model.test],
-    ["기준선: 올해 업종 대비 성장했으면 내년도 성장", model.baseline_test],
-  ];
-  const better = (k: "accuracy" | "precision" | "recall") => model.test[k] > model.baseline_test[k];
-  return (
-    <>
-      <table className="tb">
-        <thead>
-          <tr>
-            <th>시험 {model.test_years.join("~")} ({model.test.n}행)</th>
-            <th>정확도</th>
-            <th>정밀도</th>
-            <th>재현율</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(([name, m]) => (
-            <tr key={name}>
-              <td>{name}</td>
-              <td>{pct(m.accuracy)}</td>
-              <td>{pct(m.precision)}</td>
-              <td>{pct(m.recall)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="muted" style={{ marginTop: 8 }}>
-        기준선보다 {(["accuracy", "precision", "recall"] as const).map((k) => `${{ accuracy: "정확도", precision: "정밀도", recall: "재현율" }[k]} ${better(k) ? "높음" : "높지 않음"}`).join(" · ")}.
-        시험 세트의 실제 성장 비율은 {pct(model.test.positive_rate)}입니다. 기준선을 이기지 못해도 결과를 그대로 보여 줍니다.
-      </p>
-      {model.significance && (
-        <p className="muted">
-          차이 유의성: 둘 중 하나만 맞힌 행은 트리 {model.significance.mcnemar.tree_only_correct}행, 기준선 {model.significance.mcnemar.baseline_only_correct}행 → McNemar 정확 검정{" "}
-          {pText(model.significance.mcnemar.p_value)}. 정확도 차이 {pp(model.significance.accuracy_diff)}의 부트스트랩 95% 신뢰구간은 {pp(model.significance.bootstrap_ci95.low)}~
-          {pp(model.significance.bootstrap_ci95.high)}({model.significance.bootstrap_ci95.resamples.toLocaleString()}번)입니다. {model.significance.significant ? "통계적으로 유의한 차이입니다." : "통계적으로 유의한 차이는 아닙니다."}
-        </p>
-      )}
-      <p className="muted">
-        {planText(model.plan)} · 깊이 {model.depth} · 학습 {model.train_years[0]}~{model.train_years[model.train_years.length - 1]} · 검증 {model.valid_years.join(", ")}에서 고름 · {TEST_USE}.
-        특징: {model.features.map((f) => ALL_LABELS[f]).join(", ")}
-      </p>
-    </>
-  );
+  if (!model.compared) return <p className="muted">시험 성적 파일(data/model/model-eval-q1x.json)이 없습니다.</p>;
+  return <MetricsTableQ1 model={model} compared={model.compared} />;
 }
 
 /** 1분기 모드 시험 성적: 같은 시험 세트에서 1분기 모델(12/15)·1분기 단순 규칙·기준선과 비교, 세 칸별 실제 성장 비율 */
@@ -375,10 +330,10 @@ function Card({ id, data, watch, toggle, back }: { id: string; data: GrowthData;
           </p>
         ) : (
           <>
-            <p className="asof">{basis(data.mode, d.year, d.filed, row?.predictAt ?? null)}</p>
+            <p className="asof">{basis(d.year, d.filed, row?.predictAt ?? null)}</p>
             {d.latestYear !== null && d.year < d.latestYear && (
               <p className="muted">
-                {d.latestYear}년 사업보고서는 예측 시점({AS_OF_TEXT[data.mode]}) 뒤에 제출되었거나 없어서, {d.year}년 보고서 기준으로 예측합니다.
+                {d.latestYear}년 사업보고서는 예측 시점({AS_OF_TEXT}) 뒤에 제출되었거나 없어서, {d.year}년 보고서 기준으로 예측합니다.
               </p>
             )}
             <div className={`pred ${d.band}`}>
@@ -467,7 +422,7 @@ function Card({ id, data, watch, toggle, back }: { id: string; data: GrowthData;
           </table>
           <p className="muted" style={{ marginTop: 8 }}>
             {NUMBERS_NOTE} 최초 제출일 {date(d.filed)}
-            {yNow?.rcept_no && !data.mock ? (
+            {yNow?.rcept_no ? (
               <>
                 {" "}
                 ·{" "}
@@ -476,7 +431,7 @@ function Card({ id, data, watch, toggle, back }: { id: string; data: GrowthData;
                 </a>
               </>
             ) : null}
-            {yNow?.rcept_no_api && !data.mock ? (
+            {yNow?.rcept_no_api ? (
               <>
                 {" "}
                 ·{" "}
@@ -601,7 +556,7 @@ function Card({ id, data, watch, toggle, back }: { id: string; data: GrowthData;
               </tbody>
             </table>
           </details>
-          <p className="muted">각 해의 중앙값은 그해 예측 시점({AS_OF_TEXT[data.mode]})까지 사업보고서를 낸 회사로만 계산합니다.</p>
+          <p className="muted">각 해의 중앙값은 그해 예측 시점({AS_OF_TEXT})까지 사업보고서를 낸 회사로만 계산합니다.</p>
         </section>
       )}
 
@@ -609,7 +564,7 @@ function Card({ id, data, watch, toggle, back }: { id: string; data: GrowthData;
         <h3 className="h3" style={{ marginTop: 0 }}>
           모델 시험 성적
         </h3>
-        {model ? <MetricsTable model={model} /> : <p className="muted">학습한 모델이 아직 없습니다 (npm run train).</p>}
+        {model ? <MetricsTable model={model} /> : <p className="muted">학습한 모델이 아직 없습니다 (npm run train-q1x).</p>}
       </section>
     </div>
   );
@@ -651,11 +606,6 @@ export default function App() {
             </button>
           ))}
         </nav>
-        {data?.mock && (
-          <p className="warn" role="status">
-            가짜 데이터로 보는 화면입니다. 회사 이름과 숫자는 실제가 아닙니다. 실제 데이터는 npm run build-financials와 npm run train을 마치면 자동으로 바뀝니다.
-          </p>
-        )}
         {!open && (
           <header className="head">
             <h1 className="serif">{titles[view][0]}</h1>
@@ -679,11 +629,8 @@ export default function App() {
         <footer>
           <p style={{ margin: "0 0 6px", color: "var(--ink)" }}>{DISCLAIMER}</p>
           <p style={{ margin: "0 0 6px" }}>
-            {NUMBERS_NOTE}{" "}
-            {data?.mode === "q1"
-              ? "예측 시점은 모든 회사 공통으로 다음 해 1분기 보고서 법정 제출 기한의 다음 날이며, 그때까지 최초 제출된 사업보고서·분기보고서(전년 3분기 포함)만 씁니다. 1분기·계절성 값이 없어 결측 방향으로 판단되는 회사는 예측하지 않고 판단 어려움으로 둡니다."
-              : "예측 시점은 모든 회사 공통으로 다음 해 4월 1일과 사업보고서 법정 제출 기한 중 늦은 날이며, 그때까지 제출한 사업보고서만 씁니다."}{" "}
-            화면의 세 칸(성장 쪽·판단 어려움·비성장 쪽)은 잎 비율 60%·40%로 나눈 것이고, 시험 성적은 50% 기준입니다. 주가 예측이나 매수·매도 추천이 아닙니다.
+            {NUMBERS_NOTE} 예측 시점은 모든 회사 공통으로 다음 해 1분기 보고서 법정 제출 기한의 다음 날이며, 그때까지 최초 제출된 사업보고서·분기보고서(전년 3분기 포함)만 씁니다.
+            1분기·계절성 값이 없어 결측 방향으로 판단되는 회사는 예측하지 않고 판단 어려움으로 둡니다. 화면의 세 칸(성장 쪽·판단 어려움·비성장 쪽)은 잎 비율 60%·40%로 나눈 것이고, 시험 성적은 50% 기준입니다. 주가 예측이나 매수·매도 추천이 아닙니다.
           </p>
           <p style={{ margin: 0 }}>후보 풀은 지금 상장된 회사라서 그동안 상장폐지된 회사는 학습에 빠져 있습니다 (생존 편향).</p>
         </footer>

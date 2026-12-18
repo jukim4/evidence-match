@@ -4,24 +4,21 @@
 //   (12/18 외부 검토 후 사용자 결정) 화면 예측은 시험한 모델(2018~2022 학습)로 → 화면 예측과 화면 성적이 같은 모델.
 //   서비스용(tree-q1x-serve.json, ~2024 학습)은 파일만 보관한다.
 //   예측 시점 = t+1년 1분기 보고서 법정 기한 다음 날. 성적 줄 비교용으로 data/model/tree.json(연간만)·tree-q1.json(1분기)의 시험 정확도도 읽는다.
-// 실제 데이터가 아직 없으면 data/mock/의 가짜 데이터 (npm run mock으로 만든 같은 형식) → 화면에 "가짜 데이터" 표시.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { withApiFiled, type CompanyFin } from "./financials";
-import { AS_OF_TEXT, industry2, type AnyFeature, type FeatureRow, type Mode } from "./features";
+import { AS_OF_TEXT, industry2, type AnyFeature, type FeatureRow } from "./features";
 import { dayAfter } from "./quarterly";
 import { bandOf, predict, type Band, type Metrics, type Prediction, type Significance, type Tree } from "./tree";
 
 const ROOT = process.cwd();
 export const MIN_YEARS = 2;
 
-export type { Mode };
 /** 같은 시험 세트(2023~2024)에서 잰 비교 대상 (화면 시험 성적 표) */
 export type Compared = { name: string; test: Metrics; significance: Significance | null };
 export type BandActual = Record<"성장 쪽" | "판단 어려움" | "비성장 쪽", { rows: number; actual_growth_rate: number | null }>;
 
 export type ModelInfo = {
-  mode: Mode;
   plan: string;
   depth: number;
   features: AnyFeature[];
@@ -77,7 +74,7 @@ export type Detail = Summary & {
   latestYear: number | null; // 전체 데이터의 가장 최근 기준 사업연도 (이 회사가 그보다 옛 기준이면 알림)
 };
 
-export type GrowthData = { mock: boolean; mode: Mode; model: ModelInfo | null; latestYear: number | null; companies: Summary[] };
+export type GrowthData = { model: ModelInfo | null; latestYear: number | null; companies: Summary[] };
 
 type EvalQ1x = {
   test?: {
@@ -96,8 +93,6 @@ type EvalQ1x = {
   test_by_year?: Record<string, Metrics>;
 };
 type Source = {
-  mock: boolean;
-  mode: Mode;
   companies: CompanyFin[];
   rows: FeatureRow[];
   tree: Tree | null;
@@ -107,37 +102,39 @@ type Source = {
   rollingBands: { bands: BandActual } | null;
 };
 
-const readJson = <T>(p: string): T | null => (existsSync(p) ? (JSON.parse(readFileSync(p, "utf-8")) as T) : null);
+// 읽는 파일은 next.config.ts의 outputFileTracingIncludes에 직접 적어 두었으므로, 이 파일의 fs 호출은 자동 추적에서 뺀다
+// (/*turbopackIgnore: true*/: 빼지 않으면 경로를 좁히지 못해 프로젝트 폴더 전체가 서버 함수에 들어간다).
+const readJson = <T>(p: string): T | null => (existsSync(/*turbopackIgnore: true*/ p) ? (JSON.parse(readFileSync(/*turbopackIgnore: true*/ p, "utf-8")) as T) : null);
 
 function paths() {
-  const real = existsSync(join(ROOT, "data", "features-q1.json"));
   const model = join(ROOT, "data", "model");
-  return real
-    ? { mock: false, mode: "q1" as Mode, features: join(ROOT, "data", "features-q1.json"), tree: join(model, "tree-q1x.json"), evalReport: join(model, "model-eval-q1x.json"), fin: join(ROOT, "data", "financials"), annualTree: join(model, "tree.json"), q1Tree: join(model, "tree-q1.json"), rollingBands: join(model, "rolling-q1x-bands.json") }
-    : { mock: true, mode: "annual" as Mode, features: join(ROOT, "data", "mock", "features.json"), tree: join(ROOT, "data", "mock", "tree.json"), evalReport: join(ROOT, "data", "mock", "model-eval.json"), fin: join(ROOT, "data", "mock", "financials.json"), annualTree: "", q1Tree: "", rollingBands: "" };
+  return {
+    features: join(ROOT, "data", "features-q1.json"),
+    tree: join(model, "tree-q1x.json"),
+    evalReport: join(model, "model-eval-q1x.json"),
+    fin: join(ROOT, "data", "financials"),
+    annualTree: join(model, "tree.json"),
+    q1Tree: join(model, "tree-q1.json"),
+    rollingBands: join(model, "rolling-q1x-bands.json"),
+  };
 }
 
 let cache: { key: string; src: Source; summaries: Map<string, Summary>; byId: Map<string, CompanyFin>; rowsById: Map<string, FeatureRow[]> } | null = null;
 
-const mtime = (p: string) => (existsSync(p) ? statSync(p).mtimeMs : 0);
+const mtime = (p: string) => (existsSync(/*turbopackIgnore: true*/ p) ? statSync(/*turbopackIgnore: true*/ p).mtimeMs : 0);
 
 function load() {
   const p = paths();
-  const key = [p.features, p.tree, p.evalReport, p.fin, p.annualTree, p.q1Tree, p.rollingBands].map(mtime).join(":") + (p.mock ? ":mock" : "");
+  const key = [p.features, p.tree, p.evalReport, p.fin, p.annualTree, p.q1Tree, p.rollingBands].map(mtime).join(":");
   if (cache && cache.key === key) return cache;
   const features = readJson<{ rows: FeatureRow[] }>(p.features);
-  if (!features) throw new Error("데이터가 없습니다: npm run mock(가짜 데이터) 또는 npm run build-financials를 실행하세요.");
-  let companies: CompanyFin[];
-  if (p.mock) companies = readJson<CompanyFin[]>(p.fin) || [];
-  else
-    companies = existsSync(p.fin)
-      ? readdirSync(p.fin)
-          .filter((f) => /^dart-\d{8}\.json$/.test(f))
-          .map((f) => JSON.parse(readFileSync(join(p.fin, f), "utf-8")) as CompanyFin)
-      : [];
+  if (!features) throw new Error("데이터가 없습니다: npm run build-financials, npm run build-quarterly(키 필요) 뒤 npm run build-features-q1을 실행하세요.");
+  let companies: CompanyFin[] = existsSync(/*turbopackIgnore: true*/ p.fin)
+    ? readdirSync(/*turbopackIgnore: true*/ p.fin)
+        .filter((f) => /^dart-\d{8}\.json$/.test(f))
+        .map((f) => JSON.parse(readFileSync(/*turbopackIgnore: true*/ `${p.fin}/${f}`, "utf-8")) as CompanyFin)
+    : [];
   const src: Source = {
-    mock: p.mock,
-    mode: p.mode,
     companies,
     rows: features.rows,
     tree: readJson<Tree>(p.tree),
@@ -150,13 +147,13 @@ function load() {
   for (const r of src.rows) rowsById.set(r.companyId, [...(rowsById.get(r.companyId) || []), r]);
   companies = companies.map(withApiFiled); // build-features와 같은 공시일 (주요계정 접수일 대체 포함)
   const byId = new Map(companies.map((c) => [c.companyId, c]));
-  const summaries = new Map(companies.map((c) => [c.companyId, summarize(c, rowsById.get(c.companyId) || [], src.tree, src.mode).summary]));
+  const summaries = new Map(companies.map((c) => [c.companyId, summarize(c, rowsById.get(c.companyId) || [], src.tree).summary]));
   cache = { key, src, summaries, byId, rowsById };
   return cache;
 }
 
 /** 한 회사의 예측과 예외 (화면·테스트 공통) */
-export function summarize(c: CompanyFin, rows: FeatureRow[], tree: Tree | null, mode: Mode = "annual"): { summary: Summary; prediction: Prediction | null; row: FeatureRow | null } {
+export function summarize(c: CompanyFin, rows: FeatureRow[], tree: Tree | null): { summary: Summary; prediction: Prediction | null; row: FeatureRow | null } {
   const base = { companyId: c.companyId, name: c.name, induty_code: c.induty_code, industry: industry2(c.induty_code) };
   const empty = { year: null, filed: null, growth: null, ratio: null, band: null, held: false, operatingProfit: null, netProfit: null, g1: null };
   const revenueYears = Object.values(c.years).filter((y) => y.revenue !== null).length;
@@ -164,7 +161,7 @@ export function summarize(c: CompanyFin, rows: FeatureRow[], tree: Tree | null, 
   if (revenueYears < MIN_YEARS)
     return { summary: { ...base, ...empty, status: "short", reason: `재무 자료가 ${revenueYears}년뿐이라(2년 미만) 매출 증가율을 계산할 수 없어 예측하지 않습니다.` }, prediction: null, row: null };
   const row = [...rows].sort((a, b) => b.year - a.year)[0] || null;
-  if (!row) return { summary: { ...base, ...empty, status: "nodata", reason: `예측 시점(${AS_OF_TEXT[mode]})까지 제출한 사업보고서가 없어 예측하지 않습니다.` }, prediction: null, row: null };
+  if (!row) return { summary: { ...base, ...empty, status: "nodata", reason: `예측 시점(${AS_OF_TEXT})까지 제출한 사업보고서가 없어 예측하지 않습니다.` }, prediction: null, row: null };
   const y = c.years[String(row.year)];
   const known = {
     year: row.year,
@@ -185,9 +182,8 @@ function modelInfo(src: Source): ModelInfo | null {
   const t = src.tree;
   if (!t) return null;
   const e = src.evalReport?.test;
-  const q1 = src.mode === "q1" && e;
+  const q1 = e;
   return {
-    mode: src.mode,
     plan: t.plan,
     depth: t.depth,
     features: t.features,
@@ -227,8 +223,6 @@ const latestOf = (rows: FeatureRow[]) => rows.reduce<number | null>((m, r) => (m
 export function growthData(): GrowthData {
   const c = load();
   return {
-    mock: c.src.mock,
-    mode: c.src.mode,
     model: modelInfo(c.src),
     latestYear: latestOf(c.src.rows),
     companies: [...c.summaries.values()].sort((a, b) => a.name.localeCompare(b.name, "ko")),
@@ -240,7 +234,7 @@ export function companyDetail(id: string): Detail | null {
   const co = c.byId.get(id);
   if (!co) return null;
   const rows = c.rowsById.get(id) || [];
-  const { summary, prediction } = summarize(co, rows, c.src.tree, c.src.mode);
+  const { summary, prediction } = summarize(co, rows, c.src.tree);
   return {
     ...summary,
     prediction,
@@ -249,7 +243,7 @@ export function companyDetail(id: string): Detail | null {
       .map(([y, v]) => ({ year: Number(y), revenue: v.revenue, operatingIncome: v.operatingIncome, netIncome: v.netIncome, fs: v.fs, filed: v.filed, filedFrom: v.filedFrom || null, rcept_no: v.rcept_no, rcept_no_api: v.rcept_no_api }))
       .sort((a, b) => a.year - b.year),
     rows: rows
-      .map((r) => ({ year: r.year, asOf: r.asOf, predictAt: c.src.mode === "q1" ? dayAfter(r.asOf) : r.asOf, filed: r.filed, g1: r.features.g1, median: r.median, features: r.features }))
+      .map((r) => ({ year: r.year, asOf: r.asOf, predictAt: dayAfter(r.asOf), filed: r.filed, g1: r.features.g1, median: r.median, features: r.features }))
       .sort((a, b) => a.year - b.year),
   };
 }

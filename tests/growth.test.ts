@@ -130,15 +130,15 @@ describe("1분기 모드: 1분기·계절성 값이 없어 결측 방향으로 �
   it("계절성 값이 없어 결측 방향으로 가면 held, 판단 어려움, 성장 여부·비율 없음", () => {
     const p = predict(q1tree, { est_rel: null, g1: 0.1 });
     expect(p.held).toBe(true);
-    const s = summarize(co({ 2024: y(90), 2025: y(100) }), [qrow(null)], q1tree, "q1");
+    const s = summarize(co({ 2024: y(90), 2025: y(100) }), [qrow(null)], q1tree);
     expect(s.summary).toMatchObject({ status: "ok", held: true, band: "unclear", growth: null, ratio: null });
     expect(s.prediction?.leaf).toBe(4); // 경로는 그대로 남긴다 (화면에 참고로 보임)
   });
   it("값이 있으면 그대로 예측, 연간 특징(g1)이 없어 결측 방향으로 간 것은 보류하지 않는다", () => {
-    expect(summarize(co({ 2024: y(90), 2025: y(100) }), [qrow(0.2)], q1tree, "q1").summary).toMatchObject({ held: false, band: "up", growth: true, ratio: 0.8 });
+    expect(summarize(co({ 2024: y(90), 2025: y(100) }), [qrow(0.2)], q1tree).summary).toMatchObject({ held: false, band: "up", growth: true, ratio: 0.8 });
     expect(predict(q1tree, { est_rel: -0.1, g1: null }).held).toBe(false);
   });
-  it("예측 시점 안내는 모드에 맞는 문구", () => {
-    expect(summarize(co({ 2024: y(90), 2025: y(100) }), [], q1tree, "q1").summary.reason).toContain("1분기 보고서 법정 제출 기한의 다음 날");
+  it("예측 시점 안내는 1분기 기한 문구", () => {
+    expect(summarize(co({ 2024: y(90), 2025: y(100) }), [], q1tree).summary.reason).toContain("1분기 보고서 법정 제출 기한의 다음 날");
   });
 });

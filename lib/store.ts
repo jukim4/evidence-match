@@ -2,12 +2,10 @@
 // 브라우저 localStorage 저장소. 서버에 저장하지 않는다.
 // 12/15 주제 전환: 지원자 프로필·AI 판정 캐시·직접 분석 한도는 지웠다. 관심 회사(Must 6)는 회사 번호 목록으로 저장한다.
 import { useCallback, useSyncExternalStore } from "react";
-import type { Overview } from "./overview";
 
 const PREFIX = "em2."; // 주제 전환 전 저장값(em1.)과 섞이지 않게
 
 export const KEYS = {
-  overview: "cache.overview",
   watch: "watch", // 관심 회사: companyId 배열
 } as const;
 
@@ -77,10 +75,3 @@ export function usePersisted<T>(key: string, init: T): [T, (v: T | ((prev: T) =>
 }
 
 // 회사 사업 정리 캐시 (태그와 무관, 회사·보고서마다)
-export const overviewKey = (companyId: string, rcept_no: string) => `${companyId}:${rcept_no}`;
-export function getOverview(k: string): Overview | undefined {
-  return (read(KEYS.overview, EMPTY_OBJ) as Record<string, Overview>)[k];
-}
-export function putOverview(k: string, v: Overview) {
-  setItem(KEYS.overview, { ...(read(KEYS.overview, EMPTY_OBJ) as Record<string, Overview>), [k]: v });
-}
