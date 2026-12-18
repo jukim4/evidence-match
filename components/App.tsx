@@ -338,7 +338,7 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
 
   const cautions = card ? cautionTexts(d.band!, d.held, card.cautions) : [];
   const current = d.latestYear === null || d.year === d.latestYear;
-  const facts = ok ? [firstFact(p!.path[0]), pastLine(d.band!, d.held, bandRate(model?.band_rates, d.band!))].filter((x): x is string => !!x) : [];
+  const facts = ok ? [firstFact(p!.path[0], row!.features.q1_rel ?? null), pastLine(d.band!, d.held, bandRate(model?.band_rates, d.band!))].filter((x): x is string => !!x) : [];
   const ranks = d.fiveAxes ? rankSummary(d.fiveAxes.axes) : null;
   const FOLDS: [Fold, string][] = [
     ["path", "판단 과정"],

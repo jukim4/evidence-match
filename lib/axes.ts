@@ -149,7 +149,7 @@ export function mismatchLine(band: "up" | "down" | "unclear", held: boolean, axe
   return `매출은 더 늘 것 같지만 이익률은 ${m.scope === "업종" ? "업종" : "전체 상장사 기준"} 하위예요`;
 }
 
-/** 카드 첫 화면 한 줄 (12/18 사용자 결정): "같은 업종 10곳 중 · 1분기 매출 6위 · 이익률 3위 · 빚 부담 많은 편" */
+/** 카드 첫 화면 한 줄 (12/18 사용자 결정): "같은 업종 10곳 중 · 1분기 매출 증가 6위 · 이익률 3위 · 빚 부담 많은 편" (12/18: "매출 6위"가 매출 규모로 읽혀 "증가" 추가) */
 export function rankSummary(axes: AxisRank[]): string | null {
   const by = (k: AxisKey) => axes.find((a) => a.key === k);
   const shown = [by("start"), by("margin"), by("stability")].filter((a): a is AxisRank => !!a);
@@ -158,7 +158,7 @@ export function rankSummary(axes: AxisRank[]): string | null {
   const prefix = inInd.length ? `같은 업종 ${Math.max(...inInd.map((a) => a.n))}곳 중` : "전체 상장사 기준";
   const pos = (a: AxisRank, name: string) =>
     a.scope === null ? `${name} 자료 없음` : a.scope === "업종" ? `${name} ${a.rank}위` : `${name} 상위 ${a.topPct}%${inInd.length ? "(전체 기준)" : ""}`;
-  const items = [pos(shown[0], "1분기 매출"), pos(shown[1], "이익률")];
+  const items = [pos(shown[0], "1분기 매출 증가"), pos(shown[1], "이익률")];
   const st = shown[2];
   if (st.level) items.push(`빚 부담 ${st.level === "상" ? "적은 편" : st.level === "하" ? "많은 편" : "보통"}`);
   return `${prefix} · ${items.join(" · ")}`;

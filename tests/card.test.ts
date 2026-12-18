@@ -29,8 +29,11 @@ describe("카드 문장", () => {
   });
   it("근거 첫째 줄: 판단 나무 첫 질문의 숫자", () => {
     const st = (feature: Step["feature"], value: number | null): Step => ({ feature, label: feature, value, threshold: 0, left: true, missing: value === null, toward: "down" });
-    expect(firstFact(st("est_rel", -0.104153))).toBe("1분기 실적으로 어림한 올해 매출 증가율이 업종보다 10.4%p 낮아요");
-    expect(firstFact(st("est_rel", 0.138))).toBe("1분기 실적으로 어림한 올해 매출 증가율이 업종보다 13.8%p 높아요");
+    expect(firstFact(st("est_rel", -0.104153))).toBe("1분기 실적으로 짐작한 올해 1년 매출 증가율이 업종보다 10.4%p 낮아요");
+    expect(firstFact(st("est_rel", 0.138))).toBe("1분기 실적으로 짐작한 올해 1년 매출 증가율이 업종보다 13.8%p 높아요");
+    // 홈 표와 같은 숫자를 앞에 (까뮤이앤씨: 홈 +90.1%p, 카드 73.9%p)
+    expect(firstFact(st("est_rel", 0.738503), 0.900663)).toBe("1분기 매출 증가율이 업종보다 90.1%p 높고, 이걸로 짐작한 올해 1년 매출 증가율은 73.9%p 높아요");
+    expect(firstFact(st("est_rel", -0.05), 0.02)).toBe("1분기 매출 증가율이 업종보다 2.0%p 높고, 이걸로 짐작한 올해 1년 매출 증가율은 5.0%p 낮아요");
     expect(firstFact(st("est_rel", null))).toBe("1분기 자료가 부족해 판단하지 않았어요");
   });
   it("기준 시점", () => expect(basisLine(2026, "20260516")).toBe("2026년 1분기 보고서 기준 (5월 16일)"));
@@ -50,7 +53,7 @@ describe("카드 문장", () => {
   it("판단 나무 질문·답: 기준과 답, 보낸 쪽 (카카오 경로)", () => {
     const st = (feature: Step["feature"], value: number | null, threshold: number, left: boolean, toward: "up" | "down"): Step => ({ feature, label: feature, value, threshold, left, missing: value === null, toward });
     const q = questions([st("est_rel", -0.104153, 0.0001, true, "down"), st("q1_rel", -0.014284, -0.0213, false, "up"), st("q1_share", 0.237668, 0.2464, true, "down")]);
-    expect(q[0]).toEqual({ q: "1분기 실적으로 어림한 올해 매출 증가율이 업종보다 앞섰나요?", a: "아니요 (10.4%p 뒤짐)", toward: "down" });
+    expect(q[0]).toEqual({ q: "1분기 실적으로 짐작한 올해 1년 매출 증가율이 업종보다 앞섰나요?", a: "아니요 (10.4%p 뒤짐)", toward: "down" });
     expect(q[1]).toEqual({ q: "1분기 매출 증가율이 업종보다 2.1%p 넘게 뒤졌나요?", a: "아니요 (1.4%p 뒤짐)", toward: "up" });
     expect(q[2]).toEqual({ q: "평소 1분기 매출이 1년 매출의 24.6%보다 작은 편인가요?", a: "예 (23.8%)", toward: "down" });
     expect(questions([st("accel", -0.4, -0.2935, true, "down")])[0].q).toBe("1분기 매출 증가율이 작년 연간 증가율보다 29.3%p 넘게 낮았나요?");
@@ -117,7 +120,7 @@ describe.skipIf(!ready)("업종 비교 회사 = 모델의 업종 1분기 중앙�
       checked++;
     }
     expect(checked).toBeGreaterThan(600);
-  });
+  }, 60_000);
 });
 
 describe.skipIf(!ready)("홈 신호 목록 (실제 데이터)", () => {
@@ -139,5 +142,21 @@ describe.skipIf(!ready)("홈 신호 목록 (실제 데이터)", () => {
       expect(d.signals[band]).toHaveLength(5);
     }
     expect(d.basis).toEqual({ year: d.latestYear! + 1, predictAt: "20260516" });
+  }, 60_000);
+
+  it("홈 표의 업종과 차이와 카드 첫 근거의 1분기 숫자가 같다 (12/18 까뮤이앤씨 +90.1%p vs 73.9%p)", () => {
+    const d = growthData();
+    for (const x of [...d.signals.up, ...d.signals.down]) {
+      const c = companyDetail(x.companyId)!;
+      const f = c.rows.find((r) => r.year === c.year)!.features;
+      expect(f.q1_rel).toBeCloseTo(x.diff, 5);
+      const line = firstFact(c.prediction!.path[0], f.q1_rel ?? null)!;
+      if (c.prediction!.path[0].feature === "est_rel") expect(line).toContain(`업종보다 ${(Math.abs(x.diff) * 100).toFixed(1)}%p`);
+    }
+    const kamu = d.signals.up.find((x) => x.name.includes("까뮤"))!;
+    const c = companyDetail(kamu.companyId)!;
+    expect(firstFact(c.prediction!.path[0], c.rows.find((r) => r.year === c.year)!.features.q1_rel ?? null)).toBe(
+      "1분기 매출 증가율이 업종보다 90.1%p 높고, 이걸로 짐작한 올해 1년 매출 증가율은 73.9%p 높아요",
+    );
   }, 60_000);
 });

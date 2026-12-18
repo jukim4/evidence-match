@@ -35,15 +35,19 @@ export function pastLine(band: Band, held: boolean, rate: number | null): string
   return `과거 같은 판단을 받은 회사 ${d}곳 중 ${k}곳이 실제로 업종보다 ${band === "up" ? "더" : "덜"} 늘었어요`;
 }
 
-/** 근거 첫째 줄: 판단 나무 첫 질문의 숫자를 한 문장으로 */
-export function firstFact(s: Step | undefined): string | null {
+/** 근거 첫째 줄: 판단 나무 첫 질문의 숫자를 한 문장으로.
+ *  첫 질문이 "짐작한 올해 1년 증가율"이면 홈 표와 같은 숫자(1분기 매출 증가율 − 업종, q1Rel)를 앞에 붙인다
+ *  (12/18 사용자 결정: 홈 +90.1%p와 카드 73.9%p가 다른 숫자로 보이던 문제, 까뮤이앤씨) */
+export function firstFact(s: Step | undefined, q1Rel: number | null = null): string | null {
   if (!s) return null;
   if (s.value === null) return "1분기 자료가 부족해 판단하지 않았어요";
   const v = s.value;
   const hl = (x: number) => `${n1(x)}%p ${x >= 0 ? "높아요" : "낮아요"}`;
   switch (s.feature) {
     case "est_rel":
-      return `1분기 실적으로 어림한 올해 매출 증가율이 업종보다 ${hl(v)}`;
+      return q1Rel === null
+        ? `${EST}이 업종보다 ${hl(v)}`
+        : `1분기 매출 증가율이 업종보다 ${n1(q1Rel)}%p ${q1Rel >= 0 ? "높고" : "낮고"}, 이걸로 짐작한 올해 1년 매출 증가율은 ${hl(v)}`;
     case "q1_rel":
       return `1분기 매출 증가율이 업종보다 ${hl(v)}`;
     case "accel":
@@ -89,6 +93,8 @@ export function cautionTexts(band: Band, held: boolean, c: Cautions): string[] {
   return out;
 }
 
+/** est_rel의 이름 (12/18: "어림한" → "짐작한", "1년" 추가) */
+const EST = "1분기 실적으로 짐작한 올해 1년 매출 증가율";
 const n1 = (v: number) => (Math.abs(v) * 100).toFixed(1);
 const near0 = (t: number) => Math.abs(t) < 0.0005;
 
@@ -111,7 +117,7 @@ function askOf(s: Step): { q: string; yes: boolean; detail: string } {
   };
   switch (s.feature) {
     case "est_rel":
-      return rel("1분기 실적으로 어림한 올해 매출 증가율이", "업종보다", "앞섬", "뒤짐");
+      return rel(`${EST}이`, "업종보다", "앞섬", "뒤짐");
     case "q1_rel":
       return rel("1분기 매출 증가율이", "업종보다", "앞섬", "뒤짐");
     case "accel":

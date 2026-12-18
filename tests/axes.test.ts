@@ -37,10 +37,10 @@ describe("순위와 3등분", () => {
 });
 
 describe("문장", () => {
-  it("첫 화면 순위 한 줄: 같은 업종 N곳 중 · 1분기 매출 M위 · 이익률 M위 · 빚 부담", () => {
+  it("첫 화면 순위 한 줄: 같은 업종 N곳 중 · 1분기 매출 증가 M위 · 이익률 M위 · 빚 부담", () => {
     const r = (key: AxisRank["key"], rank: number, level: AxisRank["level"], n = 10, scope: AxisRank["scope"] = "업종"): AxisRank => ({ ...ax(key, level, scope), n, rank, topPct: scope === "전체" ? 20 : null });
-    expect(rankSummary([r("start", 6, "중"), r("flow", 6, "중"), r("margin", 3, "상", 9), r("marginChg", 2, "상"), r("stability", 7, "하")])).toBe("같은 업종 10곳 중 · 1분기 매출 6위 · 이익률 3위 · 빚 부담 많은 편");
-    expect(rankSummary([r("start", 2, "상", 600, "전체"), r("flow", 1, "상"), r("margin", 9, "중", 600, "전체"), r("marginChg", 1, "상"), r("stability", 1, "상", 600, "전체")])).toBe("전체 상장사 기준 · 1분기 매출 상위 20% · 이익률 상위 20% · 빚 부담 적은 편");
+    expect(rankSummary([r("start", 6, "중"), r("flow", 6, "중"), r("margin", 3, "상", 9), r("marginChg", 2, "상"), r("stability", 7, "하")])).toBe("같은 업종 10곳 중 · 1분기 매출 증가 6위 · 이익률 3위 · 빚 부담 많은 편");
+    expect(rankSummary([r("start", 2, "상", 600, "전체"), r("flow", 1, "상"), r("margin", 9, "중", 600, "전체"), r("marginChg", 1, "상"), r("stability", 1, "상", 600, "전체")])).toBe("전체 상장사 기준 · 1분기 매출 증가 상위 20% · 이익률 상위 20% · 빚 부담 적은 편");
   });
   it("업종 N곳 중 M위 / 전체 상장사 기준 / 자료 없음", () => {
     expect(rankText({ ...ax("start", "상"), n: 12, rank: 3 })).toBe("업종 12곳 중 3위");
