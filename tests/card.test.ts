@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { accuracyLine, basisLine, cautionTexts, conclusion, easyFraction, firstFact, homeBasisLine, leafLine, pastLine, questions, scheduleLine } from "@/lib/card-text";
+import { accuracyLine, basisLine, cautionTexts, conclusion, easyFraction, firstFact, pastLine, shortBasisLine, questions, scheduleLine } from "@/lib/card-text";
 import type { FeatureRow } from "@/lib/features";
 import type { CardQ1 } from "@/lib/features-q1";
 import type { CompanyFin } from "@/lib/financials";
@@ -36,7 +36,7 @@ describe("카드 문장", () => {
   it("기준 시점", () => expect(basisLine(2026, "20260516")).toBe("2026년 1분기 보고서 기준 (5월 16일)"));
   it("다음 갱신·결과 확인 시점과 홈 기준 줄, 바닥 한 줄", () => {
     expect(scheduleLine(2026)).toBe("2027년 3월에 결과 확인, 5월에 새로 예측");
-    expect(homeBasisLine(2026, "20260516")).toBe("2026년 1분기 보고서 기준 (5월 16일) · 2027년 3월에 결과 확인, 5월에 새로 예측");
+    expect(shortBasisLine(2026)).toBe("2026년 1분기 보고서 기준 · 다음 예측 2027년 5월");
     expect(accuracyLine(0.7356)).toBe("과거 시험에서 약 74% 맞혔어요 · DART 공시 기준, 투자 권유가 아닙니다");
   });
   it("주의 문구는 중요한 순서: 업종 비교 안 맞음 > 숫자 크게 바뀜 > 작년 1분기 낮음 > 작년 영업적자", () => {
@@ -55,8 +55,6 @@ describe("카드 문장", () => {
     expect(q[2]).toEqual({ q: "평소 1분기 매출이 1년 매출의 24.6%보다 작은 편인가요?", a: "예 (23.8%)", toward: "down" });
     expect(questions([st("accel", -0.4, -0.2935, true, "down")])[0].q).toBe("1분기 매출 증가율이 작년 연간 증가율보다 29.3%p 넘게 낮았나요?");
     expect(questions([st("q1_rel", null, 0.0267, true, "down")])[0].a).toBe("자료 없음");
-    expect(leafLine(251, 200, 0.3267)).toBe("과거에 같은 답을 한 사례 251건(회사 200곳) 중 33%만 업종보다 더 늘었어요");
-    expect(leafLine(436, 305, 0.8945)).toBe("과거에 같은 답을 한 사례 436건(회사 305곳) 중 89%가 업종보다 더 늘었어요");
   });
 });
 

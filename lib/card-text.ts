@@ -68,8 +68,9 @@ export function scheduleLine(year: number): string {
 }
 
 /** 홈 기준 시점 한 줄 = 카드와 같은 말: "2026년 1분기 보고서 기준 (5월 16일) · 2027년 3월에 결과 확인, 5월에 새로 예측" */
-export function homeBasisLine(year: number, predictAt: string): string {
-  return `${basisLine(year, predictAt)} · ${scheduleLine(year)}`;
+/** 결론 아래·홈 목록 제목 아래 회색 한 줄 (12/18 사용자 결정) */
+export function shortBasisLine(year: number): string {
+  return `${year}년 1분기 보고서 기준 · 다음 예측 ${year + 1}년 5월`;
 }
 
 /** 바닥 한 줄 (카드·홈 공통) */
@@ -124,10 +125,4 @@ function askOf(s: Step): { q: string; yes: boolean; detail: string } {
     default:
       return { q: `${s.label}이(가) ${(t * 100).toFixed(1)}보다 큰가요?`, yes: !s.left, detail: `${(v * 100).toFixed(1)}` };
   }
-}
-
-/** 질문 끝 줄: 잎에 모인 과거 사례 중 실제로 업종보다 더 늘었던 비율 (samples = 회사·연도 수) */
-export function leafLine(samples: number, companies: number | null, ratio: number): string {
-  const p = Math.round(ratio * 100);
-  return `과거에 같은 답을 한 사례 ${samples.toLocaleString()}건${companies ? `(회사 ${companies.toLocaleString()}곳)` : ""} 중 ${p}%${ratio < 0.5 ? "만" : "가"} 업종보다 더 늘었어요`;
 }

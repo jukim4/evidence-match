@@ -236,3 +236,4 @@ a.nl{text-decoration:none}
 .folds{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .fold{height:34px;padding:0 14px;border-radius:9999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
 .fold[aria-expanded=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.basis{margin:-4px 0 10px;font-size:13px;color:var(--slate)}

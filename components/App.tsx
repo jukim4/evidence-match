@@ -5,7 +5,7 @@
 // 이 화면에서는 롤링 검증·잎·McNemar·신뢰구간·정밀도·재현율·B안·특징 묶음·판단 경로 기준값을 쓰지 않는다.
 import { useEffect, useMemo, useState } from "react";
 import { AXES, AXIS_MEANING, axisLine, LEVEL_TEXT, mismatchLine, rankSummary, rankText, type AxisKey, type CompanyAxes } from "@/lib/axes";
-import { accuracyLine, BAND_TEXT, basisLine, homeBasisLine, scheduleLine, cautionTexts, conclusion, firstFact, HELD_SHORT, leafLine, MEANING, pastLine, questions } from "@/lib/card-text";
+import { accuracyLine, BAND_TEXT, basisLine, scheduleLine, shortBasisLine, cautionTexts, conclusion, firstFact, HELD_SHORT, MEANING, pastLine, questions } from "@/lib/card-text";
 import { getJson } from "@/lib/client-api";
 import { ALL_LABELS, type AnyFeature } from "@/lib/features";
 import { industryName } from "@/lib/format";
@@ -93,8 +93,8 @@ function HomeView({ data, open, watch, toggle }: { data: GrowthData; open: (id: 
       <SearchBox data={data} q={q} setQ={setQ} hits={hits} open={open} watch={watch} toggle={toggle} />
       {!q.trim() && (
         <section className="art" style={{ marginTop: 16 }}>
-          {data.basis && <p className="muted" style={{ marginTop: 0 }}>{homeBasisLine(data.basis.year, data.basis.predictAt)}</p>}
-          <h2 className="h3">올해 매출이 업종보다 많이 늘 것 같은 회사</h2>
+          <h2 className="h3" style={{ marginTop: 0 }}>올해 매출이 업종보다 많이 늘 것 같은 회사</h2>
+          {data.basis && <p className="basis">{shortBasisLine(data.basis.year)}</p>}
           <p className="muted" style={{ margin: "0 0 8px", fontSize: 13 }}>
             작년 적자, 숫자가 크게 바뀐 회사 등은 뺐어요
           </p>
@@ -349,6 +349,7 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
             <p className={`verdict ${d.band}`}>
               <b>{conclusion(d.band!, next, d.held, current)}</b>
             </p>
+            <p className="basis">{shortBasisLine(next)}</p>
             <ul className="facts">
               {facts.map((t) => (
                 <li key={t}>{t}</li>
@@ -377,7 +378,6 @@ function Card({ id, data, watch, toggle, back, open }: { id: string; data: Growt
               </li>
             ))}
           </ol>
-          <p className="leaf">{leafLine(p!.samples, p!.companies, p!.ratio)}</p>
         </section>
       )}
 
