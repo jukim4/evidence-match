@@ -2,6 +2,9 @@
 1분기 모드 + 추가 특징 (12/16 사용자 결정). 오프라인 Python, 키·네트워크 없음.
   python -I ml/train_q1x.py            롤링 검증(2019~2022)만: 특징 묶음 × 모델을 고르고 보고한다. 시험 세트는 읽지 않는다.
   python -I ml/train_q1x.py --final    롤링 검증에서 고른 설정(tests/results/rolling-q1x.json)으로 시험(2023~2024)을 한 번 평가하고 내보낸다.
+  python -I ml/train_q1x.py --refit    (12/18 매출 계정 수정 후) 고른 설정을 바꾸지 않고 새 자료로 롤링 검증만 다시 한다 → tests/results/rolling-q1x-refit.json·md
+  python -I ml/train_q1x.py --refit --final   같은 설정으로 다시 학습하고 시험을 한 번 평가한다 (시험 세트 다섯 번째 사용: 자료 수정 후 재평가, 설정 변경 없음).
+                                              수정 전 결과는 data/model/tree-q1x-before-fix.json, model-eval-q1x-before-fix.json으로 남긴다.
 입력: data/features-q1.json (npm run build-features-q1)
 출력: tests/results/rolling-q1x.json·md (롤링) / data/model/tree-q1x.json·tree-q1x-serve.json, data/model/model-eval-q1x.json (--final)
 기존 1분기 결과(tree-q1.json, tree-q1-serve.json, model-eval-q1.json)는 건드리지 않는다.
@@ -87,6 +90,9 @@ LABELS = {
     "ind_q1_med_chg": "업종 1분기 중앙값의 전년 대비 변화",
 }
 ROLL_JSON = os.path.join(ROOT, "tests", "results", "rolling-q1x.json")
+REFIT_JSON = os.path.join(ROOT, "tests", "results", "rolling-q1x-refit.json")
+REFIT_MD = os.path.join(ROOT, "tests", "results", "rolling-q1x-refit.md")
+FIXED = ("B", "1분기+전부−업종 흐름", "트리 3")  # 12/18 재평가에서 바꾸지 않는 설정
 ROLL_MD = os.path.join(ROOT, "tests", "results", "rolling-q1x.md")
 
 
@@ -197,6 +203,44 @@ def select():
     print(f"해시 {out['hash'][:12]}")
 
 
+def refit_rolling():
+    """매출 계정 수정 후: 설정은 그대로(FIXED) 두고 새 자료로 롤링 검증만. 비교로 1분기 기본 모델·단순 규칙·기준선도 같은 자료로"""
+    with open(ROLL_JSON, encoding="utf-8") as f:
+        old = json.load(f)
+    chosen = old["chosen"]
+    if (chosen["base"], chosen["bundle"], chosen["model"]) != FIXED:
+        sys.exit(f"[중단] 고른 설정이 {FIXED}와 다릅니다.")
+    rows = [r for r in load() if r["label"] is not None]
+    dev = [r for r in rows if r["year"] <= FINAL_LAST]  # 시험 연도 행은 여기서 버린다
+    assert max(r["year"] for r in dev) <= FINAL_LAST
+    r_new = rolling(dev, chosen["features"], chosen["start"], make=MODELS[chosen["model"]])
+    ref_cfg = BASES[REF[0]]
+    r_ref = rolling(dev, ref_cfg["features"] + BUNDLES[REF[1]], ref_cfg["start"], make=MODELS[REF[2]])
+    rules = {"1분기 단순 규칙 q1_rel > 0": rolling_rule(dev, q1_baseline), "기준선 rel_g1 > 0": rolling_rule(dev, baseline)}
+    old_ref = next((c for c in old.get("candidates", []) if (c["base"], c["bundle"], c["model"]) == REF), None)
+    out = {
+        "note": "12/18 매출 계정 수정(전체 재무제표 보충, 금융업 제외 규칙) 후 같은 설정으로 다시 잰 롤링 검증. 설정 선택은 다시 하지 않았다.",
+        "chosen": {**chosen, **{k: r_new[k] for k in ("valid_mean", "valid_min", "valid_max", "f1_pooled", "coverage", "confident_acc", "folds")}, "adopted": True},
+        "before_fix": {"valid_mean": chosen["valid_mean"], "folds": chosen.get("folds")},
+        "ref_q1": {"config": list(REF), **r_ref, "before_fix_valid_mean": old_ref["valid_mean"] if old_ref else None},
+        "rules": rules,
+        "dev_rows": len(dev),
+        "dev_rows_by_year": {str(t): sum(r["year"] == t for r in dev) for t in sorted(set(r["year"] for r in dev))},
+    }
+    out["hash"] = hashlib.sha1(json.dumps(out, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+    with open(REFIT_JSON, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    lines = [f"# 롤링 검증 다시 재기 (매출 계정 수정 후, 설정 {' '.join(FIXED)} 그대로)", "",
+             f"- 설정 모델: {pct(chosen['valid_mean'])} → **{pct(r_new['valid_mean'])}** (해마다 " + ", ".join(f"{f['t']} {pct(f['valid_acc'])}" for f in r_new["folds"]) + ")",
+             f"- 1분기 기본 모델({' '.join(REF)}): {pct(old_ref['valid_mean']) if old_ref else '-'} → {pct(r_ref['valid_mean'])}",
+             *[f"- {k}: {pct(v['valid_mean'])}" for k, v in rules.items()],
+             f"- 학습·검증 행(라벨 있음, ~2022): {len(dev)}", ""]
+    with open(REFIT_MD, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+    print("\n".join(lines))
+    print("저장: tests/results/rolling-q1x-refit.json·md (시험 세트는 읽지 않음)")
+
+
 def xof(rows, feats):
     """특징만 (라벨 없는 2025년 행 포함)"""
     return np.array([[np.nan if r["features"].get(k) is None else float(r["features"][k]) for k in feats] for r in rows], dtype=float)
@@ -224,11 +268,28 @@ def fit_explained(chosen, train_rows, feats):
     return m, sur, label_ratios(sur, train_rows, Xtr, export(sur, feats, train_rows, Xtr))
 
 
-def final():
-    if not os.path.exists(ROLL_JSON):
-        sys.exit("[중단] 롤링 검증 결과가 없습니다. 먼저 python -I ml/train_q1x.py")
-    with open(ROLL_JSON, encoding="utf-8") as f:
+def final(refit=False):
+    src = REFIT_JSON if refit else ROLL_JSON
+    if not os.path.exists(src):
+        sys.exit(f"[중단] 롤링 검증 결과가 없습니다. 먼저 python -I ml/train_q1x.py{' --refit' if refit else ''}")
+    with open(src, encoding="utf-8") as f:
         chosen = json.load(f)["chosen"]
+    before = None
+    if refit:
+        if (chosen["base"], chosen["bundle"], chosen["model"]) != FIXED:
+            sys.exit("[중단] 재평가 설정이 바뀌었습니다.")
+        mdir = os.path.join(ROOT, "data", "model")
+        for name in ("tree-q1x", "model-eval-q1x"):
+            keep = os.path.join(mdir, f"{name}-before-fix.json")
+            if not os.path.exists(keep):  # 수정 전 결과를 한 번만 남긴다
+                with open(os.path.join(mdir, f"{name}.json"), encoding="utf-8") as f, open(keep, "w", encoding="utf-8") as g:
+                    g.write(f.read())
+        with open(os.path.join(mdir, "model-eval-q1x-before-fix.json"), encoding="utf-8") as f:
+            b = json.load(f)
+        with open(REFIT_JSON, encoding="utf-8") as f:
+            rf = json.load(f)
+        before = {"accuracy": b["test"]["tree"]["accuracy"], "n": b["test"]["tree"]["n"], "tree_hash": b["tree_hash"], "file": "data/model/model-eval-q1x-before-fix.json",
+                  "rolling_valid_mean": rf["before_fix"]["valid_mean"], "rolling_valid_mean_after": rf["chosen"]["valid_mean"]}
     all_rows = load()
     rows = [r for r in all_rows if r["label"] is not None]
     feats = chosen["features"]
@@ -318,7 +379,9 @@ def final():
     serve["hash"] = hashlib.sha1(json.dumps(serve, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
     with open(os.path.join(ROOT, "data", "model", "tree-q1x-serve.json"), "w", encoding="utf-8") as f:
         json.dump(serve, f, ensure_ascii=False, indent=1)
-    report = {"chosen": chosen, "adopted": True, "test_use": "시험 세트 네 번째 사용 (1: 첫 실행, 2: 2017 시점 버그 수정, 3: 1분기 모드, 4: 1분기+추가 특징)",
+    use = ("시험 세트 다섯 번째 사용 (5: 매출 계정 수정 후 재평가, 설정 변경 없음. 1: 첫 실행, 2: 2017 시점 버그 수정, 3: 1분기 모드, 4: 1분기+추가 특징)" if refit
+           else "시험 세트 네 번째 사용 (1: 첫 실행, 2: 2017 시점 버그 수정, 3: 1분기 모드, 4: 1분기+추가 특징)")
+    report = {"chosen": chosen, "adopted": True, "test_use": use, "refit": refit, "before_fix": before,
               "test": report_test, "test_prediction_hash": pred_hash, "tree_hash": tree["hash"], "serve_hash": serve["hash"], "sklearn": sklearn.__version__}
     with open(os.path.join(ROOT, "data", "model", "model-eval-q1x.json"), "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
@@ -345,4 +408,7 @@ def final():
 
 
 if __name__ == "__main__":
-    final() if "--final" in sys.argv else select()
+    if "--refit" in sys.argv:
+        final(refit=True) if "--final" in sys.argv else refit_rolling()
+    else:
+        final() if "--final" in sys.argv else select()

@@ -93,11 +93,15 @@ export type CompanyFin = {
   name: string;
   induty_code: string;
   // filed = 최초 제출본 접수일 YYYYMMDD. filedFrom이 "주요계정"이면 공시검색에서 최초본을 못 찾아 주요계정 접수일로 대신한 것 (withApiFiled)
-  years: Record<string, YearFin & { filed: string | null; report_nm: string | null; rcept_no: string | null; filedFrom?: "주요계정" }>;
+  // revenueFrom: 주요계정에 매출 행이 없어 전체 재무제표에서 채운 값 (12/18, lib/revenue-fix.ts)
+  years: Record<string, YearFin & { filed: string | null; report_nm: string | null; rcept_no: string | null; filedFrom?: "주요계정"; revenueFrom?: string }>;
   excluded?: string; // "매출액 계정 없음(금융업)": 받은 해 전부에 매출액이 없음
 };
 
 export const NO_REVENUE = "매출액 계정 없음(금융업)";
+/** 12/18 사용자 결정: 업종 64~66(금융·보험) 중 매출 행이 없는 해가 하나라도 있으면 제외. 모든 해에 매출이 있는 지주회사는 유지 */
+export const FIN_GAP = "금융업(매출 행이 없는 해가 있음)";
+export const FIN_INDUSTRIES = ["64", "65", "66"];
 
 // ───── 예측 시점 (12/15 사용자 결정, 같은 날 수정) ─────
 // 모든 회사 공통 = max(t+1년 4월 1일, t년 사업보고서 법정 제출 기한).
@@ -136,7 +140,9 @@ export function withApiFiled(c: CompanyFin): CompanyFin {
 }
 
 /** 받은 해가 있는데 어느 해에도 매출액이 없으면 제외 (지주회사도 매출액이 있으면 포함) */
-export function exclusion(c: Pick<CompanyFin, "years">): string | undefined {
+export function exclusion(c: Pick<CompanyFin, "years"> & { induty_code?: string }): string | undefined {
   const ys = Object.values(c.years);
-  return ys.length && ys.every((y) => y.revenue === null) ? NO_REVENUE : undefined;
+  if (ys.length && ys.every((y) => y.revenue === null)) return NO_REVENUE;
+  if (FIN_INDUSTRIES.includes((c.induty_code || "").slice(0, 2)) && ys.some((y) => y.revenue === null)) return FIN_GAP;
+  return undefined;
 }

@@ -206,6 +206,37 @@ export function q1Extra(quarters: QuarterFin[], companies: CompanyFin[], q3s: Qu
   };
 }
 
+/**
+ * 회사 카드용 표시 자료 (12/18 화면 정리). 계산은 바꾸지 않고 특징 계산과 같은 함수(q1Growth)를 다시 쓴다.
+ *   q1  : 해마다 1분기 매출(연결·별도)과 최초 제출일·접수번호 (화면은 예측 시점 창 안의 값만 보인다)
+ *   q1g : t년 행의 1분기 업종 중앙값(ind_q1_med)에 들어가는 값 = q1Growth(t, q1AsOf(t)). 업종 비교의 회사 목록이 이 값으로 정해진다
+ *   q3  : 3분기 보고서(직전 4분기 증가율 재료)의 최초 제출일·접수번호
+ */
+export type CardQ1 = {
+  q1: Record<string, { CFS: number | null; OFS: number | null; filed: string | null; rcept_no: string | null }>;
+  q1g: Record<string, number>;
+  q3: Record<string, { filed: string | null; rcept_no: string | null }>;
+};
+export function cardData(companies: CompanyFin[], quarters: QuarterFin[], q3s: QuarterFin[], years: number[]): Record<string, CardQ1> {
+  const byId = new Map(quarters.map((q) => [q.companyId, withApiFiledQ(q)]));
+  const q3ById = new Map(q3s.map((q) => [q.companyId, withApiFiledQ(q)]));
+  const out: Record<string, CardQ1> = {};
+  for (const c of companies) {
+    const q = byId.get(c.companyId);
+    const q3 = q3ById.get(c.companyId);
+    const item: CardQ1 = { q1: {}, q1g: {}, q3: {} };
+    for (const [y, p] of Object.entries(q?.periods || {}))
+      item.q1[y] = { CFS: p.CFS?.revenue ?? null, OFS: p.OFS?.revenue ?? null, filed: p.filed, rcept_no: p.rcept_no || p.rcept_no_api || null };
+    for (const [y, p] of Object.entries(q3?.periods || {})) item.q3[y] = { filed: p.filed, rcept_no: p.rcept_no || p.rcept_no_api || null };
+    for (const t of years) {
+      const g = q1Growth(q, t, q1AsOf(t)).g;
+      if (g !== null) item.q1g[String(t)] = round(g)!;
+    }
+    out[c.companyId] = item;
+  }
+  return out;
+}
+
 /** 1분기 모드 전체 행. q3s(3분기 보고서)는 q4_g 재료로만 쓴다 */
 export function buildRowsQ1(companies: CompanyFin[], quarters: QuarterFin[], years: number[], q3s: QuarterFin[] = []): ReturnType<typeof buildRows> {
   return buildRows(companies, years, { asOfOf: q1AsOf, extra: q1Extra(quarters, companies, q3s) });

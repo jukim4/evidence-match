@@ -48,34 +48,34 @@
   2024
  ],
  "test": {
-  "n": 1343,
-  "positive_rate": 0.4907,
-  "accuracy": 0.7171,
-  "precision": 0.7163,
-  "recall": 0.7011,
-  "f1": 0.7086,
-  "predicted_positive": 645
+  "n": 1350,
+  "positive_rate": 0.4911,
+  "accuracy": 0.7356,
+  "precision": 0.6987,
+  "recall": 0.8115,
+  "f1": 0.7509,
+  "predicted_positive": 770
  },
  "baseline_test": {
-  "n": 1343,
-  "positive_rate": 0.4907,
-  "accuracy": 0.548,
-  "precision": 0.541,
-  "recall": 0.5205,
-  "f1": 0.5305,
-  "predicted_positive": 634
+  "n": 1350,
+  "positive_rate": 0.4911,
+  "accuracy": 0.5548,
+  "precision": 0.5481,
+  "recall": 0.5324,
+  "f1": 0.5402,
+  "predicted_positive": 644
  },
  "significance": {
-  "accuracy_diff": 0.169,
+  "accuracy_diff": 0.1807,
   "mcnemar": {
-   "tree_only_correct": 404,
-   "baseline_only_correct": 177,
+   "tree_only_correct": 415,
+   "baseline_only_correct": 171,
    "p_value": 0.0,
    "method": "정확 이항검정, 양측"
   },
   "bootstrap_ci95": {
-   "low": 0.1348,
-   "high": 0.2033,
+   "low": 0.1466,
+   "high": 0.2141,
    "resamples": 2000,
    "seed": 0
   },
@@ -95,50 +95,50 @@
  "nodes": [
   {
    "id": 0,
-   "samples": 4460,
-   "ratio": 0.4874,
+   "samples": 4511,
+   "ratio": 0.4875,
    "feature": "est_rel",
-   "threshold": 0.0004555000050459057,
+   "threshold": 0.00031200000375974923,
    "left": 1,
    "right": 8,
    "missing_left": false
   },
   {
    "id": 1,
-   "samples": 2174,
-   "ratio": 0.2452,
+   "samples": 2209,
+   "ratio": 0.2458,
    "feature": "q1_rel",
-   "threshold": -0.020847500301897526,
+   "threshold": -0.021244000643491745,
    "left": 2,
    "right": 5,
    "missing_left": true
   },
   {
    "id": 2,
-   "samples": 1521,
-   "ratio": 0.1841,
+   "samples": 1555,
+   "ratio": 0.182,
    "feature": "est_rel",
-   "threshold": -0.058101000264286995,
+   "threshold": -0.048939500004053116,
    "left": 3,
    "right": 4,
    "missing_left": true
   },
   {
    "id": 3,
-   "samples": 1064,
-   "ratio": 0.1353,
-   "companies": 514
+   "samples": 1156,
+   "ratio": 0.1384,
+   "companies": 543
   },
   {
    "id": 4,
-   "samples": 457,
-   "ratio": 0.2976,
-   "companies": 333
+   "samples": 399,
+   "ratio": 0.3083,
+   "companies": 302
   },
   {
    "id": 5,
-   "samples": 653,
-   "ratio": 0.3874,
+   "samples": 654,
+   "ratio": 0.3976,
    "feature": "q1_share",
    "threshold": 0.259272500872612,
    "left": 6,
@@ -147,72 +147,72 @@
   },
   {
    "id": 6,
-   "samples": 523,
-   "ratio": 0.3461,
-   "companies": 352
+   "samples": 525,
+   "ratio": 0.3581,
+   "companies": 358
   },
   {
    "id": 7,
-   "samples": 130,
-   "ratio": 0.5538,
-   "companies": 95
+   "samples": 129,
+   "ratio": 0.5581,
+   "companies": 96
   },
   {
    "id": 8,
-   "samples": 2286,
-   "ratio": 0.7178,
+   "samples": 2302,
+   "ratio": 0.7194,
    "feature": "q1_rel",
-   "threshold": 0.0174345001578331,
+   "threshold": 0.03086099959909916,
    "left": 9,
    "right": 12,
    "missing_left": true
   },
   {
    "id": 9,
-   "samples": 688,
-   "ratio": 0.5203,
-   "feature": "g1",
-   "threshold": -0.16597799956798553,
+   "samples": 792,
+   "ratio": 0.5391,
+   "feature": "accel",
+   "threshold": -0.2934949994087219,
    "left": 10,
    "right": 11,
    "missing_left": false
   },
   {
    "id": 10,
-   "samples": 50,
-   "ratio": 0.76,
-   "companies": 48
+   "samples": 66,
+   "ratio": 0.3182,
+   "companies": 62
   },
   {
    "id": 11,
-   "samples": 638,
-   "ratio": 0.5016,
-   "companies": 428
+   "samples": 726,
+   "ratio": 0.5592,
+   "companies": 478
   },
   {
    "id": 12,
-   "samples": 1598,
-   "ratio": 0.8029,
+   "samples": 1510,
+   "ratio": 0.8139,
    "feature": "est_rel",
-   "threshold": 0.15069200098514557,
+   "threshold": 0.11353949829936028,
    "left": 13,
    "right": 14,
    "missing_left": true
   },
   {
    "id": 13,
-   "samples": 1010,
-   "ratio": 0.7515,
-   "companies": 529
+   "samples": 753,
+   "ratio": 0.7477,
+   "companies": 459
   },
   {
    "id": 14,
-   "samples": 588,
-   "ratio": 0.8912,
-   "companies": 356
+   "samples": 757,
+   "ratio": 0.8798,
+   "companies": 432
   }
  ],
- "evaluated_tree_hash": "796a258209122a9f5ae2d3978eb470fc605c99e0",
+ "evaluated_tree_hash": "fbe2a261a447c2ba5a0594b80836a0fca2fd0a8f",
  "note": "예측은 이 모델(라벨 있는 모든 해로 학습). test·baseline_test·significance는 시험한 모델(~2022 학습, tree-q1x.json)의 시험 성적이다.",
- "hash": "57ec6c232a2ed6ccb81290d1aa2612b8fea9e075"
+ "hash": "18ebb4c6f6282ed1525554648c021103fd7a4a4b"
 }

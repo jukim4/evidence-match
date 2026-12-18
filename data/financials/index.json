@@ -15,7 +15,7 @@
   2025
  ],
  "companies": 727,
- "kept": 706,
+ "kept": 701,
  "excluded": [
   {
    "companyId": "dart-00103176",
@@ -66,10 +66,28 @@
    "why": "매출액 계정 없음(금융업)"
   },
   {
+   "companyId": "dart-00126292",
+   "name": "삼성카드(주)",
+   "induty_code": "64913",
+   "why": "금융업(매출 행이 없는 해가 있음)"
+  },
+  {
    "companyId": "dart-00131850",
    "name": "SK증권(주)",
    "induty_code": "66121",
    "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00135917",
+   "name": "한화손해보험(주)",
+   "induty_code": "65121",
+   "why": "금융업(매출 행이 없는 해가 있음)"
+  },
+  {
+   "companyId": "dart-00137997",
+   "name": "현대차증권(주)",
+   "induty_code": "66121",
+   "why": "금융업(매출 행이 없는 해가 있음)"
   },
   {
    "companyId": "dart-00139214",
@@ -108,6 +126,12 @@
    "why": "매출액 계정 없음(금융업)"
   },
   {
+   "companyId": "dart-00432102",
+   "name": "한국투자금융지주(주)",
+   "induty_code": "64992",
+   "why": "금융업(매출 행이 없는 해가 있음)"
+  },
+  {
    "companyId": "dart-00688996",
    "name": "(주)KB금융지주",
    "induty_code": "64992",
@@ -118,6 +142,12 @@
    "name": "(주)BNK금융지주",
    "induty_code": "64992",
    "why": "매출액 계정 없음(금융업)"
+  },
+  {
+   "companyId": "dart-00860332",
+   "name": "(주)메리츠금융지주",
+   "induty_code": "64992",
+   "why": "금융업(매출 행이 없는 해가 있음)"
   },
   {
    "companyId": "dart-00878915",
@@ -174,7 +204,7 @@
   {
    "year": 2015,
    "rows": 569,
-   "revenue": 561,
+   "revenue": 569,
    "operatingIncome": 562,
    "netIncome": 561,
    "filed": 559,
@@ -183,7 +213,7 @@
   {
    "year": 2016,
    "rows": 581,
-   "revenue": 575,
+   "revenue": 581,
    "operatingIncome": 577,
    "netIncome": 576,
    "filed": 574,
@@ -192,7 +222,7 @@
   {
    "year": 2017,
    "rows": 600,
-   "revenue": 596,
+   "revenue": 600,
    "operatingIncome": 600,
    "netIncome": 596,
    "filed": 597,
@@ -201,7 +231,7 @@
   {
    "year": 2018,
    "rows": 615,
-   "revenue": 610,
+   "revenue": 615,
    "operatingIncome": 611,
    "netIncome": 608,
    "filed": 613,
@@ -210,7 +240,7 @@
   {
    "year": 2019,
    "rows": 622,
-   "revenue": 616,
+   "revenue": 622,
    "operatingIncome": 619,
    "netIncome": 616,
    "filed": 620,
@@ -219,7 +249,7 @@
   {
    "year": 2020,
    "rows": 634,
-   "revenue": 629,
+   "revenue": 634,
    "operatingIncome": 632,
    "netIncome": 625,
    "filed": 627,
@@ -228,7 +258,7 @@
   {
    "year": 2021,
    "rows": 644,
-   "revenue": 635,
+   "revenue": 644,
    "operatingIncome": 642,
    "netIncome": 633,
    "filed": 643,
@@ -237,7 +267,7 @@
   {
    "year": 2022,
    "rows": 650,
-   "revenue": 638,
+   "revenue": 650,
    "operatingIncome": 648,
    "netIncome": 641,
    "filed": 650,
@@ -246,7 +276,7 @@
   {
    "year": 2023,
    "rows": 684,
-   "revenue": 678,
+   "revenue": 679,
    "operatingIncome": 682,
    "netIncome": 680,
    "filed": 684,
@@ -255,7 +285,7 @@
   {
    "year": 2024,
    "rows": 695,
-   "revenue": 689,
+   "revenue": 690,
    "operatingIncome": 695,
    "netIncome": 691,
    "filed": 681,
@@ -264,11 +294,16 @@
   {
    "year": 2025,
    "rows": 700,
-   "revenue": 694,
+   "revenue": 695,
    "operatingIncome": 700,
    "netIncome": 699,
    "filed": 691,
    "consolidated": 617
   }
- ]
+ ],
+ "revenueFix": {
+  "builtAt": "2026-12-18T03:43:51.210Z",
+  "annualFilled": 0,
+  "q1PeriodsFilled": 4
+ }
 }

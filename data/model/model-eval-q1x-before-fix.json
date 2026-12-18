@@ -1,0 +1,195 @@
+{
+ "chosen": {
+  "base": "B",
+  "bundle": "1분기+전부−업종 흐름",
+  "model": "트리 3",
+  "features": [
+   "g1",
+   "g3",
+   "margin",
+   "margin_chg",
+   "profit",
+   "rel_g1",
+   "q1_g",
+   "q1_rel",
+   "q1_margin",
+   "q4_g",
+   "accel",
+   "q1_share",
+   "est_rel",
+   "q1_oi_g"
+  ],
+  "start": 2018,
+  "valid_mean": 0.7441,
+  "f1_pooled": 0.7334,
+  "vs_q1_rule": 0.0183,
+  "adopted": true
+ },
+ "adopted": true,
+ "test_use": "시험 세트 네 번째 사용 (1: 첫 실행, 2: 2017 시점 버그 수정, 3: 1분기 모드, 4: 1분기+추가 특징)",
+ "test": {
+  "tree": {
+   "n": 1343,
+   "positive_rate": 0.4907,
+   "accuracy": 0.7171,
+   "precision": 0.7163,
+   "recall": 0.7011,
+   "f1": 0.7086,
+   "predicted_positive": 645
+  },
+  "baseline": {
+   "n": 1343,
+   "positive_rate": 0.4907,
+   "accuracy": 0.548,
+   "precision": 0.541,
+   "recall": 0.5205,
+   "f1": 0.5305,
+   "predicted_positive": 634
+  },
+  "q1_rule": {
+   "n": 1343,
+   "positive_rate": 0.4907,
+   "accuracy": 0.7156,
+   "precision": 0.7167,
+   "recall": 0.695,
+   "f1": 0.7057,
+   "predicted_positive": 639
+  },
+  "q1_tree_1215": {
+   "n": 1343,
+   "positive_rate": 0.4907,
+   "accuracy": 0.7126,
+   "precision": 0.6975,
+   "recall": 0.7314,
+   "f1": 0.7141,
+   "predicted_positive": 691
+  },
+  "significance_vs_baseline": {
+   "accuracy_diff": 0.169,
+   "mcnemar": {
+    "tree_only_correct": 404,
+    "baseline_only_correct": 177,
+    "p_value": 0.0,
+    "method": "정확 이항검정, 양측"
+   },
+   "bootstrap_ci95": {
+    "low": 0.1348,
+    "high": 0.2033,
+    "resamples": 2000,
+    "seed": 0
+   },
+   "significant": true
+  },
+  "significance_vs_q1_rule": {
+   "accuracy_diff": 0.0015,
+   "mcnemar": {
+    "tree_only_correct": 98,
+    "baseline_only_correct": 96,
+    "p_value": 0.9428,
+    "method": "정확 이항검정, 양측"
+   },
+   "bootstrap_ci95": {
+    "low": -0.0179,
+    "high": 0.0223,
+    "resamples": 2000,
+    "seed": 0
+   },
+   "significant": false
+  },
+  "significance_vs_q1_tree_1215": {
+   "accuracy_diff": 0.0045,
+   "mcnemar": {
+    "tree_only_correct": 99,
+    "baseline_only_correct": 93,
+    "p_value": 0.7183,
+    "method": "정확 이항검정, 양측"
+   },
+   "bootstrap_ci95": {
+    "low": -0.0164,
+    "high": 0.0223,
+    "resamples": 2000,
+    "seed": 0
+   },
+   "significant": false
+  },
+  "by_year": {
+   "2023": {
+    "n": 668,
+    "positive_rate": 0.4955,
+    "accuracy": 0.7201,
+    "precision": 0.725,
+    "recall": 0.7009,
+    "f1": 0.7127,
+    "predicted_positive": 320
+   },
+   "2024": {
+    "n": 675,
+    "positive_rate": 0.4859,
+    "accuracy": 0.7141,
+    "precision": 0.7077,
+    "recall": 0.7012,
+    "f1": 0.7044,
+    "predicted_positive": 325
+   }
+  },
+  "bands": {
+   "coverage": 0.8191,
+   "confident_acc": 0.7782,
+   "성장 쪽": 555,
+   "판단 어려움": 243,
+   "비성장 쪽": 545
+  },
+  "bands_actual": {
+   "성장 쪽": {
+    "rows": 555,
+    "actual_growth_rate": 0.764
+   },
+   "판단 어려움": {
+    "rows": 243,
+    "actual_growth_rate": 0.5021
+   },
+   "비성장 쪽": {
+    "rows": 545,
+    "actual_growth_rate": 0.2073
+   }
+  },
+  "hold_missing": {
+   "rows": 101,
+   "accuracy_if_predicted": 0.5941
+  },
+  "bands_actual_screen": {
+   "성장 쪽": {
+    "rows": 475,
+    "actual_growth_rate": 0.7979
+   },
+   "판단 어려움": {
+    "rows": 323,
+    "actual_growth_rate": 0.517
+   },
+   "비성장 쪽": {
+    "rows": 545,
+    "actual_growth_rate": 0.2073
+   }
+  },
+  "confident_vs_rule": {
+   "rows": 1020,
+   "coverage": 0.7595,
+   "model_accuracy": 0.7951,
+   "rule_accuracy": 0.7657,
+   "rule_min_abs_q1_rel": 0.0224,
+   "overlap_rows": 882,
+   "accuracy_diff": 0.0294,
+   "bootstrap_ci95": {
+    "low": 0.0085,
+    "high": 0.0501,
+    "resamples": 2000,
+    "seed": 0
+   },
+   "method": "확신 칸 = 잎 비율 60% 이상 또는 40% 미만이면서 1분기·계절성 결측 방향이 아닌 시험 행. 단순 규칙은 같은 행 수만큼 |q1_rel| 큰 행에서 q1_rel>0. CI는 시험 행 복원 추출로 두 묶음 정확도 차이. McNemar 없음."
+  }
+ },
+ "test_prediction_hash": "98875bcd016552a297b347887ff5f758b80ad76d",
+ "tree_hash": "796a258209122a9f5ae2d3978eb470fc605c99e0",
+ "serve_hash": "57ec6c232a2ed6ccb81290d1aa2612b8fea9e075",
+ "sklearn": "1.10.0"
+}

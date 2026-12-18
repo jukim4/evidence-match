@@ -19,6 +19,7 @@ import { DartError, getJson, listReports } from "../lib/dart";
 import type { Filing } from "../lib/financials";
 import type { PoolEntry } from "../lib/pool";
 import { isReprt, originalQuarterFilings, pickQuarter, REPRT, type QPeriod, type QuarterFin, type QuarterRow, type Reprt } from "../lib/quarterly";
+import { applyQ1Fix, type RevenueFix } from "../lib/revenue-fix";
 import { writeFeaturesQ1 } from "./build-features-q1";
 import { loadEnv } from "./env";
 import { SLEEP_MS } from "./pool-config";
@@ -138,7 +139,9 @@ async function main() {
     throw err;
   }
 
-  // ── 3. 회사별 파일 ──
+  // ── 3. 회사별 파일 ── (12/18: 1분기는 data/revenue-fix.json이 있으면 주요계정에 없던 매출을 같은 규칙으로 채운다, npm run fix-revenue)
+  const fixPath = join(ROOT, "data", "revenue-fix.json");
+  const fix: RevenueFix | null = reprt === "11013" && existsSync(fixPath) ? JSON.parse(readFileSync(fixPath, "utf-8")) : null;
   const out: QuarterFin[] = [];
   for (const e of pool) {
     const periods: QuarterFin["periods"] = {};
@@ -146,7 +149,7 @@ async function main() {
       const f = p.filings[e.companyId]?.[y];
       periods[y] = { ...v, filed: f?.rcept_dt || null, report_nm: f?.report_nm || null, rcept_no: f?.rcept_no || null };
     }
-    const q: QuarterFin = { companyId: e.companyId, name: e.name, induty_code: e.induty_code, reprt, periods };
+    const q: QuarterFin = applyQ1Fix({ companyId: e.companyId, name: e.name, induty_code: e.induty_code, reprt, periods }, fix);
     writeFileSync(join(DIR, `${e.companyId}.json`), JSON.stringify(q));
     out.push(q);
   }

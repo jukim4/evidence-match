@@ -20,93 +20,136 @@
    "q1_oi_g"
   ],
   "start": 2018,
-  "valid_mean": 0.7441,
-  "f1_pooled": 0.7334,
+  "valid_mean": 0.7244,
+  "f1_pooled": 0.7238,
   "vs_q1_rule": 0.0183,
-  "adopted": true
+  "adopted": true,
+  "valid_min": 0.7152,
+  "valid_max": 0.7359,
+  "coverage": 0.8229,
+  "confident_acc": 0.7543,
+  "folds": [
+   {
+    "t": 2019,
+    "n_train": 614,
+    "n_valid": 621,
+    "valid_acc": 0.7359,
+    "train_acc": 0.7541
+   },
+   {
+    "t": 2020,
+    "n_train": 1235,
+    "n_valid": 632,
+    "valid_acc": 0.7152,
+    "train_acc": 0.7619
+   },
+   {
+    "t": 2021,
+    "n_train": 1867,
+    "n_valid": 644,
+    "valid_acc": 0.7174,
+    "train_acc": 0.7595
+   },
+   {
+    "t": 2022,
+    "n_train": 2511,
+    "n_valid": 650,
+    "valid_acc": 0.7292,
+    "train_acc": 0.7451
+   }
+  ]
  },
  "adopted": true,
- "test_use": "시험 세트 네 번째 사용 (1: 첫 실행, 2: 2017 시점 버그 수정, 3: 1분기 모드, 4: 1분기+추가 특징)",
+ "test_use": "시험 세트 다섯 번째 사용 (5: 매출 계정 수정 후 재평가, 설정 변경 없음. 1: 첫 실행, 2: 2017 시점 버그 수정, 3: 1분기 모드, 4: 1분기+추가 특징)",
+ "refit": true,
+ "before_fix": {
+  "accuracy": 0.7171,
+  "n": 1343,
+  "tree_hash": "796a258209122a9f5ae2d3978eb470fc605c99e0",
+  "file": "data/model/model-eval-q1x-before-fix.json",
+  "rolling_valid_mean": 0.7441,
+  "rolling_valid_mean_after": 0.7244
+ },
  "test": {
   "tree": {
-   "n": 1343,
-   "positive_rate": 0.4907,
-   "accuracy": 0.7171,
-   "precision": 0.7163,
-   "recall": 0.7011,
-   "f1": 0.7086,
-   "predicted_positive": 645
+   "n": 1350,
+   "positive_rate": 0.4911,
+   "accuracy": 0.7356,
+   "precision": 0.6987,
+   "recall": 0.8115,
+   "f1": 0.7509,
+   "predicted_positive": 770
   },
   "baseline": {
-   "n": 1343,
-   "positive_rate": 0.4907,
-   "accuracy": 0.548,
-   "precision": 0.541,
-   "recall": 0.5205,
-   "f1": 0.5305,
-   "predicted_positive": 634
+   "n": 1350,
+   "positive_rate": 0.4911,
+   "accuracy": 0.5548,
+   "precision": 0.5481,
+   "recall": 0.5324,
+   "f1": 0.5402,
+   "predicted_positive": 644
   },
   "q1_rule": {
-   "n": 1343,
-   "positive_rate": 0.4907,
-   "accuracy": 0.7156,
-   "precision": 0.7167,
-   "recall": 0.695,
-   "f1": 0.7057,
-   "predicted_positive": 639
+   "n": 1350,
+   "positive_rate": 0.4911,
+   "accuracy": 0.7237,
+   "precision": 0.7245,
+   "recall": 0.7059,
+   "f1": 0.715,
+   "predicted_positive": 646
   },
   "q1_tree_1215": {
-   "n": 1343,
-   "positive_rate": 0.4907,
-   "accuracy": 0.7126,
-   "precision": 0.6975,
-   "recall": 0.7314,
-   "f1": 0.7141,
-   "predicted_positive": 691
+   "n": 1350,
+   "positive_rate": 0.4911,
+   "accuracy": 0.7163,
+   "precision": 0.7053,
+   "recall": 0.7255,
+   "f1": 0.7152,
+   "predicted_positive": 682
   },
   "significance_vs_baseline": {
-   "accuracy_diff": 0.169,
+   "accuracy_diff": 0.1807,
    "mcnemar": {
-    "tree_only_correct": 404,
-    "baseline_only_correct": 177,
+    "tree_only_correct": 415,
+    "baseline_only_correct": 171,
     "p_value": 0.0,
     "method": "정확 이항검정, 양측"
    },
    "bootstrap_ci95": {
-    "low": 0.1348,
-    "high": 0.2033,
+    "low": 0.1466,
+    "high": 0.2141,
     "resamples": 2000,
     "seed": 0
    },
    "significant": true
   },
   "significance_vs_q1_rule": {
-   "accuracy_diff": 0.0015,
+   "accuracy_diff": 0.0119,
    "mcnemar": {
-    "tree_only_correct": 98,
-    "baseline_only_correct": 96,
-    "p_value": 0.9428,
+    "tree_only_correct": 146,
+    "baseline_only_correct": 130,
+    "p_value": 0.3666,
     "method": "정확 이항검정, 양측"
    },
    "bootstrap_ci95": {
-    "low": -0.0179,
-    "high": 0.0223,
+    "low": -0.0126,
+    "high": 0.0348,
     "resamples": 2000,
     "seed": 0
    },
    "significant": false
   },
   "significance_vs_q1_tree_1215": {
-   "accuracy_diff": 0.0045,
+   "accuracy_diff": 0.0193,
    "mcnemar": {
-    "tree_only_correct": 99,
-    "baseline_only_correct": 93,
-    "p_value": 0.7183,
+    "tree_only_correct": 153,
+    "baseline_only_correct": 127,
+    "p_value": 0.135,
     "method": "정확 이항검정, 양측"
    },
    "bootstrap_ci95": {
-    "low": -0.0164,
-    "high": 0.0223,
+    "low": -0.0052,
+    "high": 0.0407,
     "resamples": 2000,
     "seed": 0
    },
@@ -114,82 +157,82 @@
   },
   "by_year": {
    "2023": {
-    "n": 668,
+    "n": 670,
     "positive_rate": 0.4955,
-    "accuracy": 0.7201,
-    "precision": 0.725,
-    "recall": 0.7009,
-    "f1": 0.7127,
-    "predicted_positive": 320
+    "accuracy": 0.7179,
+    "precision": 0.6877,
+    "recall": 0.7892,
+    "f1": 0.7349,
+    "predicted_positive": 381
    },
    "2024": {
-    "n": 675,
-    "positive_rate": 0.4859,
-    "accuracy": 0.7141,
-    "precision": 0.7077,
-    "recall": 0.7012,
-    "f1": 0.7044,
-    "predicted_positive": 325
+    "n": 680,
+    "positive_rate": 0.4868,
+    "accuracy": 0.7529,
+    "precision": 0.7095,
+    "recall": 0.8338,
+    "f1": 0.7667,
+    "predicted_positive": 389
    }
   },
   "bands": {
-   "coverage": 0.8191,
-   "confident_acc": 0.7782,
-   "성장 쪽": 555,
-   "판단 어려움": 243,
-   "비성장 쪽": 545
+   "coverage": 0.7644,
+   "confident_acc": 0.7936,
+   "성장 쪽": 452,
+   "판단 어려움": 318,
+   "비성장 쪽": 580
   },
   "bands_actual": {
    "성장 쪽": {
-    "rows": 555,
-    "actual_growth_rate": 0.764
+    "rows": 452,
+    "actual_growth_rate": 0.8053
    },
    "판단 어려움": {
-    "rows": 243,
-    "actual_growth_rate": 0.5021
+    "rows": 318,
+    "actual_growth_rate": 0.5472
    },
    "비성장 쪽": {
-    "rows": 545,
-    "actual_growth_rate": 0.2073
+    "rows": 580,
+    "actual_growth_rate": 0.2155
    }
   },
   "hold_missing": {
-   "rows": 101,
-   "accuracy_if_predicted": 0.5941
+   "rows": 79,
+   "accuracy_if_predicted": 0.557
   },
   "bands_actual_screen": {
    "성장 쪽": {
-    "rows": 475,
-    "actual_growth_rate": 0.7979
+    "rows": 434,
+    "actual_growth_rate": 0.8088
    },
    "판단 어려움": {
-    "rows": 323,
-    "actual_growth_rate": 0.517
+    "rows": 341,
+    "actual_growth_rate": 0.5513
    },
    "비성장 쪽": {
-    "rows": 545,
-    "actual_growth_rate": 0.2073
+    "rows": 575,
+    "actual_growth_rate": 0.2157
    }
   },
   "confident_vs_rule": {
-   "rows": 1020,
-   "coverage": 0.7595,
-   "model_accuracy": 0.7951,
-   "rule_accuracy": 0.7657,
-   "rule_min_abs_q1_rel": 0.0224,
-   "overlap_rows": 882,
-   "accuracy_diff": 0.0294,
+   "rows": 1009,
+   "coverage": 0.7474,
+   "model_accuracy": 0.7948,
+   "rule_accuracy": 0.774,
+   "rule_min_abs_q1_rel": 0.0261,
+   "overlap_rows": 896,
+   "accuracy_diff": 0.0208,
    "bootstrap_ci95": {
-    "low": 0.0085,
-    "high": 0.0501,
+    "low": 0.0015,
+    "high": 0.0381,
     "resamples": 2000,
     "seed": 0
    },
    "method": "확신 칸 = 잎 비율 60% 이상 또는 40% 미만이면서 1분기·계절성 결측 방향이 아닌 시험 행. 단순 규칙은 같은 행 수만큼 |q1_rel| 큰 행에서 q1_rel>0. CI는 시험 행 복원 추출로 두 묶음 정확도 차이. McNemar 없음."
   }
  },
- "test_prediction_hash": "98875bcd016552a297b347887ff5f758b80ad76d",
- "tree_hash": "796a258209122a9f5ae2d3978eb470fc605c99e0",
- "serve_hash": "57ec6c232a2ed6ccb81290d1aa2612b8fea9e075",
+ "test_prediction_hash": "1993cc94e1ed9d03f6590d62535b1eb2a6c02756",
+ "tree_hash": "fbe2a261a447c2ba5a0594b80836a0fca2fd0a8f",
+ "serve_hash": "18ebb4c6f6282ed1525554648c021103fd7a4a4b",
  "sklearn": "1.10.0"
 }

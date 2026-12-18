@@ -57,50 +57,50 @@
  "nodes": [
   {
    "id": 0,
-   "samples": 3117,
-   "ratio": 0.486,
+   "samples": 3161,
+   "ratio": 0.4859,
    "feature": "est_rel",
-   "threshold": 0.0004825000069104135,
+   "threshold": 6.200000098033343e-05,
    "left": 1,
    "right": 8,
    "missing_left": false
   },
   {
    "id": 1,
-   "samples": 1539,
-   "ratio": 0.2482,
+   "samples": 1556,
+   "ratio": 0.2487,
    "feature": "q1_rel",
-   "threshold": -0.02878850046545267,
+   "threshold": -0.021294500678777695,
    "left": 2,
    "right": 5,
    "missing_left": true
   },
   {
    "id": 2,
-   "samples": 1051,
-   "ratio": 0.1827,
-   "feature": "accel",
-   "threshold": 0.023555499501526356,
+   "samples": 1109,
+   "ratio": 0.1849,
+   "feature": "est_rel",
+   "threshold": -0.058058999478816986,
    "left": 3,
    "right": 4,
    "missing_left": true
   },
   {
    "id": 3,
-   "samples": 824,
-   "ratio": 0.1408,
-   "companies": 508
+   "samples": 790,
+   "ratio": 0.1329,
+   "companies": 458
   },
   {
    "id": 4,
-   "samples": 227,
-   "ratio": 0.3348,
-   "companies": 186
+   "samples": 319,
+   "ratio": 0.3135,
+   "companies": 259
   },
   {
    "id": 5,
-   "samples": 488,
-   "ratio": 0.3893,
+   "samples": 447,
+   "ratio": 0.4072,
    "feature": "q1_share",
    "threshold": 0.24641450494527817,
    "left": 6,
@@ -109,105 +109,105 @@
   },
   {
    "id": 6,
-   "samples": 283,
-   "ratio": 0.3039,
-   "companies": 218
+   "samples": 251,
+   "ratio": 0.3267,
+   "companies": 200
   },
   {
    "id": 7,
-   "samples": 205,
-   "ratio": 0.5073,
-   "companies": 162
+   "samples": 196,
+   "ratio": 0.5102,
+   "companies": 156
   },
   {
    "id": 8,
-   "samples": 1578,
-   "ratio": 0.718,
+   "samples": 1605,
+   "ratio": 0.7159,
    "feature": "q1_rel",
-   "threshold": 0.04825449921190739,
+   "threshold": 0.026746499352157116,
    "left": 9,
    "right": 12,
    "missing_left": true
   },
   {
    "id": 9,
-   "samples": 613,
-   "ratio": 0.5498,
-   "feature": "q1_rel",
-   "threshold": 0.006375000113621354,
+   "samples": 515,
+   "ratio": 0.5126,
+   "feature": "accel",
+   "threshold": -0.2934949994087219,
    "left": 10,
    "right": 11,
    "missing_left": false
   },
   {
    "id": 10,
-   "samples": 302,
-   "ratio": 0.4603,
-   "companies": 248
+   "samples": 55,
+   "ratio": 0.3091,
+   "companies": 55
   },
   {
    "id": 11,
-   "samples": 311,
-   "ratio": 0.6367,
-   "companies": 238
+   "samples": 460,
+   "ratio": 0.537,
+   "companies": 341
   },
   {
    "id": 12,
-   "samples": 965,
-   "ratio": 0.8249,
+   "samples": 1090,
+   "ratio": 0.8119,
    "feature": "est_rel",
-   "threshold": 0.11878249794244766,
+   "threshold": 0.15393099933862686,
    "left": 13,
    "right": 14,
    "missing_left": true
   },
   {
    "id": 13,
-   "samples": 448,
-   "ratio": 0.7567,
-   "companies": 339
+   "samples": 654,
+   "ratio": 0.7569,
+   "companies": 419
   },
   {
    "id": 14,
-   "samples": 517,
-   "ratio": 0.8839,
-   "companies": 353
+   "samples": 436,
+   "ratio": 0.8945,
+   "companies": 305
   }
  ],
  "test": {
-  "n": 1343,
-  "positive_rate": 0.4907,
-  "accuracy": 0.7171,
-  "precision": 0.7163,
-  "recall": 0.7011,
-  "f1": 0.7086,
-  "predicted_positive": 645
+  "n": 1350,
+  "positive_rate": 0.4911,
+  "accuracy": 0.7356,
+  "precision": 0.6987,
+  "recall": 0.8115,
+  "f1": 0.7509,
+  "predicted_positive": 770
  },
  "baseline_test": {
-  "n": 1343,
-  "positive_rate": 0.4907,
-  "accuracy": 0.548,
-  "precision": 0.541,
-  "recall": 0.5205,
-  "f1": 0.5305,
-  "predicted_positive": 634
+  "n": 1350,
+  "positive_rate": 0.4911,
+  "accuracy": 0.5548,
+  "precision": 0.5481,
+  "recall": 0.5324,
+  "f1": 0.5402,
+  "predicted_positive": 644
  },
  "significance": {
-  "accuracy_diff": 0.169,
+  "accuracy_diff": 0.1807,
   "mcnemar": {
-   "tree_only_correct": 404,
-   "baseline_only_correct": 177,
+   "tree_only_correct": 415,
+   "baseline_only_correct": 171,
    "p_value": 0.0,
    "method": "정확 이항검정, 양측"
   },
   "bootstrap_ci95": {
-   "low": 0.1348,
-   "high": 0.2033,
+   "low": 0.1466,
+   "high": 0.2141,
    "resamples": 2000,
    "seed": 0
   },
   "significant": true
  },
  "sklearn": "1.10.0",
- "hash": "796a258209122a9f5ae2d3978eb470fc605c99e0"
+ "hash": "fbe2a261a447c2ba5a0594b80836a0fca2fd0a8f"
 }

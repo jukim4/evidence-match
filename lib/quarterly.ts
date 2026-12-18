@@ -108,7 +108,8 @@ export type QuarterFin = {
   induty_code: string;
   reprt: Reprt;
   // filed = 최초 제출본 접수일. filedFrom "주요계정" = 최초본을 못 찾아 주요계정 접수일로 대신 (기한 이전일 때만)
-  periods: Record<string, QPeriod & { filed: string | null; report_nm: string | null; rcept_no: string | null; filedFrom?: "주요계정" }>;
+  // revenueFrom: 주요계정에 매출 행이 없어 전체 재무제표에서 채운 기준이 있음 (12/18, lib/revenue-fix.ts)
+  periods: Record<string, QPeriod & { filed: string | null; report_nm: string | null; rcept_no: string | null; filedFrom?: "주요계정"; revenueFrom?: string }>;
 };
 
 /** 연간 withApiFiled와 같은 규칙: 최초본이 없으면 주요계정 접수일이 법정 기한 이전일 때만 공시일로 쓴다 */

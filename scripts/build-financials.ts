@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { DartError, getJson, listReports } from "../lib/dart";
 import { exclusion, FIRST_YEAR, originalFilings, pickYear, type AccountRow, type CompanyFin, type Filing, type YearFin } from "../lib/financials";
 import type { PoolEntry } from "../lib/pool";
+import { applyAnnualFix, type RevenueFix } from "../lib/revenue-fix";
 import { writeFeatures } from "./build-features";
 import { loadEnv } from "./env";
 import { SLEEP_MS } from "./pool-config";
@@ -127,7 +128,9 @@ async function main() {
     throw err;
   }
 
-  // ── 3. 회사별 파일 ──
+  // ── 3. 회사별 파일 ── (12/18: data/revenue-fix.json이 있으면 주요계정에 없던 매출을 같은 규칙으로 채운다, npm run fix-revenue)
+  const fixPath = join(ROOT, "data", "revenue-fix.json");
+  const fix: RevenueFix | null = existsSync(fixPath) ? JSON.parse(readFileSync(fixPath, "utf-8")) : null;
   const companies: CompanyFin[] = [];
   for (const e of pool) {
     const yrs: CompanyFin["years"] = {};
@@ -135,7 +138,7 @@ async function main() {
       const f = p.filings[e.companyId]?.[y];
       yrs[y] = { ...fin, filed: f?.rcept_dt || null, report_nm: f?.report_nm || null, rcept_no: f?.rcept_no || null };
     }
-    const c: CompanyFin = { companyId: e.companyId, name: e.name, induty_code: e.induty_code, years: yrs };
+    const c: CompanyFin = applyAnnualFix({ companyId: e.companyId, name: e.name, induty_code: e.induty_code, years: yrs }, fix);
     const ex = exclusion(c);
     if (ex) c.excluded = ex;
     writeFileSync(join(DIR, `${e.companyId}.json`), JSON.stringify(c));

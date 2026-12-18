@@ -1,0 +1,3266 @@
+{
+ "builtAt": "2026-12-18T03:23:04.623Z",
+ "names": "lib/revenue-fix.ts REVENUE_NAMES",
+ "annual": {
+  "dart-00107987": {
+   "2015": {
+    "div": "OFS",
+    "amount": 1183345140970,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00108977": {
+   "2022": {
+    "div": "CFS",
+    "amount": 75899713355,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   },
+   "2023": {
+    "div": "CFS",
+    "amount": 67645316949,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업이익(손실)"
+   },
+   "2024": {
+    "div": "CFS",
+    "amount": 59871280257,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업이익(손실)"
+   },
+   "2025": {
+    "div": "CFS",
+    "amount": 53086953606,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업이익(손실)"
+   }
+  },
+  "dart-00109806": {
+   "2016": {
+    "div": "OFS",
+    "amount": 284093265173,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00111810": {
+   "2017": {
+    "div": "CFS",
+    "amount": 1123956914139,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   },
+   "2018": {
+    "div": "CFS",
+    "amount": 1231290088657,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   },
+   "2019": {
+    "div": "CFS",
+    "amount": 1365679369330,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   },
+   "2020": {
+    "div": "CFS",
+    "amount": 1355337386745,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   },
+   "2021": {
+    "div": "CFS",
+    "amount": 1511373580813,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   },
+   "2022": {
+    "div": "CFS",
+    "amount": 1697338482580,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   },
+   "2023": {
+    "div": "CFS",
+    "amount": 1813841462124,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업이익(손실)"
+   }
+  },
+  "dart-00120562": {
+   "2015": {
+    "div": "CFS",
+    "amount": 2257940962948,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00126292": {
+   "2025": {
+    "div": "CFS",
+    "amount": null,
+    "name": null,
+    "account_id": null,
+    "first": "금융상품관련순손익"
+   }
+  },
+  "dart-00135917": {
+   "2024": {
+    "div": "CFS",
+    "amount": null,
+    "name": null,
+    "account_id": null,
+    "first": "투자손익"
+   },
+   "2025": {
+    "div": "CFS",
+    "amount": null,
+    "name": null,
+    "account_id": null,
+    "first": "투자손익"
+   }
+  },
+  "dart-00137997": {
+   "2025": {
+    "div": "CFS",
+    "amount": null,
+    "name": null,
+    "account_id": null,
+    "first": "기타포괄손익-공정가치 측정 금융자산 관련 순손익"
+   }
+  },
+  "dart-00138297": {
+   "2015": {
+    "div": "CFS",
+    "amount": 1630827000000,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "당기순이익"
+   },
+   "2016": {
+    "div": "CFS",
+    "amount": 1720153000000,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "당기순이익"
+   }
+  },
+  "dart-00149804": {
+   "2015": {
+    "div": "CFS",
+    "amount": 1010565226217,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00155319": {
+   "2022": {
+    "div": "CFS",
+    "amount": 84750203702240,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00158112": {
+   "2015": {
+    "div": "CFS",
+    "amount": 230679365415,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00158316": {
+   "2017": {
+    "div": "CFS",
+    "amount": 1450068987073,
+    "name": "영업수익",
+    "account_id": "ifrs_GrossProfit",
+    "first": "영업수익"
+   },
+   "2018": {
+    "div": "CFS",
+    "amount": 1611892148287,
+    "name": "영업수익",
+    "account_id": "ifrs_GrossProfit",
+    "first": "영업수익"
+   },
+   "2019": {
+    "div": "CFS",
+    "amount": 1877743690907,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2020": {
+    "div": "CFS",
+    "amount": 2055514097808,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2021": {
+    "div": "CFS",
+    "amount": 2449866532333,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2022": {
+    "div": "CFS",
+    "amount": 2752922079169,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2023": {
+    "div": "CFS",
+    "amount": 2818916782455,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업이익"
+   },
+   "2024": {
+    "div": "CFS",
+    "amount": 3038327065807,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업이익"
+   }
+  },
+  "dart-00160047": {
+   "2016": {
+    "div": "CFS",
+    "amount": 690029632964,
+    "name": "매출과 지분법손익(영업수익)",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출과 지분법손익(영업수익)"
+   }
+  },
+  "dart-00162993": {
+   "2022": {
+    "div": "CFS",
+    "amount": 1965611730065,
+    "name": "매출",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출"
+   }
+  },
+  "dart-00163673": {
+   "2023": {
+    "div": "CFS",
+    "amount": 1242608000000,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업이익(손실)"
+   },
+   "2024": {
+    "div": "CFS",
+    "amount": 1164853000000,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업이익(손실)"
+   }
+  },
+  "dart-00163691": {
+   "2019": {
+    "div": "CFS",
+    "amount": 366111471934,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   },
+   "2020": {
+    "div": "CFS",
+    "amount": 334813526535,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   },
+   "2021": {
+    "div": "CFS",
+    "amount": 503704317701,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   },
+   "2022": {
+    "div": "CFS",
+    "amount": 557607368527,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00166272": {
+   "2021": {
+    "div": "CFS",
+    "amount": 1399821013647,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   },
+   "2022": {
+    "div": "CFS",
+    "amount": 1585375917789,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   },
+   "2023": {
+    "div": "CFS",
+    "amount": 1634051514116,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업이익"
+   },
+   "2024": {
+    "div": "CFS",
+    "amount": 1698396367637,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업이익"
+   }
+  },
+  "dart-00225706": {
+   "2016": {
+    "div": "CFS",
+    "amount": 132290404973,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00258801": {
+   "2017": {
+    "div": "CFS",
+    "amount": 1972326479100,
+    "name": "영업수익",
+    "account_id": "ifrs_GrossProfit",
+    "first": "영업수익"
+   },
+   "2018": {
+    "div": "CFS",
+    "amount": 2416992440597,
+    "name": "영업수익",
+    "account_id": "ifrs_GrossProfit",
+    "first": "영업수익"
+   },
+   "2019": {
+    "div": "CFS",
+    "amount": 3070111364510,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2020": {
+    "div": "CFS",
+    "amount": 4071392494202,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2021": {
+    "div": "CFS",
+    "amount": 5910512880994,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2022": {
+    "div": "CFS",
+    "amount": 6799047881222,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   }
+  },
+  "dart-00269940": {
+   "2019": {
+    "div": "CFS",
+    "amount": 763194958021,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   }
+  },
+  "dart-00349097": {
+   "2017": {
+    "div": "CFS",
+    "amount": 685821509172,
+    "name": "영업수익",
+    "account_id": "ifrs_GrossProfit",
+    "first": "영업수익"
+   },
+   "2018": {
+    "div": "CFS",
+    "amount": 690820835670,
+    "name": "영업수익",
+    "account_id": "ifrs_GrossProfit",
+    "first": "영업수익"
+   },
+   "2019": {
+    "div": "CFS",
+    "amount": 694637002537,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2020": {
+    "div": "CFS",
+    "amount": 698715355151,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2021": {
+    "div": "CFS",
+    "amount": 763222599361,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2022": {
+    "div": "CFS",
+    "amount": 1034236194565,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2023": {
+    "div": "CFS",
+    "amount": 1025595274656,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업이익(손실)"
+   },
+   "2024": {
+    "div": "CFS",
+    "amount": 1022927312705,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업이익(손실)"
+   }
+  },
+  "dart-00362441": {
+   "2018": {
+    "div": "CFS",
+    "amount": 1424858710213,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00432102": {
+   "2025": {
+    "div": "CFS",
+    "amount": null,
+    "name": null,
+    "account_id": null,
+    "first": "영업외비용"
+   }
+  },
+  "dart-00545716": {
+   "2021": {
+    "div": "CFS",
+    "amount": 2422658838497,
+    "name": "영업수익",
+    "account_id": "dart_OperatingIncomeLoss",
+    "first": "영업수익"
+   },
+   "2022": {
+    "div": "CFS",
+    "amount": 2738939589270,
+    "name": "영업수익",
+    "account_id": "dart_OperatingIncomeLoss",
+    "first": "영업수익"
+   }
+  },
+  "dart-00632304": {
+   "2015": {
+    "div": "CFS",
+    "amount": 622825321970,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   },
+   "2016": {
+    "div": "CFS",
+    "amount": 684839086981,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00679314": {
+   "2015": {
+    "div": "CFS",
+    "amount": 871224898985,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   },
+   "2016": {
+    "div": "CFS",
+    "amount": 852912857954,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00760971": {
+   "2021": {
+    "div": "CFS",
+    "amount": 1886316491444,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   },
+   "2022": {
+    "div": "CFS",
+    "amount": 1854016090527,
+    "name": "영업수익",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "영업수익"
+   }
+  },
+  "dart-00797364": {
+   "2015": {
+    "div": "CFS",
+    "amount": 186774293896,
+    "name": "매출액",
+    "account_id": "-표준계정코드 미사용-",
+    "first": "매출액"
+   }
+  },
+  "dart-00860332": {
+   "2025": {
+    "div": "CFS",
+    "amount": null,
+    "name": null,
+    "account_id": null,
+    "first": "금융상품투자손익"
+   }
+  },
+  "dart-01244601": {
+   "2021": {
+    "div": "CFS",
+    "amount": 458646799073,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   },
+   "2022": {
+    "div": "CFS",
+    "amount": 521670659140,
+    "name": "영업수익",
+    "account_id": "ifrs-full_GrossProfit",
+    "first": "영업수익"
+   }
+  }
+ },
+ "q1": {
+  "dart-00105952": {
+   "2017": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 80970000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 87003000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 86077000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 18745000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 60586000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 133967000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 6098457000000,
+     "name": "매출",
+     "account_id": "ifrs-full_Revenue",
+     "first": "매출"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 78671000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00106623": {
+   "2025": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 2061791000000,
+     "name": "매출액",
+     "account_id": "ifrs-full_Revenue",
+     "first": "기타영업외비용"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 1767985000000,
+     "name": "매출액",
+     "account_id": "ifrs-full_Revenue",
+     "first": "기타영업외비용"
+    }
+   }
+  },
+  "dart-00108977": {
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 16483554505,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 14652134808,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   },
+   "2025": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 12677231506,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   },
+   "2026": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 12643938330,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00109189": {
+   "2020": {
+    "CFS": {
+     "div": "CFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "판매비와관리비"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "판매비와관리비"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 8507136867,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00111810": {
+   "2018": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 288000195852,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 13074041793,
+     "name": "영업수익(매출)",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익(매출)"
+    }
+   },
+   "2019": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 318588823032,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 14448940156,
+     "name": "영업수익(매출)",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익(매출)"
+    }
+   },
+   "2020": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 328293864124,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 45140111578,
+     "name": "영업수익(매출)",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익(매출)"
+    }
+   },
+   "2021": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 348537037553,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 55047562057,
+     "name": "영업수익(매출)",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익(매출)"
+    }
+   },
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 397540574048,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 16975861679,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 435858469091,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 68016690578,
+     "name": "영업수익(매출액)",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익(매출액)"
+    }
+   },
+   "2024": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 443860722394,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익(손실)"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 20537016001,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00113508": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 12687375839,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 21988847925,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 14263242111,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 15107835902,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 13520805478,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 11337152051,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 15649954949,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익"
+    }
+   },
+   "2025": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 16620631273,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-00117179": {
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 4190871711,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 5603866248,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 6829187512,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 6527496702,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00117212": {
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 663102870512,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 558083408395,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 408763396153,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 261460529244,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 219508204492,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00118266": {
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3298248444,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 4085260532,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00120562": {
+   "2017": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 551524169970,
+     "name": "매출",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 192102534663,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 137390952864,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 200415577440,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 157667570167,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00125080": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 24532455360,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 26563688601,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 20537229681,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 22042136175,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 30648373506,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 33400374067,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 17584311171,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00126292": {
+   "2026": {
+    "CFS": {
+     "div": "CFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "금융상품관련순손익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "금융상품관련순손익"
+    }
+   }
+  },
+  "dart-00126779": {
+   "2025": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 52698042044,
+     "name": "매출",
+     "account_id": "ifrs-full_Revenue",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00126937": {
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 40091000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 88551000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 75250000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 60769000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00129554": {
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 2800790385,
+     "name": "수익(매출액)",
+     "account_id": "ifrs-full_Revenue",
+     "first": "수익(매출액)"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3624026266,
+     "name": "수익(매출액)",
+     "account_id": "ifrs-full_Revenue",
+     "first": "수익(매출액)"
+    }
+   }
+  },
+  "dart-00131832": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 14435091750,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 24968479970,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 21009782574,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 35311426000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 61092549300,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00133335": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 2093693067,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 1606182189,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 1525296080,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 1704188358,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 2256922293,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 2308817364,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 1853367524,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   },
+   "2025": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 1768884805,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00135917": {
+   "2024": {
+    "CFS": {
+     "div": "CFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "투자손익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "투자손익"
+    }
+   },
+   "2025": {
+    "CFS": {
+     "div": "CFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "투자손익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "투자손익"
+    }
+   },
+   "2026": {
+    "CFS": {
+     "div": "CFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "투자손익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "투자손익"
+    }
+   }
+  },
+  "dart-00136402": {
+   "2026": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 1960000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00137997": {
+   "2026": {
+    "CFS": {
+     "div": "CFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "기타포괄손익-공정가치 측정 금융자산 관련 순손익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "기타포괄손익-공정가치 측정 금융자산 관련 순손익"
+    }
+   }
+  },
+  "dart-00139834": {
+   "2024": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 1070397589000,
+     "name": "매출",
+     "account_id": "ifrs-full_Revenue",
+     "first": "영업이익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 949731510000,
+     "name": "매출",
+     "account_id": "ifrs-full_Revenue",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-00140964": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 11855147150,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 16427517938,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 19208178805,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 24489795134,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 50983209010,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 81062371879,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 77428923000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-00143527": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 1032484226,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3367039370,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3993234599,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 4028810627,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 4940376877,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 4924930396,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00146649": {
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3342912403,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 4205128872,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 5518194931,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 8157734598,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 8287781720,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 10245975292,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   },
+   "2025": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 12780835282,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-00148443": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 2823598443,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 4279092638,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 4423781211,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3177733655,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3058109847,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3297315789,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3780973055,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   },
+   "2025": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3510562609,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00148540": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 60479554000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 68568459000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 69748436000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 75819010000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 107052780000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 109117088000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00148993": {
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 31685151014,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 36399615270,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 35613925737,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 35773049425,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-00149354": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 8119825700,
+     "name": "매출액(영업수익)",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액(영업수익)"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 9056760700,
+     "name": "매출액(영업수익)",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액(영업수익)"
+    }
+   }
+  },
+  "dart-00154462": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 53694189798,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 51559646410,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 41152654019,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 29554713535,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 33140504883,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 31256914757,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00155124": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 9101402053,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 6137651300,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 6848630774,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 6971749523,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00155319": {
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 21338070176332,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 7779276664080,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 19380878058211,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 562987691788,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00155355": {
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 38244716900,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 40084075407,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00158316": {
+   "2018": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 371140387528,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 22009465461,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 430401441874,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 15273129604,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 473505823619,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 17553747625,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 508551107691,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 20928242766,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 606251894444,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 24480328974,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 619029090301,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 23936137615,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 683476617440,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 25782177199,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익"
+    }
+   },
+   "2025": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 744990668824,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 34978337103,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-00159209": {
+   "2025": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 96419001317,
+     "name": "매출",
+     "account_id": "ifrs-full_Revenue",
+     "first": "영업이익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 96419001317,
+     "name": "매출",
+     "account_id": "ifrs-full_Revenue",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-00159254": {
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 5498442472,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3314958967,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00162993": {
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 12815821703,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 12569272431,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 26956337780,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 386737637701,
+     "name": "매출",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 564055690008,
+     "name": "매출",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 32161813560,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00163673": {
+   "2025": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 493247000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 8443000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00163691": {
+   "2019": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 91329697403,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 3655278958,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 79356749437,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 4939569132,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 106982578927,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 2577792956,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 147047008049,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 2847049137,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 79435711299,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 5450075996,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00164742": {
+   "2016": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 10146581000000,
+     "name": "매출액",
+     "account_id": "ifrs_Revenue",
+     "first": "매출액"
+    }
+   }
+  },
+  "dart-00166272": {
+   "2021": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 370804923488,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    }
+   },
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 352903606260,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 412844217512,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    }
+   },
+   "2024": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 396347907419,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익"
+    }
+   },
+   "2025": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 455911699788,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-00171636": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 8596329902,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 9302617473,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 8839434432,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 9737763783,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 11222254463,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 11871986932,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00181712": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 1154228000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00195229": {
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 50110630895,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 73093064056,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 90169130128,
+     "name": "I. 영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "I. 영업수익"
+    }
+   }
+  },
+  "dart-00219097": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 5810690427,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 19631938068,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 35192528893,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 24114538068,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 29874602549,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 36364019811,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 36883831267,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-00258801": {
+   "2018": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 555421298946,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 244577657084,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 706312418208,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 331522222544,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 868377031612,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 406609419165,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 1257964569486,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 490850890347,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 1651703234827,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 596229585807,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 1740337358653,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 640660500180,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00349097": {
+   "2018": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 165991667191,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 158163656806,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 170698693772,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 162551536428,
+     "name": "영업수익",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 167914503665,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 159287741215,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 166945786620,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 156212242906,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 240809219239,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 168173338147,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 254787920023,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 178679449603,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 254400883372,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익(손실)"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 177884130409,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익(손실)"
+    }
+   },
+   "2025": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 242880826018,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익(손실)"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 169596696165,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익(손실)"
+    }
+   },
+   "2026": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 238970776584,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익(손실)"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 173268529791,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-00362441": {
+   "2019": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 306818981703,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 229174104998,
+     "name": "매출액",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "매출액"
+    }
+   }
+  },
+  "dart-00432102": {
+   "2026": {
+    "CFS": {
+     "div": "CFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "영업외비용"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "금융자산(부채) 평가 및 처분손익"
+    }
+   }
+  },
+  "dart-00500254": {
+   "2016": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 3092972000000,
+     "name": "매출",
+     "account_id": "ifrs_Revenue",
+     "first": "매출"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 283444000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2017": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 3918129000000,
+     "name": "매출",
+     "account_id": "ifrs_Revenue",
+     "first": "매출"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 398242000000,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2018": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 4456198000000,
+     "name": "수익(매출액)",
+     "account_id": "ifrs_Revenue",
+     "first": "수익(매출액)"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 399340000000,
+     "name": "수익(매출액)",
+     "account_id": "ifrs_Revenue",
+     "first": "수익(매출액)"
+    }
+   }
+  },
+  "dart-00545716": {
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 648028374081,
+     "name": "영업수익",
+     "account_id": "dart_OperatingIncomeLoss",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 598074196934,
+     "name": "영업수익",
+     "account_id": "dart_OperatingIncomeLoss",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 721241666590,
+     "name": "영업수익",
+     "account_id": "dart_OperatingIncomeLoss",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 661263529202,
+     "name": "영업수익",
+     "account_id": "dart_OperatingIncomeLoss",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00632304": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 23348007072,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 25175659279,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 24113668419,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 25296210504,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 25219474403,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 24660781553,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00684714": {
+   "2019": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 580193298831,
+     "name": "매출액",
+     "account_id": "ifrs_Revenue",
+     "first": "매출액"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 433176290922,
+     "name": "매출액",
+     "account_id": "ifrs_Revenue",
+     "first": "매출액"
+    }
+   }
+  },
+  "dart-00706715": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 2515110860,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 579509250,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 534434970,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00760971": {
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 523007204325,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 498635102348,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 538697549664,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 519735187566,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-00860332": {
+   "2026": {
+    "CFS": {
+     "div": "CFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "금융상품투자손익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "영업외손익"
+    }
+   }
+  },
+  "dart-00983040": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 32502821617,
+     "name": "영업수익(매출액)",
+     "account_id": "ifrs_GrossProfit",
+     "first": "영업수익(매출액)"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "매출총이익(영업수익)"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "매출총이익(영업수익)"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "매출총이익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": null,
+     "name": null,
+     "account_id": null,
+     "first": "매출총이익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 89282494271,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   }
+  },
+  "dart-01093007": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 501310770,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 751279857,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 754484412,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 800818993,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 871815493,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 136819060,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 127311685,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   },
+   "2025": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 851081158,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익"
+    }
+   }
+  },
+  "dart-01128613": {
+   "2018": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 3307531257,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2019": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 439535056,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2020": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 703542868,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2021": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 430904978,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2022": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 528436118,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 369448135,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업수익"
+    }
+   },
+   "2024": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 313134146,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   },
+   "2025": {
+    "OFS": {
+     "div": "OFS",
+     "amount": 342847505,
+     "name": "영업수익",
+     "account_id": "-표준계정코드 미사용-",
+     "first": "영업이익(손실)"
+    }
+   }
+  },
+  "dart-01244601": {
+   "2022": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 123345338644,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 116899664591,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   },
+   "2023": {
+    "CFS": {
+     "div": "CFS",
+     "amount": 141464310493,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    },
+    "OFS": {
+     "div": "OFS",
+     "amount": 128770636909,
+     "name": "영업수익",
+     "account_id": "ifrs-full_GrossProfit",
+     "first": "영업수익"
+    }
+   }
+  }
+ }
+}

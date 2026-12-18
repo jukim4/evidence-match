@@ -13,6 +13,8 @@
     "build-features": "tsx scripts/build-features.ts",
     "build-quarterly": "tsx scripts/build-quarterly.ts",
     "build-features-q1": "tsx scripts/build-features-q1.ts",
+    "build-card": "tsx scripts/build-features-q1.ts --card",
+    "fix-revenue": "tsx scripts/fix-revenue.ts",
     "train": "python -I ml/train_tree.py",
     "train-q1": "python -I ml/train_q1.py",
     "train-q1x": "python -I ml/train_q1x.py"

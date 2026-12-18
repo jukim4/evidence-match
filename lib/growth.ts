@@ -7,7 +7,9 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { withApiFiled, type CompanyFin } from "./financials";
-import { AS_OF_TEXT, industry2, type AnyFeature, type FeatureRow } from "./features";
+import { AS_OF_TEXT, industry2, median, MIN_INDUSTRY, type AnyFeature, type FeatureRow } from "./features";
+import { buildAxes, type AxisKey, type CompanyAxes, type Level } from "./axes";
+import { q1AsOf, type CardQ1 } from "./features-q1";
 import { dayAfter } from "./quarterly";
 import { bandOf, predict, type Band, type Metrics, type Prediction, type Significance, type Tree } from "./tree";
 
@@ -37,6 +39,8 @@ export type ModelInfo = {
   bands_actual: BandActual | null;
   held_test_rows: number | null;
   confident: ConfidentVsRule | null; // 확신 칸 정확도 vs 같은 범위 단순 규칙 (ml/confidence_q1x.py)
+  rolling_mean: number | null; // 설정 모델의 롤링 검증 평균 정확도
+  revision: { rolling_before: number; rolling_after: number; test_before: number; test_after: number; n_before: number; n_after: number } | null; // 매출 계정 수정 전후
 };
 export type ConfidentVsRule = {
   rows: number;
@@ -65,6 +69,17 @@ export type Summary = {
   operatingProfit: boolean | null; // t년 영업이익 > 0
   netProfit: boolean | null; // t년 당기순이익 > 0
   g1: number | null;
+  axes: Record<AxisKey, Level | null> | null; // 다섯 축의 상·중·하 (거르기용, 예측 아님, lib/axes.ts)
+};
+
+/** 회사 카드 표시용 (12/18 화면 정리). 숫자·모델 계산은 바꾸지 않고, 예측 시점 창(1분기 기한까지 최초 제출) 안의 값만 보인다 */
+export type CardInfo = {
+  // 최근 1분기 매출 (t-2 ~ t+1). div = 1분기 매출 증가율과 같은 기준(두 해 모두 연결이면 연결, 아니면 별도), 없으면 사업보고서 기준
+  q1: { div: "연결" | "별도"; years: { year: number; revenue: number | null; filed: string | null; rcept_no: string | null }[] };
+  q3: { year: number; filed: string | null; rcept_no: string | null } | null; // t년 3분기 보고서 (직전 4분기 증가율 재료)
+  // t+1년 1분기 업종 중앙값(ind_q1_med)에 들어간 회사. scope 전체면 list는 비운다 (같은 업종 5곳 미만)
+  peers: { scope: "업종" | "전체"; n: number; median: number | null; list: { companyId: string; name: string; q1g: number; revenue: number | null }[] };
+  cautions: { opLoss: boolean; lowBase: boolean };
 };
 
 export type Detail = Summary & {
@@ -72,6 +87,8 @@ export type Detail = Summary & {
   rows: { year: number; asOf: string; predictAt: string; filed: string; g1: number | null; median: FeatureRow["median"]; features: FeatureRow["features"] }[];
   prediction: Prediction | null;
   latestYear: number | null; // 전체 데이터의 가장 최근 기준 사업연도 (이 회사가 그보다 옛 기준이면 알림)
+  card: CardInfo | null;
+  fiveAxes: CompanyAxes | null; // "다섯 가지로 본 이 회사" (예측 시점의 현재 순위, 예측 아님)
 };
 
 export type GrowthData = { model: ModelInfo | null; latestYear: number | null; companies: Summary[] };
@@ -91,6 +108,10 @@ type EvalQ1x = {
     confident_vs_rule?: ConfidentVsRule;
   };
   test_by_year?: Record<string, Metrics>;
+  test_use?: string;
+  chosen?: { valid_mean: number };
+  // 12/18 매출 계정 수정 후 재평가(설정 변경 없음)의 수정 전 성적
+  before_fix?: { accuracy: number; n: number; rolling_valid_mean: number; rolling_valid_mean_after: number } | null;
 };
 type Source = {
   companies: CompanyFin[];
@@ -100,6 +121,7 @@ type Source = {
   annualTree: Tree | null;
   q1Tree: Tree | null;
   rollingBands: { bands: BandActual } | null;
+  card: Record<string, CardQ1>;
 };
 
 // 읽는 파일은 next.config.ts의 outputFileTracingIncludes에 직접 적어 두었으므로, 이 파일의 fs 호출은 자동 추적에서 뺀다
@@ -116,16 +138,17 @@ function paths() {
     annualTree: join(model, "tree.json"),
     q1Tree: join(model, "tree-q1.json"),
     rollingBands: join(model, "rolling-q1x-bands.json"),
+    card: join(ROOT, "data", "card-q1.json"),
   };
 }
 
-let cache: { key: string; src: Source; summaries: Map<string, Summary>; byId: Map<string, CompanyFin>; rowsById: Map<string, FeatureRow[]> } | null = null;
+let cache: { key: string; src: Source; summaries: Map<string, Summary>; byId: Map<string, CompanyFin>; rowsById: Map<string, FeatureRow[]>; axes: Map<string, CompanyAxes> } | null = null;
 
 const mtime = (p: string) => (existsSync(/*turbopackIgnore: true*/ p) ? statSync(/*turbopackIgnore: true*/ p).mtimeMs : 0);
 
 function load() {
   const p = paths();
-  const key = [p.features, p.tree, p.evalReport, p.fin, p.annualTree, p.q1Tree, p.rollingBands].map(mtime).join(":");
+  const key = [p.features, p.tree, p.evalReport, p.fin, p.annualTree, p.q1Tree, p.rollingBands, p.card].map(mtime).join(":");
   if (cache && cache.key === key) return cache;
   const features = readJson<{ rows: FeatureRow[] }>(p.features);
   if (!features) throw new Error("데이터가 없습니다: npm run build-financials, npm run build-quarterly(키 필요) 뒤 npm run build-features-q1을 실행하세요.");
@@ -142,20 +165,29 @@ function load() {
     annualTree: p.annualTree ? readJson<Tree>(p.annualTree) : null,
     q1Tree: p.q1Tree ? readJson<Tree>(p.q1Tree) : null,
     rollingBands: p.rollingBands ? readJson(p.rollingBands) : null,
+    card: readJson<{ companies: Record<string, CardQ1> }>(p.card)?.companies || {},
   };
   const rowsById = new Map<string, FeatureRow[]>();
   for (const r of src.rows) rowsById.set(r.companyId, [...(rowsById.get(r.companyId) || []), r]);
   companies = companies.map(withApiFiled); // build-features와 같은 공시일 (주요계정 접수일 대체 포함)
   const byId = new Map(companies.map((c) => [c.companyId, c]));
-  const summaries = new Map(companies.map((c) => [c.companyId, summarize(c, rowsById.get(c.companyId) || [], src.tree).summary]));
-  cache = { key, src, summaries, byId, rowsById };
+  const axes = buildAxes(src.rows);
+  const summaries = new Map(companies.map((c) => [c.companyId, withAxes(summarize(c, rowsById.get(c.companyId) || [], src.tree).summary, axes)]));
+  cache = { key, src, summaries, byId, rowsById, axes };
   return cache;
+}
+
+/** 요약에 다섯 축 상·중·하를 붙인다 (예측한 회사만, 같은 기준연도 행일 때) */
+function withAxes(s: Summary, axes: Map<string, CompanyAxes>): Summary {
+  const a = axes.get(s.companyId);
+  if (s.status !== "ok" || !a || a.year !== s.year) return s;
+  return { ...s, axes: Object.fromEntries(a.axes.map((x) => [x.key, x.level])) as Record<AxisKey, Level | null> };
 }
 
 /** 한 회사의 예측과 예외 (화면·테스트 공통) */
 export function summarize(c: CompanyFin, rows: FeatureRow[], tree: Tree | null): { summary: Summary; prediction: Prediction | null; row: FeatureRow | null } {
   const base = { companyId: c.companyId, name: c.name, induty_code: c.induty_code, industry: industry2(c.induty_code) };
-  const empty = { year: null, filed: null, growth: null, ratio: null, band: null, held: false, operatingProfit: null, netProfit: null, g1: null };
+  const empty = { year: null, filed: null, growth: null, ratio: null, band: null, held: false, operatingProfit: null, netProfit: null, g1: null, axes: null };
   const revenueYears = Object.values(c.years).filter((y) => y.revenue !== null).length;
   if (c.excluded) return { summary: { ...base, ...empty, status: "excluded", reason: `${c.excluded}이라 매출 성장을 예측하지 않습니다.` }, prediction: null, row: null };
   if (revenueYears < MIN_YEARS)
@@ -169,6 +201,7 @@ export function summarize(c: CompanyFin, rows: FeatureRow[], tree: Tree | null):
     operatingProfit: y && y.operatingIncome !== null ? y.operatingIncome > 0 : null,
     netProfit: row.features.profit === null ? null : row.features.profit === 1,
     g1: row.features.g1,
+    axes: null, // load()에서 채운다 (모든 회사 행이 있어야 순위를 매김)
   };
   if (!tree) return { summary: { ...base, ...known, growth: null, ratio: null, band: null, held: false, status: "nomodel", reason: "학습한 모델이 아직 없습니다." }, prediction: null, row };
   const prediction = predict(tree, row.features);
@@ -178,11 +211,14 @@ export function summarize(c: CompanyFin, rows: FeatureRow[], tree: Tree | null):
   return { summary: { ...base, ...known, growth: prediction.growth, ratio: prediction.ratio, band: bandOf(prediction.ratio), held: false, status: "ok", reason: null }, prediction, row };
 }
 
+const PRE_FIX = "매출 계정 수정 전 자료(주요계정 API에 매출 행이 없던 회사·연도가 빈 채로)";
+
 function modelInfo(src: Source): ModelInfo | null {
   const t = src.tree;
   if (!t) return null;
   const e = src.evalReport?.test;
   const q1 = e;
+  const fixed = src.evalReport?.before_fix || null;
   return {
     plan: t.plan,
     depth: t.depth,
@@ -198,10 +234,11 @@ function modelInfo(src: Source): ModelInfo | null {
     history: q1
       ? [
           ...(src.annualTree
-            ? [{ name: "연간만", accuracy: src.annualTree.test.accuracy, n: src.annualTree.test.n, note: `예측 시점이 다음 해 4월 1일(또는 법정 제출 기한)이고 시험 ${src.annualTree.test.n.toLocaleString()}행이라, 나머지(1분기 기한 다음 날, ${t.test.n.toLocaleString()}행)와 조건이 다릅니다.` }]
+            ? [{ name: "연간만", accuracy: src.annualTree.test.accuracy, n: src.annualTree.test.n, note: `예측 시점이 다음 해 4월 1일(또는 법정 제출 기한)이고 시험 ${src.annualTree.test.n.toLocaleString()}행이라, 나머지(1분기 기한 다음 날)와 조건이 다릅니다.${fixed ? ` ${PRE_FIX}.` : ""}` }]
             : []),
-          ...(src.q1Tree ? [{ name: "1분기", accuracy: src.q1Tree.test.accuracy, n: src.q1Tree.test.n }] : []),
-          { name: "1분기+추가 특징(계절성·성장 가속도 등)", accuracy: t.test.accuracy, n: t.test.n },
+          ...(src.q1Tree ? [{ name: "1분기", accuracy: src.q1Tree.test.accuracy, n: src.q1Tree.test.n, note: fixed ? PRE_FIX : undefined }] : []),
+          ...(fixed ? [{ name: "1분기+추가 특징", accuracy: fixed.accuracy, n: fixed.n, note: PRE_FIX }] : []),
+          { name: fixed ? "매출 계정 수정 후 같은 설정" : "1분기+추가 특징(계절성·성장 가속도 등)", accuracy: t.test.accuracy, n: t.test.n },
         ]
       : null,
     compared: q1
@@ -215,6 +252,58 @@ function modelInfo(src: Source): ModelInfo | null {
     band_rates: (q1 && src.rollingBands?.bands) || null,
     held_test_rows: q1 ? e.hold_missing.rows : null,
     confident: (q1 && e.confident_vs_rule) || null,
+    rolling_mean: src.evalReport?.chosen?.valid_mean ?? null,
+    revision: fixed
+      ? { rolling_before: fixed.rolling_valid_mean, rolling_after: fixed.rolling_valid_mean_after, test_before: fixed.accuracy, test_after: t.test.accuracy, n_before: fixed.n, n_after: t.test.n }
+      : null,
+  };
+}
+
+/** 작년 1분기가 그 전 2년 평균보다 이만큼 이상 낮으면 주의 문구 (12/18 사용자 결정) */
+export const LOW_BASE = 0.2;
+
+/** 회사 카드 표시 자료: 1분기 매출 표, 업종 비교 회사 목록, 주의 문구. 계산 규칙은 lib/features-q1.ts와 같다 */
+export function cardInfo(co: CompanyFin, row: FeatureRow, all: CompanyFin[], card: Record<string, CardQ1>): CardInfo {
+  const t = row.year;
+  const asOf = q1AsOf(t);
+  const mine = card[co.companyId];
+  const seen = (y: number) => {
+    const p = mine?.q1[String(y)];
+    return p && p.filed && p.filed <= asOf ? p : null;
+  };
+  const a = seen(t + 1);
+  const b = seen(t);
+  const div: "연결" | "별도" = a && b ? (a.CFS !== null && b.CFS !== null ? "연결" : "별도") : co.years[String(t)]?.fs || "연결";
+  const key = div === "연결" ? "CFS" : "OFS";
+  const years = [t - 2, t - 1, t, t + 1].map((y) => {
+    const p = seen(y);
+    return { year: y, revenue: p ? p[key] : null, filed: p?.filed ?? null, rcept_no: p?.rcept_no ?? null };
+  });
+  const [r2, r1, r0] = years.map((y) => y.revenue);
+  const lowBase = r0 !== null && r1 !== null && r2 !== null && r1 > 0 && r2 > 0 && r0 < (1 - LOW_BASE) * ((r1 + r2) / 2);
+  const oi = co.years[String(t)]?.operatingIncome;
+  const q3p = mine?.q3[String(t)];
+  const q3 = q3p && q3p.filed && q3p.filed <= asOf ? { year: t, filed: q3p.filed, rcept_no: q3p.rcept_no } : null;
+  // 업종 비교: t+1년 1분기 업종 중앙값에 실제로 들어간 회사 (features-q1 peerMedian과 같은 규칙)
+  const ind = industry2(co.induty_code);
+  const vals = all.filter((c) => !c.excluded && card[c.companyId]?.q1g[String(t)] !== undefined).map((c) => ({ c, g: card[c.companyId].q1g[String(t)] }));
+  const same = vals.filter((x) => industry2(x.c.induty_code) === ind);
+  const scope = same.length >= MIN_INDUSTRY ? ("업종" as const) : ("전체" as const);
+  const use = scope === "업종" ? same : vals;
+  const revOf = (c: CompanyFin) => {
+    const y = c.years[String(t)];
+    return y && y.filed && y.filed <= asOf ? y.revenue : null;
+  };
+  return {
+    q1: { div, years },
+    q3,
+    peers: {
+      scope,
+      n: use.length,
+      median: median(use.map((x) => x.g)),
+      list: scope === "업종" ? same.map((x) => ({ companyId: x.c.companyId, name: x.c.name, q1g: x.g, revenue: revOf(x.c) })).sort((p, q) => (q.revenue ?? -Infinity) - (p.revenue ?? -Infinity)) : [],
+    },
+    cautions: { opLoss: oi !== null && oi !== undefined && oi < 0, lowBase },
   };
 }
 
@@ -234,10 +323,13 @@ export function companyDetail(id: string): Detail | null {
   const co = c.byId.get(id);
   if (!co) return null;
   const rows = c.rowsById.get(id) || [];
-  const { summary, prediction } = summarize(co, rows, c.src.tree);
+  const { summary, prediction, row } = summarize(co, rows, c.src.tree);
+  const ax = c.axes.get(id);
   return {
-    ...summary,
+    ...withAxes(summary, c.axes),
+    fiveAxes: ax && row && ax.year === row.year ? ax : null,
     prediction,
+    card: row && summary.status === "ok" ? cardInfo(co, row, [...c.byId.values()], c.src.card) : null,
     latestYear: latestOf(c.src.rows),
     years: Object.entries(co.years)
       .map(([y, v]) => ({ year: Number(y), revenue: v.revenue, operatingIncome: v.operatingIncome, netIncome: v.netIncome, fs: v.fs, filed: v.filed, filedFrom: v.filedFrom || null, rcept_no: v.rcept_no, rcept_no_api: v.rcept_no_api }))

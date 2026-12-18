@@ -13,88 +13,88 @@
  "rule": "잎 비율 60%/40%, 1분기·계절성 결측 방향(held)은 판단 어려움",
  "bands": {
   "성장 쪽": {
-   "rows": 1110,
-   "actual_growth_rate": 0.7514
+   "rows": 965,
+   "actual_growth_rate": 0.7565
   },
   "판단 어려움": {
-   "rows": 282,
-   "actual_growth_rate": 0.461
+   "rows": 541,
+   "actual_growth_rate": 0.4843
   },
   "비성장 쪽": {
-   "rows": 1118,
-   "actual_growth_rate": 0.2263
+   "rows": 1041,
+   "actual_growth_rate": 0.2354
   }
  },
  "bands_without_hold": {
   "성장 쪽": {
-   "rows": 1191,
-   "actual_growth_rate": 0.7414
+   "rows": 1023,
+   "actual_growth_rate": 0.7478
   },
   "판단 어려움": {
-   "rows": 179,
-   "actual_growth_rate": 0.4022
+   "rows": 451,
+   "actual_growth_rate": 0.4767
   },
   "비성장 쪽": {
-   "rows": 1140,
-   "actual_growth_rate": 0.2298
+   "rows": 1073,
+   "actual_growth_rate": 0.2395
   }
  },
- "held_rows": 111,
+ "held_rows": 126,
  "by_year": {
   "2019": {
    "성장 쪽": {
-    "rows": 275,
-    "actual_growth_rate": 0.7382
+    "rows": 184,
+    "actual_growth_rate": 0.7826
    },
    "판단 어려움": {
-    "rows": 38,
-    "actual_growth_rate": 0.4737
+    "rows": 168,
+    "actual_growth_rate": 0.4702
    },
    "비성장 쪽": {
-    "rows": 302,
-    "actual_growth_rate": 0.2483
+    "rows": 269,
+    "actual_growth_rate": 0.2825
    }
   },
   "2020": {
    "성장 쪽": {
-    "rows": 292,
-    "actual_growth_rate": 0.7226
+    "rows": 265,
+    "actual_growth_rate": 0.7358
    },
    "판단 어려움": {
-    "rows": 99,
-    "actual_growth_rate": 0.4242
+    "rows": 180,
+    "actual_growth_rate": 0.4278
    },
    "비성장 쪽": {
-    "rows": 235,
-    "actual_growth_rate": 0.2085
+    "rows": 187,
+    "actual_growth_rate": 0.1765
    }
   },
   "2021": {
    "성장 쪽": {
-    "rows": 297,
-    "actual_growth_rate": 0.7273
+    "rows": 289,
+    "actual_growth_rate": 0.7163
    },
    "판단 어려움": {
-    "rows": 25,
-    "actual_growth_rate": 0.56
+    "rows": 74,
+    "actual_growth_rate": 0.5541
    },
    "비성장 쪽": {
-    "rows": 310,
-    "actual_growth_rate": 0.2516
+    "rows": 281,
+    "actual_growth_rate": 0.2384
    }
   },
   "2022": {
    "성장 쪽": {
-    "rows": 246,
-    "actual_growth_rate": 0.8293
+    "rows": 227,
+    "actual_growth_rate": 0.8106
    },
    "판단 어려움": {
-    "rows": 120,
-    "actual_growth_rate": 0.4667
+    "rows": 119,
+    "actual_growth_rate": 0.5462
    },
    "비성장 쪽": {
-    "rows": 271,
-    "actual_growth_rate": 0.1882
+    "rows": 304,
+    "actual_growth_rate": 0.227
    }
   }
  }

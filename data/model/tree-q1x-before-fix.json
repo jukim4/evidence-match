@@ -1,0 +1,213 @@
+{
+ "mode": "q1x",
+ "plan": "B+1분기+전부−업종 흐름",
+ "model": "트리 3",
+ "surrogate": false,
+ "depth": 3,
+ "min_samples_leaf": 20,
+ "features": [
+  "g1",
+  "g3",
+  "margin",
+  "margin_chg",
+  "profit",
+  "rel_g1",
+  "q1_g",
+  "q1_rel",
+  "q1_margin",
+  "q4_g",
+  "accel",
+  "q1_share",
+  "est_rel",
+  "q1_oi_g"
+ ],
+ "labels": {
+  "g1": "매출 증가율(1년)",
+  "g3": "매출 증가율(3년 연평균)",
+  "margin": "영업이익률",
+  "margin_chg": "영업이익률 변화",
+  "profit": "순이익 흑자(1=흑자)",
+  "rel_g1": "업종 중앙값 대비 매출 증가율",
+  "q1_g": "1분기 매출 증가율(전년 동기 대비)",
+  "q1_rel": "업종 중앙값 대비 1분기 매출 증가율",
+  "q1_margin": "1분기 영업이익률",
+  "q4_g": "직전 4분기 매출 증가율(전년 동기 대비)",
+  "accel": "성장 가속도",
+  "q1_share": "평소 1분기 매출 비중",
+  "est_rel": "계절성 보정 연간 매출의 업종 대비 증가율",
+  "q1_oi_g": "1분기 영업이익 증가율(전년 동기 대비)"
+ },
+ "train_years": [
+  2018,
+  2019,
+  2020,
+  2021,
+  2022
+ ],
+ "valid_years": [
+  2019,
+  2020,
+  2021,
+  2022
+ ],
+ "test_years": [
+  2023,
+  2024
+ ],
+ "nodes": [
+  {
+   "id": 0,
+   "samples": 3117,
+   "ratio": 0.486,
+   "feature": "est_rel",
+   "threshold": 0.0004825000069104135,
+   "left": 1,
+   "right": 8,
+   "missing_left": false
+  },
+  {
+   "id": 1,
+   "samples": 1539,
+   "ratio": 0.2482,
+   "feature": "q1_rel",
+   "threshold": -0.02878850046545267,
+   "left": 2,
+   "right": 5,
+   "missing_left": true
+  },
+  {
+   "id": 2,
+   "samples": 1051,
+   "ratio": 0.1827,
+   "feature": "accel",
+   "threshold": 0.023555499501526356,
+   "left": 3,
+   "right": 4,
+   "missing_left": true
+  },
+  {
+   "id": 3,
+   "samples": 824,
+   "ratio": 0.1408,
+   "companies": 508
+  },
+  {
+   "id": 4,
+   "samples": 227,
+   "ratio": 0.3348,
+   "companies": 186
+  },
+  {
+   "id": 5,
+   "samples": 488,
+   "ratio": 0.3893,
+   "feature": "q1_share",
+   "threshold": 0.24641450494527817,
+   "left": 6,
+   "right": 7,
+   "missing_left": true
+  },
+  {
+   "id": 6,
+   "samples": 283,
+   "ratio": 0.3039,
+   "companies": 218
+  },
+  {
+   "id": 7,
+   "samples": 205,
+   "ratio": 0.5073,
+   "companies": 162
+  },
+  {
+   "id": 8,
+   "samples": 1578,
+   "ratio": 0.718,
+   "feature": "q1_rel",
+   "threshold": 0.04825449921190739,
+   "left": 9,
+   "right": 12,
+   "missing_left": true
+  },
+  {
+   "id": 9,
+   "samples": 613,
+   "ratio": 0.5498,
+   "feature": "q1_rel",
+   "threshold": 0.006375000113621354,
+   "left": 10,
+   "right": 11,
+   "missing_left": false
+  },
+  {
+   "id": 10,
+   "samples": 302,
+   "ratio": 0.4603,
+   "companies": 248
+  },
+  {
+   "id": 11,
+   "samples": 311,
+   "ratio": 0.6367,
+   "companies": 238
+  },
+  {
+   "id": 12,
+   "samples": 965,
+   "ratio": 0.8249,
+   "feature": "est_rel",
+   "threshold": 0.11878249794244766,
+   "left": 13,
+   "right": 14,
+   "missing_left": true
+  },
+  {
+   "id": 13,
+   "samples": 448,
+   "ratio": 0.7567,
+   "companies": 339
+  },
+  {
+   "id": 14,
+   "samples": 517,
+   "ratio": 0.8839,
+   "companies": 353
+  }
+ ],
+ "test": {
+  "n": 1343,
+  "positive_rate": 0.4907,
+  "accuracy": 0.7171,
+  "precision": 0.7163,
+  "recall": 0.7011,
+  "f1": 0.7086,
+  "predicted_positive": 645
+ },
+ "baseline_test": {
+  "n": 1343,
+  "positive_rate": 0.4907,
+  "accuracy": 0.548,
+  "precision": 0.541,
+  "recall": 0.5205,
+  "f1": 0.5305,
+  "predicted_positive": 634
+ },
+ "significance": {
+  "accuracy_diff": 0.169,
+  "mcnemar": {
+   "tree_only_correct": 404,
+   "baseline_only_correct": 177,
+   "p_value": 0.0,
+   "method": "정확 이항검정, 양측"
+  },
+  "bootstrap_ci95": {
+   "low": 0.1348,
+   "high": 0.2033,
+   "resamples": 2000,
+   "seed": 0
+  },
+  "significant": true
+ },
+ "sklearn": "1.10.0",
+ "hash": "796a258209122a9f5ae2d3978eb470fc605c99e0"
+}
